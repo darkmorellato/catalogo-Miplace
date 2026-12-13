@@ -242,3 +242,4 @@ catalogo-Miplace-main/
 - **Sem `style=""`:** HTML e templates JS usam classes (o `check-consistency` falha se voltar). Valores que o JS calcula continuam via CSSOM (`el.style.*`). Painéis de contato do modal alternam `hidden`/`flex`.
 - **Falta para CSP sem `'unsafe-inline'` em `style-src`:** blocos `<style>` das páginas legais/`offline.html` e o do concierge.
 - **Modal (revertido pelo dono):** o bloco de compra fica **depois da ficha técnica** e os painéis de loja começam **fechados**. Não mover para junto do preço nem abrir por padrão sem aprovação: o painel abre para cima e fica cortado.
+- **Redesenho do modal recusado (2026-12-13):** o dono viu a proposta de página de produto (palco de fotos com miniaturas, quadros de resumo, ficha em linhas, rolagem única) e preferiu o modal atual. Não propor de novo sem ele pedir.
