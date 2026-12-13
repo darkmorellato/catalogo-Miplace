@@ -931,8 +931,6 @@ body {
         transition: none !important;
         animation: none !important;
     }
-    .wishlist-drawer { transform: translateX(0); }
-    .wishlist-drawer-overlay { display: none; }
 }
 
 /* ============================================================

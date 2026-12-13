@@ -229,3 +229,9 @@ catalogo-Miplace-main/
 - **v2.5.1 (revertido pelo dono):** as fotos do Instagram não agradaram. `lojas/` e `Store.photo` foram removidos; o manifesto usa `honor/magic8lite-3`, `motorola/g06-3` e `honor/x7d-1`. Não reintroduzir fotos de redes sociais sem aprovação prévia do dono.
 - **Testes:** 14 E2E (novo: filtros via URL) + axe zerado também com drawer aberto. **Release:** bump 2.5.0.
 - **Próximas ondas (conselho):** rede de screenshots → tokens únicos (`design/tokens.css` importado) → inline→classes/componentes → PDP do modal e reordenação da home → direção de arte fotográfica dos produtos. Depende de decisões/ativos do dono (fotos de pessoas/lojas melhores, fórmula de parcela se um dia quiser exibir).
+
+## 21. Hotfix v2.5.2 (2026-12-13)
+
+- **Bug:** um bloco `prefers-reduced-motion` forçava `translateX(0)` na gaveta de favoritos; com movimento reduzido ela ficava aberta e `inert` por cima do site. Em reduced-motion só se remove `transition`/`animation` — nunca o `transform` que define o estado fechado.
+- **CI:** `test:e2e`/`test:visual` geram o `tailwind.css` antes (`pre*`), pois ele não é versionado.
+- **Regressão visual (local):** `npm run test:visual -- --update-snapshots` antes de mexer em CSS e `npm run test:visual` depois; tolerância zero.

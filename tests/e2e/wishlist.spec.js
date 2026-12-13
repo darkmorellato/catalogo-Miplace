@@ -31,3 +31,19 @@ test('importa lista compartilhada via ?wishlist=', async ({ page }) => {
     await expect(page.locator('#wishlist-drawer-content')).toContainText('HONOR PLAY 20A');
     await expect(page.locator('#wishlist-drawer-content')).toContainText('MOTO G37');
 });
+
+test('com movimento reduzido, a gaveta fechada fica fora da tela e abre/fecha', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    const drawer = page.locator('#wishlist-drawer');
+    await expect(drawer).not.toBeInViewport();
+
+    await page.locator('#products-grid [data-wishlist-toggle]').first().click();
+    await page.locator('#wishlist-fab').click();
+    await expect(drawer).toBeInViewport();
+
+    // O clique no overlay também precisa continuar fechando.
+    await page.locator('#wishlist-drawer-overlay').click({ position: { x: 10, y: 10 } });
+    await expect(drawer).not.toBeInViewport();
+});
