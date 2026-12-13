@@ -53,14 +53,17 @@ type CatalogFilter = 'Todos' | 'Tablets' | ProductBrand;
 interface CatalogState {
   currentFilter: CatalogFilter;
   currentSearch: string;
+  currentPriceRange: string;
   gridCarouselInterval: number | null;
   kbToggle: boolean;
   visibleIds: Set<HTMLElement>;
   intersectionObserver: IntersectionObserver | null;
   visibilityPaused: boolean;
+  interactionPaused: boolean;
 }
 
 interface ModalState {
+  currentProductId: number | null;
   lightboxImages: string[];
   lightboxCurrentIdx: number;
   touchStartX: number;
@@ -68,6 +71,8 @@ interface ModalState {
   modalGallery: string[];
   /** Imagem de origem do morph FLIP (card/wishlist -> modal) */
   morphSource: HTMLImageElement | null;
+  /** Elemento que abriu o modal, para devolver o foco ao fechar */
+  lastFocusedTrigger: Element | null;
   releaseFocusTrap: (() => void) | null;
   releaseScrollLock: (() => void) | null;
 }

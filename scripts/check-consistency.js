@@ -75,8 +75,11 @@ function sameList(a, b) {
     return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => v === b[i]);
 }
 
-if (!sameList(catalogBrands, validateBrands)) {
-    fail(`marcas divergem entre modules/catalog.js e scripts/validate-products.js: ${catalogBrands} vs ${validateBrands}`);
+// O catálogo pode exibir um subconjunto das marcas válidas (marca sem produto
+// no momento não ganha botão de filtro vazio), mas nunca uma marca fora da allowlist.
+if (!Array.isArray(catalogBrands) || !Array.isArray(validateBrands)
+    || catalogBrands.some((brand) => !validateBrands.includes(brand))) {
+    fail(`modules/catalog.js tem marca fora de scripts/validate-products.js: ${catalogBrands} vs ${validateBrands}`);
 }
 if (!sameList(validateBrands, testSiteBrands)) {
     fail(`marcas divergem entre validate-products.js e test-site.js: ${validateBrands} vs ${testSiteBrands}`);

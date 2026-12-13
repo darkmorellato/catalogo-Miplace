@@ -135,7 +135,7 @@
                 label: 'Produtos',
                 questions: ['Quais produtos vocês têm?', 'Vocês vendem tablets?', 'O que tem no catálogo?'],
                 keywords: ['produtos', 'catalogo', 'modelos', 'celulares', 'smartphones', 'tablets', 'colecao'],
-                answer: 'O catálogo reúne 27 produtos entre smartphones e tablets. A disponibilidade por loja é confirmada no atendimento.',
+                answer: 'O catálogo reúne 23 produtos entre smartphones e tablets. A disponibilidade por loja é confirmada no atendimento.',
                 actions: [
                     { type: 'anchor', label: 'Explorar o catálogo', href: '#catalogo' },
                     { type: 'whatsapp', label: 'Consultar disponibilidade', message: 'Olá! Vim pelo site e queria confirmar a disponibilidade de um modelo.' },

@@ -42,10 +42,13 @@ try {
 }
 if (!Array.isArray(data)) fail('o arquivo raiz deve ser um array');
 
-// Invariantes canônicos do catálogo versão 1.2.x
-const brands = { Realme: 7, Honor: 6, Motorola: 5, Redmi: 3, Poco: 2, iPhone: 1, Samsung: 2, Infinix: 1, Tecno: 1 };
-// IDs estáveis: 13 (MOTO G15), 15 (MOTO G86 5G) e 16 (EDGE 50 FUSION) foram removidos da coleção
-const expectedIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
+// Invariantes canônicos do catálogo (23 produtos: 28 − 7 removidos + G37/G47 em 2026-12-13)
+const brands = { Realme: 3, Honor: 5, Motorola: 6, Redmi: 3, Poco: 2, iPhone: 1, Samsung: 2, Tecno: 1 };
+// IDs estáveis: removidos da coleção — 3 (REALME C71), 4 (REALME C85), 5 (REALME C85 PRO),
+// 6 (REALME NOTE 70), 10 (MAGIC 7 LITE 5G), 13 (MOTO G15), 15 (MOTO G86 5G),
+// 16 (EDGE 50 FUSION), 17 (EDGE 60 5G FUSION) e 23 (INFINIX SMART 20 4G).
+// Infinix segue marca válida no validador, mas sem produto no catálogo no momento.
+const expectedIds = [1, 2, 7, 8, 9, 11, 12, 14, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33];
 
 const actualIds = data.map(p => p.id).sort((a, b) => a - b);
 if (!deepEqual(actualIds, expectedIds)) {
@@ -83,12 +86,17 @@ if (galleryMismatches.length > 0) {
 }
 ok('image ⊆ gallery em 100% dos produtos com gallery');
 
-// Preço deve existir em algum formato (price ou specialPrice)
-const semPreco = data.filter(p => !p.price && !p.specialPrice);
+// Preço numérico em BRL (priceValue) e slug único de roteamento
+const semPreco = data.filter(p => !Number.isInteger(p.priceValue) || p.priceValue < 1);
 if (semPreco.length > 0) {
-    fail(`${semPreco.length} produto(s) sem price/specialPrice: ${semPreco.map(p => p.id).join(', ')}`);
+    fail(`${semPreco.length} produto(s) sem priceValue inteiro >= 1: ${semPreco.map(p => p.id).join(', ')}`);
 }
-ok('Todos os produtos têm preço (price ou specialPrice)');
+ok('Todos os produtos têm priceValue (BRL inteiro)');
+const slugs = data.map(p => p.slug);
+if (new Set(slugs).size !== slugs.length || slugs.some(s => typeof s !== 'string' || !s)) {
+    fail('slugs de produto ausentes ou duplicados');
+}
+ok('Todos os produtos têm slug único para deep link');
 
 // WhatsApp deve ter 13 dígitos (55 + DDD + 9 + número)
 // Parsing do stores.js sem dependências: extrai apenas o array STORES via slice

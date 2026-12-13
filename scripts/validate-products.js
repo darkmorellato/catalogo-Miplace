@@ -12,7 +12,9 @@ const PRODUCT_PATH = path.join(__dirname, '..', 'produtos.json');
 const ROOT = path.join(__dirname, '..');
 const ALLOWED_BRANDS = new Set(['Realme', 'Honor', 'Motorola', 'Redmi', 'Poco', 'iPhone', 'Samsung', 'Infinix', 'Tecno']);
 const ALLOWED_CATEGORIES = new Set(['Celular', 'Tablet']);
-const REQUIRED_FIELDS = ['id', 'brand', 'name', 'image'];
+const REQUIRED_FIELDS = ['id', 'brand', 'name', 'slug', 'image'];
+const ALLOWED_AVAILABILITY = new Set(['available', 'on-request']);
+const MAX_IMAGE_BYTES = 350 * 1024;
 
 function fail(msg) {
     console.error(`\n✗ produtos.json inválido: ${msg}`);
@@ -35,6 +37,7 @@ if (!Array.isArray(data)) fail('o arquivo raiz deve ser um array');
 if (data.length === 0) fail('o array está vazio');
 
 const seenIds = new Set();
+const seenSlugs = new Set();
 const seenRefs = new Set();
 
 data.forEach((p, i) => {
@@ -63,20 +66,33 @@ data.forEach((p, i) => {
     if (!fs.existsSync(path.join(ROOT, p.image))) {
         fail(`${ctx} .image "${p.image}" não existe no disco`);
     }
+    if (fs.statSync(path.join(ROOT, p.image)).size > MAX_IMAGE_BYTES) {
+        fail(`${ctx} .image "${p.image}" excede ${MAX_IMAGE_BYTES / 1024} KB — rode npm run optimize:images`);
+    }
 
     if (typeof p.name !== 'string' || p.name.trim() === '') {
         fail(`${ctx} .name vazio ou não-string`);
     }
 
+    if (typeof p.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)) {
+        fail(`${ctx} .slug inválido (use minúsculas, números e hífens): ${p.slug}`);
+    }
+    if (seenSlugs.has(p.slug)) fail(`slug duplicado: ${p.slug}`);
+    seenSlugs.add(p.slug);
+
     if (typeof p.image !== 'string' || !/\.(webp|png|jpg|jpeg)$/i.test(p.image)) {
         fail(`${ctx} .image deve terminar em .webp|.png|.jpg|.jpeg (recebido: ${p.image})`);
     }
 
-    if ('price' in p && (typeof p.price !== 'string' || p.price.trim() === '')) {
-        fail(`${ctx} .price deve ser string não-vazia quando presente`);
+    if ('price' in p || 'specialPrice' in p) {
+        fail(`${ctx} campos legados price/specialPrice não são mais aceitos — use priceValue (number) e availability`);
     }
-    if ('specialPrice' in p && (typeof p.specialPrice !== 'string' || p.specialPrice.trim() === '')) {
-        fail(`${ctx} .specialPrice deve ser string não-vazia quando presente`);
+    if ('priceValue' in p && p.priceValue !== undefined
+        && (typeof p.priceValue !== 'number' || !Number.isInteger(p.priceValue) || p.priceValue < 1)) {
+        fail(`${ctx} .priceValue deve ser inteiro >= 1 em BRL (recebido: ${p.priceValue})`);
+    }
+    if ('availability' in p && p.availability !== undefined && !ALLOWED_AVAILABILITY.has(p.availability)) {
+        fail(`${ctx} .availability "${p.availability}" não está em [${[...ALLOWED_AVAILABILITY].join(', ')}]`);
     }
     if ('description' in p && typeof p.description !== 'string') {
         fail(`${ctx} .description deve ser string quando presente`);
@@ -114,6 +130,9 @@ data.forEach((p, i) => {
             seenRefs.add(g);
             if (!fs.existsSync(path.join(ROOT, g))) {
                 fail(`${ctx} .gallery[${gi}] "${g}" não existe no disco`);
+            }
+            if (fs.statSync(path.join(ROOT, g)).size > MAX_IMAGE_BYTES) {
+                fail(`${ctx} .gallery[${gi}] "${g}" excede ${MAX_IMAGE_BYTES / 1024} KB — rode npm run optimize:images`);
             }
         });
         if (p.gallery && !p.gallery.includes(p.image)) {

@@ -20,15 +20,44 @@
     const state = {
         currentFilter: 'Todos',
         currentSearch: '',
+        currentPriceRange: 'all',
         gridCarouselInterval: null,
         kbToggle: false,
         visibleIds: /** @type {Set<HTMLElement>} */ (new Set()),
         intersectionObserver: null,
-        visibilityPaused: false
+        visibilityPaused: false,
+        interactionPaused: false
+    };
+
+    /**
+     * Normaliza para busca: minúsculas, sem acentos e sem pontuação extra.
+     * @param {unknown} value
+     * @returns {string}
+     */
+    function normalizeSearchText(value) {
+        return String(value ?? '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    /**
+     * Faixas de preço do filtro rápido (valores em BRL).
+     * @type {Record<string, (p: Product) => boolean>}
+     */
+    const priceRanges = {
+        all: () => true,
+        'on-request': p => p.availability === 'on-request',
+        'up-to-1599': p => p.availability !== 'on-request' && typeof p.priceValue === 'number' && p.priceValue <= 1599,
+        '1600-2499': p => p.availability !== 'on-request' && typeof p.priceValue === 'number' && p.priceValue >= 1600 && p.priceValue <= 2499,
+        '2500-3499': p => p.availability !== 'on-request' && typeof p.priceValue === 'number' && p.priceValue >= 2500 && p.priceValue <= 3499,
+        'above-3499': p => p.availability !== 'on-request' && typeof p.priceValue === 'number' && p.priceValue >= 3500
     };
 
     /** @type {CatalogFilter[]} */
-    const brands = ['Todos', 'Tablets', 'Honor', 'Infinix', 'iPhone', 'Motorola', 'Poco', 'Realme', 'Redmi', 'Samsung', 'Tecno'];
+    const brands = ['Todos', 'Tablets', 'Honor', 'iPhone', 'Motorola', 'Poco', 'Realme', 'Redmi', 'Samsung', 'Tecno'];
 
     // Ordenação alfabética da coleção: A→Z, sem diferenciar maiúsculas e com
     // números naturais (G6 < G15). pt-BR para corretor de acentos.
@@ -69,6 +98,16 @@
             renderProducts();
             startGridCarousel();
         });
+    }
+
+    /**
+     * @param {string} range
+     * @returns {void}
+     */
+    function setPriceRange(range) {
+        state.currentPriceRange = priceRanges[range] ? range : 'all';
+        renderProducts();
+        startGridCarousel();
     }
 
     /** @returns {void} */
@@ -113,11 +152,18 @@
             : state.currentFilter === 'Tablets'
                 ? data.filter(/** @param {Product} p */ p => p.category === 'Tablet')
                 : data.filter(/** @param {Product} p */ p => p.brand === state.currentFilter);
+        const priceFilter = priceRanges[state.currentPriceRange] || priceRanges.all;
+        filtered = filtered.filter(priceFilter);
         if (state.currentSearch.length > 0) {
-            const q = state.currentSearch;
+            const tokens = state.currentSearch.split(' ').filter(Boolean);
             filtered = filtered.filter(/** @param {Product} p */ p => {
-                const searchableText = [p.name, p.brand, p.category || 'Celular', p.description || '', ...(p.specs || []).map(/** @param {ProductSpec} s */ s => s.value), p.price || ''].join(' ').toLowerCase();
-                return searchableText.includes(q);
+                const priceText = typeof p.priceValue === 'number'
+                    ? `${p.priceValue} ${window.formatBRL(p.priceValue)}`
+                    : (p.availability === 'on-request' ? 'sob consulta' : '');
+                const searchableText = normalizeSearchText(
+                    [p.name, p.brand, p.category || 'Celular', p.description || '', ...(p.specs || []).map(/** @param {ProductSpec} s */ s => s.value), priceText].join(' ')
+                );
+                return tokens.every(token => searchableText.includes(token));
             });
         }
         // Coleção agrupada por marca em ordem alfabética e, dentro de cada
@@ -141,10 +187,11 @@
             const isFeatured = index === 0;
             const gridClass = isFeatured ? 'md:col-span-2 lg:col-span-2 pb-8 md:pb-0 md:pr-8' : 'pb-8';
             const titleSize = isFeatured ? 'text-4xl md:text-5xl' : 'text-2xl';
+            const imgAttrs = `width="800" height="450" loading="${index === 0 ? 'eager' : 'lazy'}"${index === 0 ? ' fetchpriority="high"' : ''} decoding="async"`;
             const imageContent = p.gallery && p.gallery.length > 1
-                ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom transition-opacity duration-500 grid-gallery-img" data-product-id="${p.id}" data-current-idx="0">`
+                ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" ${imgAttrs} class="w-full h-full object-cover img-zoom transition-opacity duration-500 grid-gallery-img" data-product-id="${p.id}" data-current-idx="0">`
                 : (p.image
-                    ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom">`
+                    ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" ${imgAttrs} class="w-full h-full object-cover img-zoom">`
                     : `<i class="fa-solid fa-mobile-screen text-5xl img-zoom" style="color:rgba(20,20,20,0.2);"></i>`);
             const microSpecs = p.specs && p.specs.length > 0
                 ? p.specs.slice(0, 2).map(/** @param {ProductSpec} s */ s => s.value.split(' ')[0] + ' ' + (s.value.split(' ')[1] || '')).join(' • ')
@@ -156,8 +203,9 @@
                     <div class="product-img-wrap w-full aspect-video flex items-center justify-center mb-6 img-zoom-container card-shimmer relative cursor-pointer overflow-hidden" style="background-color:#ebe7dd;" data-open-product="${p.id}">
                         ${p.highlight ? '<span class="absolute top-4 left-4 text-[10px] uppercase tracking-widest px-3 py-1.5" style="background-color:#141414;color:#f5f2ea;z-index:30;">Destaque</span>' : ''}
                         <div class="w-full h-full relative reveal-img" data-parallax data-speed="${index % 2 === 0 ? '0.05' : '0.07'}" style="z-index:0;">${imageContent}</div>
-                        <div class="specular" aria-hidden="true"></div>
-                        <div class="ver-detalhes-overlay absolute inset-0 flex items-center justify-center" style="background-color:rgba(20,20,20,0.45); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); z-index:20;">
+                        <div class="specular" aria-hidden="true" style="pointer-events:none;"></div>
+                        <button type="button" data-open-product="${p.id}" aria-label="Ver detalhes de ${escapeHTML(p.name)}" class="card-open-btn absolute inset-0 w-full h-full" style="z-index:15;background:transparent;border:0;padding:0;cursor:pointer;"><span class="sr-only">Ver detalhes de ${escapeHTML(p.name)}</span></button>
+                        <div class="ver-detalhes-overlay absolute inset-0 flex items-center justify-center" style="pointer-events:none;background-color:rgba(20,20,20,0.45); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); z-index:20;">
                             <span class="ver-detalhes-label font-sans uppercase tracking-[0.2em] text-xs font-bold px-6 py-3" style="color:#f5f2ea; border:1px solid #f5f2ea; background-color:rgba(20,20,20,0.55);">Ver Detalhes</span>
                         </div>
                         <button type="button" data-wishlist-toggle="${p.id}" data-wishlist-source="card" data-wishlist-name="${escapeHTML(p.name)}" aria-pressed="${wishlistActive ? 'true' : 'false'}" aria-label="${wishlistActive ? 'Remover' : 'Adicionar'} ${escapeHTML(p.name)} ${wishlistActive ? 'dos' : 'aos'} favoritos" class="wishlist-btn ${wishlistActive ? 'is-active' : ''}">
@@ -174,10 +222,10 @@
                 </div>
                 <div class="mt-6 flex items-end justify-between pt-4" style="border-top:1px solid rgba(20,20,20,0.1);">
                     <div class="font-sans text-sm">
-                        ${p.specialPrice
-                            ? `<span class="font-bold" style="color:#141414;">${escapeHTML(p.specialPrice)}</span>`
-                            : p.price
-                                ? `<span class="block text-[10px] uppercase tracking-widest mb-1" style="color:#4a4641;">A partir de</span><span class="font-bold text-base leading-tight block" style="color:#141414;">${escapeHTML(p.price.replace('A partir de ', ''))}</span>`
+                        ${p.availability === 'on-request'
+                            ? `<span class="block text-[10px] uppercase tracking-widest mb-1" style="color:#4a4641;">Consulte a loja</span><span class="font-bold text-base leading-tight block" style="color:#141414;">Sob Consulta</span>`
+                            : typeof p.priceValue === 'number'
+                                ? `<span class="block text-[10px] uppercase tracking-widest mb-1" style="color:#4a4641;">A partir de</span><span class="font-bold text-base leading-tight block" style="color:#141414;">${escapeHTML(window.formatBRL(p.priceValue))}</span>`
                                 : `<span class="block text-[10px] uppercase tracking-widest mb-1" style="color:#4a4641;">Entre em Contato</span><span class="font-bold text-xs leading-tight block" style="color:#141414;">Confirmar disponibilidade</span>`
                         }
                     </div>
@@ -200,7 +248,7 @@
         if (!(input instanceof HTMLInputElement)) return;
 
         const debouncedSearch = debounce(() => {
-            state.currentSearch = input.value.trim().toLowerCase();
+            state.currentSearch = normalizeSearchText(input.value);
             if (state.currentSearch.length > 0) {
                 clearBtn?.classList.remove('hidden');
                 searchIcon?.classList.add('hidden');
@@ -226,7 +274,8 @@
         const gallery = product?.gallery;
         if (!gallery || gallery.length <= 1) return;
         const group = img.closest('.group');
-        if (group && group.matches(':hover')) return;
+        if (state.interactionPaused) return;
+        if (group && (group.matches(':hover') || group.matches(':focus-within'))) return;
         const currentIdx = parseInt(img.getAttribute('data-current-idx') || '0', 10);
         let randomIdx;
         do { randomIdx = Math.floor(Math.random() * gallery.length); }
@@ -271,6 +320,7 @@
             clearInterval(state.gridCarouselInterval);
             state.gridCarouselInterval = null;
         }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         /** @type {HTMLImageElement[]} */
         const images = Array.from(document.querySelectorAll('.grid-gallery-img'));
         if (!images.length) return;
@@ -287,7 +337,7 @@
         images.forEach(img => state.intersectionObserver?.observe(img));
 
         const tick = () => {
-            if (state.visibilityPaused) return;
+            if (state.visibilityPaused || state.interactionPaused) return;
             const visible = images.filter(i => state.visibleIds.has(i));
             if (!visible.length) return;
             state.kbToggle = !state.kbToggle;
@@ -340,10 +390,34 @@
             });
         }
 
+        // Pausa o carrossel enquanto o usuário explora um card (mouse ou teclado)
+        grid.addEventListener('mouseover', e => {
+            const target = /** @type {HTMLElement} */ (e.target);
+            if (target.closest('.group')) state.interactionPaused = true;
+        });
+        grid.addEventListener('mouseout', e => {
+            const related = /** @type {Node | null} */ (e.relatedTarget);
+            if (!related || !grid.contains(related) || !(related instanceof HTMLElement) || !related.closest('.group')) {
+                state.interactionPaused = false;
+            }
+        });
+        grid.addEventListener('focusin', () => { state.interactionPaused = true; });
+        grid.addEventListener('focusout', e => {
+            const related = /** @type {Node | null} */ (e.relatedTarget);
+            if (!related || !grid.contains(related)) state.interactionPaused = false;
+        });
+
+        const priceFilter = document.getElementById('price-filter');
+        if (priceFilter instanceof HTMLSelectElement) {
+            priceFilter.addEventListener('change', () => setPriceRange(priceFilter.value));
+        }
+
         document.addEventListener('click', e => {
             const target = /** @type {HTMLElement} */ (e.target);
             const reset = target.closest('[data-action="reset-search"]');
             if (!reset) return;
+            if (priceFilter instanceof HTMLSelectElement) priceFilter.value = 'all';
+            state.currentPriceRange = 'all';
             setFilter('Todos');
             clearSearch();
         });
@@ -384,6 +458,7 @@
     window.renderProducts = renderProducts;
     window.startGridCarousel = startGridCarousel;
     window.setFilter = setFilter;
+    window.setPriceRange = setPriceRange;
     window.clearSearch = clearSearch;
     window.initSearch = initSearch;
     window.initCatalog = () => { setupDelegation(); setupVisibility(); };

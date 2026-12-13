@@ -2,7 +2,28 @@
 
 Todas as mudanças relevantes deste site são registradas aqui. O formato segue, como referência, o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); o versionamento segue SemVer.
 
-> Registro da versão 2.1.0 integrada e validada em 2026-11-08. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+> Registro da versão 2.2.0 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+
+## [2.2.0] - 2026-12-13
+
+### Adicionado
+
+- Moto G37 5G (id 32) a partir de R$ 1.699 e Moto G47 5G (id 33) a partir de R$ 2.199, com especificações oficiais da Motorola e fotos oficiais dos produtos.
+- Filtro por faixa de preço no catálogo e busca sem acentos, por tokens.
+- Link direto por produto (`#produto-<slug>`) com botão compartilhar no modal; voltar fecha o modal e o foco retorna ao card.
+- JSON-LD `ItemList`/`Product`/`Offer` gerado de `produtos.json` no build (`npm run generate:schema`) e imagem social `og:image` 1200×630.
+- Testes da API de contato (`npm run test:api`) e checagem de consistência de versão/contagens (`npm run check:consistency`).
+
+### Alterado
+
+- Preços "a partir de" ajustados pela tabela do cliente (ex.: Tecno Spark Go 3 → R$ 1.000; Poco X8 Pro → R$ 3.700; Samsung A07 → R$ 1.599).
+- Modelo de preço migrado de strings (`price`/`specialPrice`) para `priceValue` (BRL inteiro) + `availability`; imagens de produto otimizadas para até 1600 px (≈12,7 MB economizados).
+- Áudio de fundo mantido conforme decisão do cliente; MP3 de fallback renomeado para `audio/peaceful-days-320.mp3`.
+
+### Removido
+
+- Produtos REALME C71, REALME C85, REALME C85 PRO, REALME NOTE 70, MAGIC 7 LITE 5G, EDGE 60 5G FUSION e INFINIX SMART 20 4G (com suas imagens). Catálogo com 23 produtos de 8 marcas.
+- Experiência 3D não carregada (`modules/three-hero.js`, `vendor/three*` e dependências `three`/`@types/three`) e código morto (`setupCountUp`, `injectSchemaOrg`, stub `trackEvent`).
 
 ## [2.1.0] - 2026-11-08
 

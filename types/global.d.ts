@@ -35,9 +35,12 @@ declare global {
     renderProducts: () => void;
     startGridCarousel: () => void;
     setFilter: (brand: string) => void;
+    setPriceRange: (range: string) => void;
     clearSearch: () => void;
+    openProductBySlug: (slug: string) => boolean;
     trapFocus: (el: Element) => () => void;
     escapeHTML: (str: unknown) => string;
+    formatBRL: (value: number) => string;
     lockBodyScroll: () => () => void;
     debounce: <F extends (...args: any[]) => any>(fn: F, delay: number) => (...args: Parameters<F>) => void;
     trackEvent: (name: string, params?: Record<string, any>) => void;
@@ -45,8 +48,9 @@ declare global {
     toggleMobileMenu: () => void;
     closeMobileMenu: () => void;
     toggleContato: () => void;
-    openModal: (id: number, sourceImg?: HTMLImageElement | null) => void;
+    openModal: (id: number, sourceImg?: HTMLImageElement | null, options?: { pushHash?: boolean }) => void;
     closeModal: () => void;
+    initProductRoute: () => void;
     openLightbox: (src: string, idx?: number) => void;
     lightboxNavigate: (dir: number) => void;
     closeLightbox: () => void;

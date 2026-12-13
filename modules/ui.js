@@ -23,6 +23,15 @@
     }
 
     /**
+     * Formata um valor inteiro em BRL (ex.: 1599 → "R$ 1.599").
+     * @param {number} value
+     * @returns {string}
+     */
+    function formatBRL(value) {
+        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(value);
+    }
+
+    /**
      * Bloqueia a rolagem do body com técnica iOS-safe (position: fixed + scrollY).
      * @returns {() => void}
      */
@@ -277,6 +286,7 @@
 
     // Expor API usada por app.js e HTML inline
     window.escapeHTML = escapeHTML;
+    window.formatBRL = formatBRL;
     window.trapFocus = trapFocus;
     window.debounce = debounce;
     // window.trackEvent é definido por modules/analytics.js (carregado após ui.js).

@@ -346,7 +346,9 @@
         const items = [...activeIds].map(id => {
             const p = getProductById(id);
             if (!p) return '';
-            const price = p.specialPrice || p.price || 'Consulte';
+            const price = p.availability === 'on-request'
+                ? 'Sob Consulta'
+                : (typeof p.priceValue === 'number' ? window.formatBRL(p.priceValue) : 'Consulte');
             return `
             <div class="wishlist-item" data-open-product="${p.id}">
                 <div class="wishlist-item-image">
@@ -375,28 +377,31 @@
         const text = `Confira minha lista de ${ids.size} favorito${ids.size > 1 ? 's' : ''} na Miplace Magazine!`;
 
         if (navigator.share) {
-            navigator.share({ title: 'Meus favoritos — Miplace', text, url: link }).catch(() => fallbackShare(link, text));
+            navigator.share({ title: 'Meus favoritos — Miplace', text, url: link }).catch(err => {
+                const name = err && typeof err === 'object' && 'name' in err ? String(err.name) : '';
+                if (name !== 'AbortError') void fallbackShare(link, text);
+            });
         } else {
-            fallbackShare(link, text);
+            void fallbackShare(link, text);
         }
     }
 
     /**
      * @param {string} link
      * @param {string} text
-     * @returns {void}
+     * @returns {Promise<void>}
      */
-    function fallbackShare(link, text) {
-        const whatsapp = `https://wa.me/?text=${encodeURIComponent(text + '\n' + link)}`;
-        if (window.confirm('Compartilhar via WhatsApp? Cancelar = copiar link.')) {
-            window.open(whatsapp, '_blank', 'noopener,noreferrer');
-        } else if (navigator.clipboard) {
-            navigator.clipboard.writeText(link).then(
-                () => alert('Link copiado para a área de transferência!'),
-                () => prompt('Copie o link:', link)
-            );
-        } else {
-            prompt('Copie o link:', link);
+    async function fallbackShare(link, text) {
+        try {
+            await navigator.clipboard.writeText(link);
+            const btn = drawer.shareBtn;
+            if (btn) {
+                const original = btn.textContent;
+                btn.textContent = 'Link copiado!';
+                window.setTimeout(() => { btn.textContent = original; }, 1600);
+            }
+        } catch (_e) {
+            window.open(`https://wa.me/?text=${encodeURIComponent(text + '\n' + link)}`, '_blank', 'noopener,noreferrer');
         }
     }
 })();

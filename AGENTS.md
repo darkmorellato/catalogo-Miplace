@@ -177,3 +177,15 @@ catalogo-Miplace-main/
 - **Novo produto:** Honor Play 20A (id 31), R$ 1.599, specs do GSMArena e quatro imagens em `honor/play20a-1..4.webp`.
 - **Ordenação:** marcas em ordem alfabética e, dentro de cada marca, modelos em ordem alfabética; filtros de marca na mesma ordem. O primeiro card continua sendo o destaque visual; o selo `highlight` não altera mais a posição.
 - **Contagem:** 28 produtos e 9 marcas; snapshot e testes atualizados.
+
+## 15. Consolidação v2.2.0 (2026-12-13)
+
+- **Limpeza:** removidos `modules/three-hero.js` + `vendor/three*` (não eram carregados), `setupCountUp` morto, `injectSchemaOrg` duplicado e o stub `trackEvent` de `ui.js` (vale o de `analytics.js`). MP3 raiz renomeado para `audio/peaceful-days-320.mp3`. Dependências `three`/`@types/three` removidas.
+- **Catálogo:** removidos os ids 3, 4, 5, 6, 10, 17 e 23 (com suas imagens); adicionados Moto G37 5G (id 32, R$ 1.699) e Moto G47 5G (id 33, R$ 2.199) com fotos oficiais; preços "a partir de" ajustados pela tabela do cliente (ex.: Spark Go 3 → R$ 1.000, Poco X8 Pro → R$ 3.700). Total: **23 produtos, 8 marcas no catálogo** (Infinix segue marca válida no validador, sem modelo no momento).
+- **Modelo de preço:** `price`/`specialPrice` (string) **removidos** — agora `priceValue` (inteiro em BRL) + `availability` (`available` implícito | `on-request`, id 22). Formatação via `window.formatBRL` em `modules/ui.js`. O validador rejeita os campos legados, slug inválido/duplicado e imagem > 350 KB (`npm run optimize:images` redimensiona para 1600w/q80; reduziu ~12,7 MB).
+- **Deep link:** todo produto tem `slug`; abrir o modal grava `#produto-<slug>` (pushState), voltar fecha, compartilhar usa a URL. `window.openProductBySlug`/`initProductRoute` em `modules/modal.js`.
+- **Filtros/busca:** busca sem acentos e por tokens; filtro de faixa de preço (`#price-filter`) em `modules/catalog.js`; carrossel pausa em hover/foco e sob `prefers-reduced-motion`.
+- **SEO:** `npm run generate:schema` (no `build`) injeta JSON-LD `ItemList`/`Product`/`Offer` no bloco `#product-schema`; `og:image` 1200×630 em `favicon_io/og-1200x630.jpg`.
+- **Qualidade:** `npm run check:consistency` (versão única `?v=`/`ASSET_VERSION`, contagem em `company.json`, marcas catalog ⊆ allowlist) e `npm run test:api` (handler de contato sem rede) entram em `npm test`. O `build` agora usa `lint` (não `lint:fix`, que mutava o código no CI).
+- **Release:** versão 2.2.0 em `package.json`/assets/`ASSET_VERSION`; `BUILD_TIMESTAMP` do SW atualizado no mesmo commit, conforme a regra da §10.
+- **Áudio:** mantido o comportamento da §12 por decisão do cliente (primeiro clique liga; só o botão pausa).

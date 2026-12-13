@@ -18,14 +18,17 @@ type ProductBrand = 'Realme' | 'Honor' | 'Motorola' | 'Redmi' | 'Poco' | 'iPhone
 
 type ProductCategory = 'Celular' | 'Tablet';
 
+type ProductAvailability = 'available' | 'on-request';
+
 interface Product {
   id: number;
   brand: ProductBrand;
   name: string;
+  slug: string;
   image: string;
   category?: ProductCategory;
-  price?: string;
-  specialPrice?: string;
+  priceValue?: number;
+  availability?: ProductAvailability;
   description?: string;
   specs?: ProductSpec[];
   highlights?: ProductHighlight[];

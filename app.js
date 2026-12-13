@@ -124,6 +124,7 @@
                 window.renderProducts();
                 if (typeof window.startGridCarousel === 'function') window.startGridCarousel();
                 if (window.MiplaceWishlist) window.MiplaceWishlist.refresh();
+                if (typeof window.initProductRoute === 'function') window.initProductRoute();
             }
         }, { once: true });
     }
@@ -466,6 +467,7 @@
             window.renderProducts();
             if (typeof window.startGridCarousel === 'function') window.startGridCarousel();
             if (window.MiplaceWishlist) window.MiplaceWishlist.refresh();
+            if (typeof window.initProductRoute === 'function') window.initProductRoute();
         });
         window.renderContactDropdown('contato-dropdown-content');
         window.renderContactLinks('contact-store-list');

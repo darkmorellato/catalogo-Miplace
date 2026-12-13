@@ -3,9 +3,10 @@
     "id": 31,
     "brand": "Honor",
     "name": "HONOR PLAY 20A",
+    "slug": "honor-play-20a",
     "highlight": false,
     "image": "honor/play20a-1.webp",
-    "price": "A partir de R$ 1.599",
+    "priceValue": 1599,
     "description": "O Honor Play 20A é um smartphone de entrada com tela de 6,9 polegadas, display traseiro, bateria de 6.000 mAh e Android 15 com MagicOS 9.",
     "specs": [
       {
@@ -71,9 +72,10 @@
     "id": 7,
     "brand": "Honor",
     "name": "HONOR X5C",
+    "slug": "honor-x5c",
     "highlight": false,
     "image": "honor/x5c-1.webp",
-    "price": "A partir de R$ 1.399",
+    "priceValue": 1499,
     "description": "O Honor X5C é um smartphone de entrada com design elegante, NFC e certificação IP54.",
     "specs": [
       {
@@ -134,9 +136,10 @@
     "id": 8,
     "brand": "Honor",
     "name": "HONOR X5C PLUS",
+    "slug": "honor-x5c-plus",
     "highlight": false,
     "image": "honor/x5cplus-1.webp",
-    "price": "A partir de R$ 1.499",
+    "priceValue": 1599,
     "description": "O Honor X5C Plus é um smartphone de entrada com design elegante e certificação IP54.",
     "specs": [
       {
@@ -197,9 +200,10 @@
     "id": 9,
     "brand": "Honor",
     "name": "HONOR X7D",
+    "slug": "honor-x7d",
     "highlight": true,
     "image": "honor/x7d-1.webp",
-    "price": "A partir de R$ 1.899",
+    "priceValue": 2099,
     "description": "O Honor X7D é um smartphone intermediário com design elegante, certificação IP65 e câmera de 108 MP.",
     "specs": [
       {
@@ -257,75 +261,13 @@
     ]
   },
   {
-    "id": 10,
-    "brand": "Honor",
-    "name": "MAGIC 7 LITE 5G",
-    "highlight": false,
-    "image": "honor/magic7lite-1.webp",
-    "price": "A partir de R$ 2.399",
-    "description": "O Honor Magic 7 Lite é um smartphone intermediário com design moderno, tela AMOLED e muita bateria.",
-    "specs": [
-      {
-        "label": "Processador",
-        "value": "Snapdragon 6 Gen 1"
-      },
-      {
-        "label": "Memória RAM",
-        "value": "8 GB ou 12 GB (+ virtual)"
-      },
-      {
-        "label": "Armazenamento",
-        "value": "256 GB ou 512 GB"
-      },
-      {
-        "label": "Tela",
-        "value": "6,78\" AMOLED, FHD+, 120 Hz"
-      },
-      {
-        "label": "Câmeras",
-        "value": "Principal 108 MP | Frontal 16 MP"
-      },
-      {
-        "label": "Bateria",
-        "value": "6.600 mAh (Carregamento 66W)"
-      },
-      {
-        "label": "Sistema",
-        "value": "Android 14 (Honor Magic OS 8)"
-      },
-      {
-        "label": "Recursos",
-        "value": "IP64, Conectividade 5G, NFC"
-      }
-    ],
-    "highlights": [
-      {
-        "title": "Desempenho",
-        "text": "Processador Snapdragon 6 Gen 1 para uma experiência fluida."
-      },
-      {
-        "title": "Design",
-        "text": "Tela AMOLED com resolução FHD+ e taxa de atualização de até 120 Hz."
-      },
-      {
-        "title": "Câmeras",
-        "text": "Câmera principal de 108 MP e frontal de 16 MP para selfies nítidos."
-      }
-    ],
-    "gallery": [
-      "honor/magic7lite-1.webp",
-      "honor/magic7lite-2.webp",
-      "honor/magic7lite-3.webp",
-      "honor/magic7lite-4.webp"
-    ]
-  },
-  {
     "id": 11,
     "brand": "Honor",
     "name": "MAGIC 8 LITE 5G",
+    "slug": "magic-8-lite-5g",
     "highlight": false,
     "image": "honor/magic8lite-1.webp",
-    "price": "A partir de R$ 3.100",
+    "priceValue": 3000,
     "description": "O Honor Magic 8 Lite é um smartphone intermediário com design moderno, tela AMOLED e muita bateria.",
     "specs": [
       {
@@ -383,76 +325,14 @@
     ]
   },
   {
-    "id": 23,
-    "brand": "Infinix",
-    "name": "INFINIX SMART 20 4G",
-    "highlight": false,
-    "image": "infinix/smart20-1.webp",
-    "price": "A partir de R$ 1.499",
-    "description": "O Infinix Smart 20 é um smartphone de entrada que se destaca pela bateria de 5.200 mAh, tela de 6,78\" com 120 Hz e 700 nits, além de NFC e infravermelho — recursos raros na faixa de preço. O processador Helio G81 Ultimate entrega desempenho fluido para o uso diário.",
-    "specs": [
-      {
-        "label": "Processador",
-        "value": "MediaTek Helio G81 Ultimate"
-      },
-      {
-        "label": "Memória RAM",
-        "value": "4 GB (+ virtual)"
-      },
-      {
-        "label": "Armazenamento",
-        "value": "64 GB ou 128 GB (microSD)"
-      },
-      {
-        "label": "Tela",
-        "value": "6,78\" IPS LCD, HD+, 120 Hz"
-      },
-      {
-        "label": "Câmeras",
-        "value": "Principal 8 MP | Frontal 8 MP"
-      },
-      {
-        "label": "Bateria",
-        "value": "5.200 mAh (Carregamento 15W)"
-      },
-      {
-        "label": "Sistema",
-        "value": "Android 16 (XOS 16)"
-      },
-      {
-        "label": "Recursos",
-        "value": "NFC, infravermelho, IP64, leitor digital lateral, P2"
-      }
-    ],
-    "highlights": [
-      {
-        "title": "Bateria",
-        "text": "Bateria de 5.200 mAh com carregamento de 15W e carga reversa de 5W."
-      },
-      {
-        "title": "Tela",
-        "text": "Display de 6,78\" com 120 Hz e até 700 nits para uso confortável ao sol."
-      },
-      {
-        "title": "Recursos",
-        "text": "NFC, infravermelho e proteção IP64 contra poeira e respingos."
-      }
-    ],
-    "gallery": [
-      "infinix/smart20-1.webp",
-      "infinix/smart20-2.webp",
-      "infinix/smart20-3.webp",
-      "infinix/smart20-4.webp"
-    ]
-  },
-  {
     "id": 22,
     "brand": "iPhone",
     "name": "IPHONE 13/14/15/16/17",
+    "slug": "iphone-13-14-15-16-17",
     "highlight": false,
-    "specialPrice": "Sob Consulta",
     "image": "iphone/iphone-1.webp",
-    "price": "A partir de R$ 3.899",
+    "priceValue": 3899,
+    "availability": "on-request",
     "description": "A linha iPhone é conhecida por seu design premium, desempenho excepcional e integração perfeita com o ecossistema Apple.",
     "specs": [
       {
@@ -510,75 +390,13 @@
     ]
   },
   {
-    "id": 17,
-    "brand": "Motorola",
-    "name": "EDGE 60 5G FUSION",
-    "highlight": false,
-    "image": "motorola/edge60-1.webp",
-    "price": "A partir de R$ 2.299",
-    "description": "O Moto Edge 60 5G Fusion é um smartphone de alto desempenho com design moderno e tela P-OLED de alta resolução.",
-    "specs": [
-      {
-        "label": "Processador",
-        "value": "Mediatek Dimensity 7300"
-      },
-      {
-        "label": "Memória RAM",
-        "value": "8 GB ou 12 GB (+ virtual)"
-      },
-      {
-        "label": "Armazenamento",
-        "value": "256 GB ou 512 GB"
-      },
-      {
-        "label": "Tela",
-        "value": "6,67\" P-OLED, FHD+, 120 Hz"
-      },
-      {
-        "label": "Câmeras",
-        "value": "Principal 50 MP | Frontal 32 MP"
-      },
-      {
-        "label": "Bateria",
-        "value": "5.200 mAh (Carregamento 68W)"
-      },
-      {
-        "label": "Sistema",
-        "value": "Android 15 (My UX)"
-      },
-      {
-        "label": "Recursos",
-        "value": "IP68/IP69, NFC, Conectividade 5G"
-      }
-    ],
-    "highlights": [
-      {
-        "title": "Desempenho",
-        "text": "Processador Mediatek Dimensity 7300 para uma experiência fluida."
-      },
-      {
-        "title": "Design",
-        "text": "Tela P-OLED com resolução FHD+ e taxa de atualização de até 120 Hz, nas cores Rosa, Preto e Azul."
-      },
-      {
-        "title": "Câmeras",
-        "text": "Câmera principal de 50 MP e frontal de 32 MP para selfies nítidos."
-      }
-    ],
-    "gallery": [
-      "motorola/edge60-1.webp",
-      "motorola/edge60-2.webp",
-      "motorola/edge60-3.webp",
-      "motorola/edge60-4.webp"
-    ]
-  },
-  {
     "id": 18,
     "brand": "Motorola",
     "name": "EDGE 70 5G FUSION",
+    "slug": "edge-70-5g-fusion",
     "highlight": false,
     "image": "motorola/edge70-1.webp",
-    "price": "A partir de R$ 3.000",
+    "priceValue": 2999,
     "description": "O Moto Edge 70 5G Fusion é um smartphone de alto desempenho que se destaca pela tela Extreme AMOLED de 6,8\" com 144 Hz e brilho de até 5.200 nits, câmera principal Sony LYTIA 710 de 50 MP com estabilização óptica e certificação IP68/IP69.",
     "specs": [
       {
@@ -639,9 +457,10 @@
     "id": 12,
     "brand": "Motorola",
     "name": "MOTO G06",
+    "slug": "moto-g06",
     "highlight": false,
     "image": "motorola/g06-1.webp",
-    "price": "A partir de R$ 1.299",
+    "priceValue": 1399,
     "description": "O Moto G06 é um smartphone de entrada que se destaca pela sua bateria de 5.200 mAh e design resistente, ideal para uso diário.",
     "specs": [
       {
@@ -702,9 +521,10 @@
     "id": 24,
     "brand": "Motorola",
     "name": "MOTO G17 4G",
+    "slug": "moto-g17-4g",
     "highlight": false,
     "image": "motorola/g17-1.webp",
-    "price": "A partir de R$ 1.599",
+    "priceValue": 1599,
     "description": "O Moto G17 é um intermediário completo com tela FHD+ de 6,72\", câmera principal de 50 MP com sensor Sony LYTIA 600 e selfie de 32 MP. Bateria de 5.200 mAh com TurboPower 20W, som estéreo Dolby Atmos e proteção IP64.",
     "specs": [
       {
@@ -765,9 +585,10 @@
     "id": 14,
     "brand": "Motorola",
     "name": "MOTO G56 5G",
+    "slug": "moto-g56-5g",
     "highlight": false,
     "image": "motorola/g56-1.webp",
-    "price": "A partir de R$ 1.899",
+    "priceValue": 2099,
     "description": "O Moto G56 5G é um smartphone intermediário que se destaca pela sua conectividade 5G, bateria de 5.200 mAh e design resistente, ideal para uso diário e streaming.",
     "specs": [
       {
@@ -828,9 +649,10 @@
     "id": 20,
     "brand": "Poco",
     "name": "POCO X8 PRO",
+    "slug": "poco-x8-pro",
     "highlight": false,
     "image": "poco/x8pro-1.webp",
-    "price": "A partir de R$ 3.100",
+    "priceValue": 3700,
     "description": "O POCO X8 Pro é um smartphone de alto desempenho com design moderno e tela AMOLED de alta resolução. Ideal para uso gamer e streaming.",
     "specs": [
       {
@@ -891,9 +713,10 @@
     "id": 21,
     "brand": "Poco",
     "name": "POCO X8 PRO MAX",
+    "slug": "poco-x8-pro-max",
     "highlight": false,
     "image": "poco/x8promax-1.webp",
-    "price": "A partir de R$ 4.000",
+    "priceValue": 4000,
     "description": "O POCO X8 Pro MAX é um smartphone de alto desempenho com design moderno e tela AMOLED de alta resolução. Ideal para uso gamer e streaming.",
     "specs": [
       {
@@ -951,201 +774,13 @@
     ]
   },
   {
-    "id": 3,
-    "brand": "Realme",
-    "name": "REALME C71",
-    "highlight": false,
-    "image": "realme/c71-1.webp",
-    "price": "A partir de R$ 1.599",
-    "description": "O Realme C71 é um smartphone intermediário que se destaca pelo seu processador e design elegante com certificação.",
-    "specs": [
-      {
-        "label": "Processador",
-        "value": "Unisoc T7250"
-      },
-      {
-        "label": "Memória RAM",
-        "value": "6 GB ou 8 GB (+ virtual)"
-      },
-      {
-        "label": "Armazenamento",
-        "value": "128 GB ou 256 GB"
-      },
-      {
-        "label": "Tela",
-        "value": "6,67\" IPS LCD, HD+, 120 Hz"
-      },
-      {
-        "label": "Câmeras",
-        "value": "Principal 50 MP | Frontal 5 MP"
-      },
-      {
-        "label": "Bateria",
-        "value": "6.000 mAh (Carregamento 45W)"
-      },
-      {
-        "label": "Sistema",
-        "value": "Android 15 (Realme UI 6.0)"
-      },
-      {
-        "label": "Recursos",
-        "value": "NFC"
-      }
-    ],
-    "highlights": [
-      {
-        "title": "Resistência",
-        "text": "Projetado para quedas de até 1,5 metros."
-      },
-      {
-        "title": "Design",
-        "text": "Corpo (8,4 mm) e disponível nas cores Branco, Verde e Violeta."
-      },
-      {
-        "title": "Performance",
-        "text": "Adequado para tarefas diárias, bom desempenho para o dia a dia."
-      }
-    ],
-    "gallery": [
-      "realme/c71-1.webp",
-      "realme/c71-2.webp",
-      "realme/c71-3.webp",
-      "realme/c71-4.webp"
-    ]
-  },
-  {
-    "id": 4,
-    "brand": "Realme",
-    "name": "REALME C85",
-    "highlight": false,
-    "image": "realme/c85-1.webp",
-    "price": "A partir de R$ 2.099",
-    "description": "O Realme C85 é um smartphone intermediário que se destaca pelo seu processador e design elegante com certificação IP68/IP69k até 6 metros por 30 minutos.",
-    "specs": [
-      {
-        "label": "Processador",
-        "value": "Mediatek Dimensity 6300"
-      },
-      {
-        "label": "Memória RAM",
-        "value": "6 GB ou 8 GB (+ virtual)"
-      },
-      {
-        "label": "Armazenamento",
-        "value": "128 GB ou 256 GB"
-      },
-      {
-        "label": "Tela",
-        "value": "6,8\" IPS LCD, HD+, 144 Hz"
-      },
-      {
-        "label": "Câmeras",
-        "value": "Principal 50 MP | Frontal 8 MP"
-      },
-      {
-        "label": "Bateria",
-        "value": "7.000 mAh (Carregamento 45W)"
-      },
-      {
-        "label": "Sistema",
-        "value": "Android 15 (Realme UI 6.0)"
-      },
-      {
-        "label": "Recursos",
-        "value": "IP68/IP69k, NFC"
-      }
-    ],
-    "highlights": [
-      {
-        "title": "Resistência",
-        "text": "Projetado para quedas de até 1,5 metros."
-      },
-      {
-        "title": "Design",
-        "text": "Corpo (8,4 mm) e disponível nas cores Azul e Preto."
-      },
-      {
-        "title": "Performance",
-        "text": "Adequado para tarefas diárias, bom desempenho em jogos."
-      }
-    ],
-    "gallery": [
-      "realme/c85-1.webp",
-      "realme/c85-2.webp",
-      "realme/c85-3.webp",
-      "realme/c85-4.webp"
-    ]
-  },
-  {
-    "id": 5,
-    "brand": "Realme",
-    "name": "REALME C85 PRO",
-    "highlight": false,
-    "image": "realme/c85pro-1.webp",
-    "price": "A partir de R$ 2.299",
-    "description": "O Realme C85 Pro é um smartphone intermediário que se destaca pelo seu processador e design elegante com certificação IP68/IP69k até 6 metros por 30 minutos.",
-    "specs": [
-      {
-        "label": "Processador",
-        "value": "Snapdragon 685"
-      },
-      {
-        "label": "Memória RAM",
-        "value": "6 GB ou 8 GB (+ virtual)"
-      },
-      {
-        "label": "Armazenamento",
-        "value": "128 GB ou 256 GB"
-      },
-      {
-        "label": "Tela",
-        "value": "6,8\" AMOLED, FHD+, 120 Hz"
-      },
-      {
-        "label": "Câmeras",
-        "value": "Principal 50 MP | Frontal 8 MP"
-      },
-      {
-        "label": "Bateria",
-        "value": "7.000 mAh (Carregamento 45W)"
-      },
-      {
-        "label": "Sistema",
-        "value": "Android 15 (Realme UI 6.0)"
-      },
-      {
-        "label": "Recursos",
-        "value": "IP68/IP69k, NFC"
-      }
-    ],
-    "highlights": [
-      {
-        "title": "Resistência",
-        "text": "Projetado para quedas de até 1,5 metros."
-      },
-      {
-        "title": "Design",
-        "text": "Corpo (8,1 mm) e disponível nas cores Rosa e Verde."
-      },
-      {
-        "title": "Performance",
-        "text": "Ótimo desempenho para tarefas diárias e jogos."
-      }
-    ],
-    "gallery": [
-      "realme/c85pro-1.webp",
-      "realme/c85pro-2.webp",
-      "realme/c85pro-3.webp",
-      "realme/c85pro-4.webp"
-    ]
-  },
-  {
     "id": 25,
     "brand": "Realme",
     "name": "REALME C100X 4G",
+    "slug": "realme-c100x-4g",
     "highlight": false,
     "image": "realme/c100x-1.webp",
-    "price": "A partir de R$ 1.899",
+    "priceValue": 1899,
     "description": "O Realme C100x é um smartphone focado em bateria e resistência: 8.000 mAh com carregamento SUPERVOOC de 45W, tela de 6,8\" com 120 Hz e certificação MIL-STD-810H com IP64. Ideal para quem não quer se preocupar com tomada no meio do dia.",
     "specs": [
       {
@@ -1203,75 +838,13 @@
     ]
   },
   {
-    "id": 6,
-    "brand": "Realme",
-    "name": "REALME NOTE 70",
-    "highlight": false,
-    "image": "realme/note70-1.webp",
-    "price": "A partir de R$ 1.399",
-    "description": "O Realme Note 70 é um smartphone de entrada com design elegante, certificação IP54 e personalização de LED traseiro.",
-    "specs": [
-      {
-        "label": "Processador",
-        "value": "Unisoc T7250"
-      },
-      {
-        "label": "Memória RAM",
-        "value": "4 GB ou 6 GB (+ virtual)"
-      },
-      {
-        "label": "Armazenamento",
-        "value": "128 GB ou 256 GB"
-      },
-      {
-        "label": "Tela",
-        "value": "6,72\" IPS LCD, HD+, 90 Hz"
-      },
-      {
-        "label": "Câmeras",
-        "value": "Principal 13 MP | Frontal 5 MP"
-      },
-      {
-        "label": "Bateria",
-        "value": "6.300 mAh (Carregamento 15W)"
-      },
-      {
-        "label": "Sistema",
-        "value": "Android 15 (Realme UI 5.0)"
-      },
-      {
-        "label": "Recursos",
-        "value": "IP54"
-      }
-    ],
-    "highlights": [
-      {
-        "title": "Resistência",
-        "text": "Projetado para quedas de até 1,8 metros."
-      },
-      {
-        "title": "Design",
-        "text": "Corpo (7,9 mm) e disponível nas cores Preto e Dourado."
-      },
-      {
-        "title": "Performance",
-        "text": "Ótimo desempenho para tarefas diárias e internet."
-      }
-    ],
-    "gallery": [
-      "realme/note70-1.webp",
-      "realme/note70-2.webp",
-      "realme/note70-3.webp",
-      "realme/note70-4.webp"
-    ]
-  },
-  {
     "id": 1,
     "brand": "Realme",
     "name": "REALME P4 LITE",
+    "slug": "realme-p4-lite",
     "highlight": false,
     "image": "realme/p4lite-1.webp",
-    "price": "A partir de R$ 1.499",
+    "priceValue": 1499,
     "description": "O Realme P4 Lite é um smartphone de entrada que se destaca pela bateria de 6.600 mAh com ótima autonomia, tela de 6,8\" com 120 Hz e suporte a NFC, sendo ideal para o uso diário.",
     "specs": [
       {
@@ -1332,9 +905,10 @@
     "id": 2,
     "brand": "Realme",
     "name": "REALME P4 POWER",
+    "slug": "realme-p4-power",
     "highlight": false,
     "image": "realme/p4power-1.webp",
-    "price": "A partir de R$ 2.699",
+    "priceValue": 2699,
     "description": "O Realme P4 Power é um smartphone intermediário que se destaca pela bateria Titan de 10.001 mAh com carregamento ultra rápido de 80W, tela AMOLED de 6,8\" com 144 Hz e certificação IP69, sendo ideal para quem busca máxima autonomia.",
     "specs": [
       {
@@ -1395,9 +969,10 @@
     "id": 19,
     "brand": "Redmi",
     "name": "NOTE 15 PRO 5G",
+    "slug": "note-15-pro-5g",
     "highlight": false,
     "image": "redmi/note15pro5g-1.webp",
-    "price": "A partir de R$ 2.599",
+    "priceValue": 2799,
     "description": "O Redmi Note 15 Pro 5G é um smartphone de alto desempenho que se destaca pela sua conectividade 5G, bateria, design resistente, ideal para fotografia e entretenimento.",
     "specs": [
       {
@@ -1458,9 +1033,10 @@
     "id": 30,
     "brand": "Redmi",
     "name": "REDMI A7 PRO 4G",
+    "slug": "redmi-a7-pro-4g",
     "highlight": false,
     "image": "redmi/a7pro-1.webp",
-    "price": "A partir de R$ 1.499",
+    "priceValue": 1599,
     "description": "O Redmi A7 Pro 4G é um smartphone de entrada que se destaca pela tela de 6,9\" com 120 Hz, pela bateria de 6.000 mAh com ótima autonomia e pelo Android 16 com HyperOS 3, sendo ideal para o uso diário.",
     "specs": [
       {
@@ -1521,10 +1097,11 @@
     "id": 26,
     "brand": "Redmi",
     "name": "TABLET REDMI PAD 2 4G",
+    "slug": "tablet-redmi-pad-2-4g",
     "highlight": false,
     "image": "redmi/pad2-1.webp",
     "category": "Tablet",
-    "price": "A partir de R$ 2.099",
+    "priceValue": 2099,
     "description": "O Redmi Pad 2 4G é um tablet com tela de 11 polegadas em 2.5K, bateria de 9.000 mAh e conectividade 4G para usar internet móvel em qualquer lugar. Processador Helio G100 Ultra, quatro alto-falantes Dolby Atmos e corpo em metal unibody.",
     "specs": [
       {
@@ -1585,9 +1162,10 @@
     "id": 28,
     "brand": "Samsung",
     "name": "SAMSUNG A07 4G",
+    "slug": "samsung-a07-4g",
     "highlight": false,
     "image": "samsung/a07-1.webp",
-    "price": "A partir de R$ 1.199",
+    "priceValue": 1599,
     "description": "O Galaxy A07 é o smartphone mais acessível da Samsung com tela de 6,7\" HD+ a 90 Hz, câmera principal de 50 MP e 6 anos de atualizações de sistema. Bateria de 5.000 mAh com carregamento de 25W e certificação IP54.",
     "specs": [
       {
@@ -1648,9 +1226,10 @@
     "id": 27,
     "brand": "Samsung",
     "name": "SAMSUNG A17 4G/5G",
+    "slug": "samsung-a17-4g-5g",
     "highlight": false,
     "image": "samsung/a17-1.webp",
-    "price": "A partir de R$ 1.599",
+    "priceValue": 1599,
     "description": "O Galaxy A17 combina tela Super AMOLED de 6,7\" com 90 Hz e câmera principal de 50 MP com estabilização óptica (OIS). Disponível nas versões 4G (Helio G99) e 5G (Exynos 1330), com 6 anos de atualizações de sistema e segurança.",
     "specs": [
       {
@@ -1711,9 +1290,10 @@
     "id": 29,
     "brand": "Tecno",
     "name": "TECNO SPARK GO 3 4G",
+    "slug": "tecno-spark-go-3-4g",
     "highlight": false,
     "image": "tecno/sparkgo3-1.webp",
-    "price": "A partir de R$ 1.499",
+    "priceValue": 1000,
     "description": "O Tecno Spark Go 3 é um smartphone de entrada com tela de 6,74\" a 120 Hz, câmera de 13 MP e bateria de 5.000 mAh. Destaca-se pela certificação IP64 com resistência a quedas de 1,2 metro e pelo recurso FreeLink, que permite mensagens de até 1 km sem Wi-Fi ou rede móvel.",
     "specs": [
       {
@@ -1768,6 +1348,138 @@
       "tecno/sparkgo3-2.webp",
       "tecno/sparkgo3-3.webp",
       "tecno/sparkgo3-4.webp"
+    ]
+  },
+  {
+    "id": 32,
+    "brand": "Motorola",
+    "name": "MOTO G37 5G",
+    "slug": "moto-g37-5g",
+    "highlight": false,
+    "image": "motorola/g37-1.webp",
+    "priceValue": 1699,
+    "description": "O Moto G37 5G combina tela grande de 120 Hz, bateria de 5.200 mAh e desempenho 5G com Dimensity 6300, pensado para o dia a dia com multitarefa fluida.",
+    "specs": [
+      {
+        "label": "Rede",
+        "value": "5G (Sub-6), 4G LTE"
+      },
+      {
+        "label": "Processador",
+        "value": "MediaTek Dimensity 6300 (6 nm)"
+      },
+      {
+        "label": "Memória RAM",
+        "value": "4 GB (+ RAM Boost até 12 GB)"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "128 GB (microSD até 1 TB)"
+      },
+      {
+        "label": "Tela",
+        "value": "6,67\" LCD 120 Hz HD+ (720 x 1604), até 1050 nits"
+      },
+      {
+        "label": "Câmeras",
+        "value": "Principal 50 MP | Frontal 8 MP"
+      },
+      {
+        "label": "Bateria",
+        "value": "5.200 mAh (carregamento 20 W)"
+      },
+      {
+        "label": "Sistema",
+        "value": "Android 16"
+      },
+      {
+        "label": "Proteção",
+        "value": "IP64, Gorilla Glass 7i e som estéreo Dolby Atmos"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Tela 120 Hz",
+        "text": "Painel LCD de 6,67\" com 120 Hz e até 1050 nits para leitura confortável ao ar livre."
+      },
+      {
+        "title": "Bateria para durar",
+        "text": "5.200 mAh com carregamento TurboPower de 20 W para acompanhar o ritmo do dia."
+      },
+      {
+        "title": "5G com RAM Boost",
+        "text": "Dimensity 6300 e RAM Boost com IA para atender e multitarefa sem travar."
+      }
+    ],
+    "gallery": [
+      "motorola/g37-1.webp",
+      "motorola/g37-2.webp"
+    ]
+  },
+  {
+    "id": 33,
+    "brand": "Motorola",
+    "name": "MOTO G47 5G",
+    "slug": "moto-g47-5g",
+    "highlight": false,
+    "image": "motorola/g47-1.webp",
+    "priceValue": 2199,
+    "description": "O Moto G47 5G eleva a experiência com câmera principal de 108 MP, tela de 6,67\" com 120 Hz e bateria de 5.200 mAh em design resistente IP64.",
+    "specs": [
+      {
+        "label": "Rede",
+        "value": "5G (Sub-6), 4G LTE"
+      },
+      {
+        "label": "Processador",
+        "value": "MediaTek Dimensity 6300 (6 nm)"
+      },
+      {
+        "label": "Memória RAM",
+        "value": "4 GB ou 8 GB (+ RAM Boost)"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "128 GB ou 256 GB (microSD até 1 TB)"
+      },
+      {
+        "label": "Tela",
+        "value": "6,67\" LCD 120 Hz, até 1050 nits"
+      },
+      {
+        "label": "Câmeras",
+        "value": "Principal 108 MP + macro 2 MP | Frontal 8 MP"
+      },
+      {
+        "label": "Bateria",
+        "value": "5.200 mAh (carregamento 20 W)"
+      },
+      {
+        "label": "Sistema",
+        "value": "Android 16"
+      },
+      {
+        "label": "Proteção",
+        "value": "IP64, Gorilla Glass 7i e som estéreo Dolby Atmos"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Câmera de 108 MP",
+        "text": "Sensor principal de 108 MP com zoom lossless 3x, retratos e modo noturno com IA."
+      },
+      {
+        "title": "Tela fluida e brilhante",
+        "text": "LCD de 6,67\" com 120 Hz e brilho de até 1050 nits, com Water Touch para uso com a tela molhada."
+      },
+      {
+        "title": "Bateria de 5.200 mAh",
+        "text": "Autonomia para mais de um dia com carregamento TurboPower de 20 W."
+      }
+    ],
+    "gallery": [
+      "motorola/g47-1.webp",
+      "motorola/g47-2.webp"
     ]
   }
 ]

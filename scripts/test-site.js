@@ -512,14 +512,14 @@ function main() {
               }
             });
           }
-          if (product.price !== undefined && (typeof product.price !== 'string' || !product.price.trim())) {
-            productFail('price inválido', 'deve ser string não-vazia');
+          if (typeof product.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slug)) {
+            productFail('slug inválido', String(product.slug));
           }
           if (
-            product.specialPrice !== undefined &&
-            (typeof product.specialPrice !== 'string' || !product.specialPrice.trim())
+            product.priceValue !== undefined &&
+            (!Number.isInteger(product.priceValue) || product.priceValue < 1)
           ) {
-            productFail('specialPrice inválido', 'deve ser string não-vazia');
+            productFail('priceValue inválido', 'deve ser inteiro >= 1 (BRL)');
           }
         });
 

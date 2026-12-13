@@ -24,11 +24,13 @@
 
     /** @type {ModalState} */
     const state = {
+        currentProductId: null,
         lightboxImages: [],
         lightboxCurrentIdx: 0,
         touchStartX: 0,
         modalGallery: [],
         morphSource: null,
+        lastFocusedTrigger: null,
         releaseFocusTrap: null,
         releaseScrollLock: null
     };
@@ -208,7 +210,7 @@
         if (galleryImages.length === 0) {
             return `<div class="w-full flex items-center justify-center h-full"><i class="fa-solid fa-mobile-screen text-8xl" style="color:rgba(20,20,20,0.2);"></i></div>`;
         }
-        return `<div class="w-full flex flex-col gap-3 p-3">${galleryImages.map((img, i) => `<div class="w-full aspect-video rounded-sm overflow-hidden relative cursor-zoom-in group transition-all duration-300 modal-thumb" style="background-color:#f5f2ea; border:1px solid rgba(20,20,20,0.1); --thumb-delay: ${Math.min(i, 6) * 80}ms;" data-lightbox-open="${i}" title="Clique para ampliar"><img ${i === 0 ? 'id="modal-hero-img" ' : ''}src="${escapeHTML(img)}" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><div class="absolute inset-0 flex items-end justify-center pb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background-color:rgba(20,20,20,0.1);"><span class="text-[9px] font-sans uppercase tracking-widest px-2 py-1 rounded-sm" style="background-color:#141414; color:#f5f2ea;">Ampliar</span></div></div>`).join('')}</div>`;
+        return `<div class="w-full flex flex-col gap-3 p-3">${galleryImages.map((img, i) => `<button type="button" class="w-full aspect-video rounded-sm overflow-hidden relative cursor-zoom-in group transition-all duration-300 modal-thumb block" style="background-color:#f5f2ea; border:1px solid rgba(20,20,20,0.1); padding:0; --thumb-delay: ${Math.min(i, 6) * 80}ms;" data-lightbox-open="${i}" aria-label="Ampliar imagem ${i + 1}" title="Clique para ampliar"><img ${i === 0 ? 'id="modal-hero-img" ' : ''}src="${escapeHTML(img)}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 flex items-end justify-center pb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background-color:rgba(20,20,20,0.1); pointer-events:none;"><span class="text-[9px] font-sans uppercase tracking-widest px-2 py-1 rounded-sm" style="background-color:#141414; color:#f5f2ea;">Ampliar</span></span></button>`).join('')}</div>`;
     }
 
     /**
@@ -232,14 +234,25 @@
     /**
      * @param {number} id
      * @param {HTMLImageElement | null} [sourceImg]
+     * @param {{ pushHash?: boolean }} [options]
      * @returns {void}
      */
-    function openModal(id, sourceImg) {
+    function openModal(id, sourceImg, options) {
         if (!dom.modal || !dom.modalContainer || !dom.modalContent) return;
         window.playUIClick?.();
         const product = getProducts().find(p => p.id === id);
         if (!product) return;
+        state.currentProductId = product.id;
         state.morphSource = sourceImg || null;
+        state.lastFocusedTrigger = sourceImg
+            ? (sourceImg.closest('[data-open-product]') || sourceImg)
+            : document.activeElement;
+        if (options?.pushHash !== false && product.slug) {
+            const targetHash = `#produto-${product.slug}`;
+            if (window.location.hash !== targetHash) {
+                window.history.pushState({ productSlug: product.slug }, '', targetHash);
+            }
+        }
         document.title = `${product.name} | Miplace Magazine`;
         window.trackEvent?.('view_item', { item_id: String(product.id), item_name: product.name, item_brand: product.brand });
 
@@ -256,6 +269,12 @@
             <i class="fa-regular fa-heart heart-outline" aria-hidden="true"></i>
             <i class="fa-solid fa-heart heart-filled" aria-hidden="true"></i>
         </button>`;
+        const shareButton = `<button type="button" id="modal-share-btn" data-share-product aria-label="Compartilhar ${escapeHTML(product.name)}" title="Compartilhar produto" class="wishlist-btn" style="top:16px;right:112px;width:44px;height:44px;">
+            <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+        </button>`;
+        const priceLabel = product.availability === 'on-request'
+            ? 'Sob Consulta'
+            : (typeof product.priceValue === 'number' ? `A partir de ${window.formatBRL(product.priceValue)}` : '');
 
         if (product.description) {
             dom.modalContent.innerHTML = `
@@ -265,7 +284,7 @@
                 <div class="w-full md:w-7/12 px-8 py-10 md:px-14 md:py-12 flex flex-col overflow-y-auto modal-scroll-pane modal-cascade" style="background-color:#f5f2ea; color:#141414; max-height:95vh;">
                     <div class="mb-3"><span class="font-sans text-[10px] font-bold uppercase tracking-[0.2em]" style="color:#4a4641;">${escapeHTML(product.brand)}</span></div>
                     <h2 class="font-serif text-4xl md:text-5xl font-bold mb-5 leading-none" style="color:#141414;">${escapeHTML(product.name)}</h2>
-                    ${product.price ? `<p class="font-sans text-xl font-bold pb-4 mb-8 inline-block w-max" style="color:#141414; border-bottom:2px solid #141414;">${escapeHTML(product.price)}</p>` : ''}
+                    ${priceLabel ? `<p class="font-sans text-xl font-bold pb-4 mb-8 inline-block w-max" style="color:#141414; border-bottom:2px solid #141414;">${escapeHTML(priceLabel)}</p>` : ''}
                     <p class="font-sans text-sm md:text-base leading-relaxed mb-8" style="color:#4a4641;">${escapeHTML(product.description)}</p>
                     ${highlightsHTML}${specsHTML}
                     <div class="mt-12 pt-10 w-full relative" style="border-top:1px solid #141414;">
@@ -273,7 +292,7 @@
                         <div class="relative w-full">${contactsHTML}</div>
                     </div>
                 </div>
-                ${wishlistButton}`;
+                ${wishlistButton}${shareButton}`;
         } else {
             dom.modalContent.innerHTML = `
                 <div class="w-full p-12 flex flex-col items-center justify-center min-h-[40vh] text-center" style="background-color:#f5f2ea;">
@@ -281,13 +300,14 @@
                         ${product.image ? `<img src="${escapeHTML(product.image)}" class="w-20 h-20 object-contain" decoding="async" alt="${escapeHTML(product.name)}">` : `<i class="fa-solid fa-mobile-screen text-4xl" style="color:rgba(20,20,20,0.2);"></i>`}
                     </div>
                     <h2 class="font-serif text-3xl font-bold mb-4" style="color:#141414;">${escapeHTML(product.name)}</h2>
+                    ${priceLabel ? `<p class="font-sans text-lg font-bold mb-4" style="color:#141414;">${escapeHTML(priceLabel)}</p>` : ''}
                     <p class="font-sans mb-8" style="color:#4a4641;">Ainda estamos preparando os detalhes deste editorial.</p>
                     <div class="mt-8 pt-8 w-full text-left relative" style="border-top:1px solid #141414;">
                         <h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4 text-center" style="color:#141414;">Escolha a cidade para comprar</h4>
                         <div class="relative w-full">${contactsHTML}</div>
                     </div>
                 </div>
-                ${wishlistButton}`;
+                ${wishlistButton}${shareButton}`;
         }
 
         dom.modal.classList.remove('hidden');
@@ -344,6 +364,12 @@
             state.releaseScrollLock();
             state.releaseScrollLock = null;
         }
+        state.currentProductId = null;
+        if (window.location.hash.startsWith('#produto-')) {
+            const url = new URL(window.location.href);
+            url.hash = '';
+            window.history.replaceState({}, '', url.toString());
+        }
 
         // Véu recolhe e a imagem devolve-se à posição do card (FLIP reverso)
         const veil = dom.modal.querySelector('.modal-veil');
@@ -370,6 +396,11 @@
             state.modalGallery = [];
             state.morphSource = null;
             document.title = 'MIPLACE MAGAZINE | Catálogo Exclusivo';
+            const trigger = state.lastFocusedTrigger;
+            state.lastFocusedTrigger = null;
+            if (trigger instanceof HTMLElement && trigger.isConnected) {
+                trigger.focus({ preventScroll: true });
+            }
         }, 330);
     }
 
@@ -471,6 +502,60 @@
         }, 300);
     }
 
+    /**
+     * Abre um produto pelo slug (deep link #produto-<slug>).
+     * @param {string} slug
+     * @returns {boolean} true se o produto existe
+     */
+    function openProductBySlug(slug) {
+        const product = getProducts().find(p => p.slug === slug);
+        if (!product) return false;
+        if (state.currentProductId === product.id) return true;
+        openModal(product.id, null, { pushHash: false });
+        return true;
+    }
+
+    /** @returns {void} */
+    function handleHashRoute() {
+        const match = window.location.hash.match(/^#produto-(.+)$/);
+        if (match && openProductBySlug(decodeURIComponent(match[1]))) return;
+        if (state.currentProductId && dom.modal && !dom.modal.classList.contains('hidden')) closeModal();
+    }
+
+    /**
+     * Compartilha o produto aberto (Web Share ou área de transferência).
+     * @param {HTMLElement} button
+     * @returns {Promise<void>}
+     */
+    async function shareCurrentProduct(button) {
+        const product = getProducts().find(p => p.id === state.currentProductId);
+        if (!product || !product.slug) return;
+        const url = new URL(window.location.href);
+        url.hash = `produto-${product.slug}`;
+        const shareUrl = url.toString();
+        const nav = /** @type {Navigator & { share?: (data: { title?: string, text?: string, url?: string }) => Promise<void> }} */ (navigator);
+        if (typeof nav.share === 'function') {
+            try { await nav.share({ title: `${product.name} | Miplace`, text: `Confira o ${product.name} na Miplace`, url: shareUrl }); } catch (_e) { /* usuário cancelou */ }
+            return;
+        }
+        if (navigator.clipboard) {
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                const icon = button.querySelector('i');
+                button.setAttribute('aria-label', 'Link copiado');
+                button.setAttribute('title', 'Link copiado!');
+                if (icon) { icon.classList.remove('fa-share-nodes'); icon.classList.add('fa-check'); }
+                window.setTimeout(() => {
+                    button.setAttribute('aria-label', `Compartilhar ${product.name}`);
+                    button.setAttribute('title', 'Compartilhar produto');
+                    if (icon) { icon.classList.add('fa-share-nodes'); icon.classList.remove('fa-check'); }
+                }, 1600);
+                return;
+            } catch (_e) { /* cai para o prompt abaixo */ }
+        }
+        window.prompt('Copie o link do produto:', shareUrl);
+    }
+
     /** @returns {void} */
     function initModal() {
         dom.modal = document.getElementById('product-modal');
@@ -562,6 +647,13 @@
         // Delegation: lightbox open + wishlist toggle
         dom.modalContent.addEventListener('click', e => {
             const target = /** @type {Element} */ (/** @type {unknown} */ (e.target));
+            const shareBtn = target.closest('[data-share-product]');
+            if (shareBtn instanceof HTMLElement) {
+                e.preventDefault();
+                e.stopPropagation();
+                void shareCurrentProduct(shareBtn);
+                return;
+            }
             const wishlistBtn = target.closest('[data-wishlist-toggle]');
             if (wishlistBtn) {
                 e.preventDefault();
@@ -642,6 +734,9 @@
                 if (e.key === 'ArrowLeft') lightboxNavigate(-1);
             }
         });
+
+        window.addEventListener('hashchange', handleHashRoute);
+        handleHashRoute();
     }
 
     // Expor API pública usada por app.js e pelo HTML inline.
@@ -653,6 +748,8 @@
         openLightbox,
         lightboxNavigate,
         closeLightbox,
+        openProductBySlug,
+        initProductRoute: handleHashRoute,
         initModal
     });
 })();
