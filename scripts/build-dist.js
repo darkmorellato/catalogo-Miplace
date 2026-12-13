@@ -41,7 +41,7 @@ for (const p of products) {
     }
 }
 
-const dirs = ['modules', 'fonts', 'favicon_io', 'audio', 'videos', 'lojas', ...imageDirs];
+const dirs = ['modules', 'fonts', 'favicon_io', 'audio', 'videos', ...imageDirs];
 
 let copied = 0;
 function copy(rel) {

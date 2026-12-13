@@ -10,7 +10,6 @@ const STORES = [
         name: 'Miplace XV Prime',
         city: 'Piracicaba',
         hours: 'Seg a sex · 9h–18h | Sáb · 9h–14h',
-        photo: 'lojas/miplace-xv.webp',
         logo: { jpg: 'logo/xv (1).webp', png: 'logo/xv (1).webp' },
         address: {
             street: 'R. Quinze de Novembro, 936 - Centro',
@@ -29,7 +28,6 @@ const STORES = [
         name: 'Miplace Honor',
         city: 'Piracicaba',
         hours: 'Seg a sex · 9h–18h | Sáb · 9h–14h',
-        photo: 'lojas/miplace-honor.webp',
         logo: { jpg: 'logo/dp (1).webp', png: 'logo/dp (1).webp' },
         address: {
             street: 'R. Dom Pedro II, 857 - Centro',
@@ -48,7 +46,6 @@ const STORES = [
         name: 'Miplace Realme',
         city: 'Piracicaba',
         hours: 'Seg a sex · 9h–18h | Sáb · 9h–14h',
-        photo: 'lojas/miplace-benjamin.webp',
         logo: { jpg: 'logo/realme (1).webp', png: 'logo/realme (1).webp' },
         address: {
             street: 'R. Benjamin Constant, 1230 - Centro',
@@ -67,7 +64,6 @@ const STORES = [
         name: 'Miplace Premium',
         city: 'Amparo',
         hours: 'Seg a sex · 9h–18h | Sáb · 9h–16h',
-        photo: 'lojas/miplace-premium.webp',
         logo: { jpg: 'logo/pr (1).webp', png: 'logo/pr (1).webp' },
         address: {
             street: 'R. Treze de Maio, 26 - Centro',
@@ -161,7 +157,6 @@ function renderStoreCards(containerId) {
         grouped[city].forEach(store => {
             html += `
                     <article class="store-card">
-                        ${store.photo ? `<img class="store-photo" src="${esc(store.photo)}" alt="Loja ${esc(store.name)}" loading="lazy" width="640" height="800">` : ''}
                         <div class="store-card-head">
                             <img src="${store.logo.jpg}" loading="lazy" onerror="this.onerror=null; this.src='${store.logo.png}';" alt="Logo ${esc(store.name)}" width="56" height="56" class="store-logo">
                             <div>

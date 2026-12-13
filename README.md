@@ -1,9 +1,9 @@
 # Miplace Group — site corporativo e catálogo
 
-Site institucional e catálogo digital da Miplace Group, grupo de varejo de tecnologia com operação em Piracicaba e Amparo (SP). A versão 2.5.0 mantém o reposicionamento corporativo, o scroll editorial reversível, o áudio com início no primeiro clique e o formulário com envio pelo Resend, telefone mascarado, validação de e-mail real e limite de tentativas mais claro. O catálogo agora tem 23 produtos com preço numérico em BRL, filtro por faixa de preço, link direto por produto (`#produto-<slug>`) e é ordenado por marca e modelo em ordem alfabética.
+Site institucional e catálogo digital da Miplace Group, grupo de varejo de tecnologia com operação em Piracicaba e Amparo (SP). A versão 2.5.1 mantém o reposicionamento corporativo, o scroll editorial reversível, o áudio com início no primeiro clique e o formulário com envio pelo Resend, telefone mascarado, validação de e-mail real e limite de tentativas mais claro. O catálogo agora tem 23 produtos com preço numérico em BRL, filtro por faixa de preço, link direto por produto (`#produto-<slug>`) e é ordenado por marca e modelo em ordem alfabética.
 
 - **Produção:** https://miplace.ind.br/
-- **Versão de entrega:** 2.5.0 (13 de dezembro de 2026)
+- **Versão de entrega:** 2.5.1 (13 de dezembro de 2026)
 - **Stack:** HTML, CSS e JavaScript vanilla, Tailwind CSS v4, PWA e Cloudflare Pages
 - **Idioma padrão:** português (Brasil), com camada corporativa em inglês e espanhol
 

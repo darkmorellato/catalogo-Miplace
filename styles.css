@@ -1749,16 +1749,6 @@ body {
     margin-bottom: 18px;
 }
 
-.store-photo {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16/9;
-    object-fit: cover;
-    object-position: center 30%;
-    margin-bottom: 18px;
-    background: var(--paper-2);
-}
-
 .store-hours {
     display: flex;
     align-items: center;

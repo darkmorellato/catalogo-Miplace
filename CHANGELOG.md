@@ -4,6 +4,12 @@ Todas as mudanças relevantes deste site são registradas aqui. O formato segue,
 
 > Registro da versão 2.5.0 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
 
+## [2.5.1] - 2026-12-13
+
+### Revertido
+
+- Fotos do Instagram (manifesto e cards das lojas) removidas a pedido do dono: o manifesto volta aos renders de produto anteriores e os cards de Presença voltam a exibir só o logo. Horários e handles corrigidos foram mantidos.
+
 ## [2.5.0] - 2026-12-13
 
 ### Adicionado

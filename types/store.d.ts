@@ -35,7 +35,6 @@ interface Store {
   name: string;
   city: string;
   hours: string;
-  photo?: string;
   logo: StoreLogo;
   address: StoreAddress;
   phone: string;
