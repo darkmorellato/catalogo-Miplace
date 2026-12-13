@@ -42,6 +42,7 @@
 - **26 — Assuntos do formulário:** opções "Privacidade" e "Acessibilidade" adicionadas em PT/EN/ES.
 - **17 — Horários:** `openingHoursSpecification` removido do JSON-LD até confirmação; a seção Presença continua exibindo os endereços reais.
 - **Vazamento de arquivos internos:** `.vercelignore` exclui docs, scripts de desenvolvimento, design, CI e o MP3 não referenciado.
+- **29 — Teste runtime/E2E:** resolvido na v2.3.1 com Playwright + axe (`npm run test:e2e`, 13 testes no CI): catálogo, modal/deep link, wishlist, i18n, formulário, analytics, concierge e auditoria de acessibilidade da home/modal/drawer.
 
 ## Regra
 

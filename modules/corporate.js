@@ -100,6 +100,8 @@
             button.setAttribute('aria-expanded', String(open));
             button.setAttribute('aria-label', t(open ? 'header.close' : 'header.menu'));
             menu.setAttribute('aria-hidden', String(!open));
+            if (open) menu.removeAttribute('inert');
+            else menu.setAttribute('inert', '');
             document.body.classList.toggle('menu-open', open);
         };
 

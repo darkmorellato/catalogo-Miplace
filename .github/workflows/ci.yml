@@ -52,5 +52,11 @@ jobs:
       - name: Testes de site (quando existirem)
         run: npm run test:site --if-present
 
+      - name: Instalar Chromium (Playwright)
+        run: npx playwright install --with-deps chromium
+
+      - name: Testes E2E e acessibilidade (Playwright + axe)
+        run: npm run test:e2e
+
       - name: Build
         run: npm run build

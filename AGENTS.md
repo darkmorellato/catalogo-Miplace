@@ -204,3 +204,9 @@ catalogo-Miplace-main/
 - **Scroll único:** `modules/scroll.js` expõe `window.MiplaceScroll.subscribe(fn)`/`get()` com `{scrollY, progress}` no mesmo rAF dos `[data-scroll]`; consumidores migrados: `app.js` (progresso/back-to-top, rect do parallax, invalidação dos links magnéticos), `modules/ui.js` (parallax dos cards) e `modules/corporate.js` (header sticky). Fallbacks com listener próprio permanecem se o módulo não carregar.
 - **Decisões adiadas:** estilos inline dos templates JS (75×) seguem como estão — migração para classes é pré-requisito da Fase 4 (tirar `'unsafe-inline'` de `style-src`); minificação de JS não entrou (comprimir no repo destruiria a legibilidade das fontes e a Vercel já comprime as respostas).
 - **Release:** bump 2.3.0 (`package.json`, `?v=`, `ASSET_VERSION`, `BUILD_TIMESTAMP`).
+
+## 18. Qualidade v2.3.1 — Fase 3 (2026-12-13)
+
+- **E2E:** Playwright (`playwright.config.js`, `tests/e2e/`, servidor estático local) com 13 testes: filtros de marca/preço, busca sem acentos, modal por teclado + hash + compartilhar (clipboard), deep link, wishlist completa e importação por URL, troca de idioma, máscara/validação do formulário, sanitização de PII do `analytics.js` e intent do `concierge.js` via contexto real do browser. `npm run test:e2e`; no CI após `npm ci` com `npx playwright install --with-deps chromium`.
+- **Axe:** home, modal aberto e drawer aberto sem violações críticas/sérias. Achados corrigidos na origem: `inert` em `#mobile-menu`/`#wishlist-drawer` fechados, contraste de `.exp-index` (dourado), `.commitments-*` e `.footer-col h3`, `aria-label` dos links de loja com o texto visível, `<h4>→<h3>` no nome do produto, `role="listitem"` na wishlist e `role="region"` na barra utilitária.
+- **Release:** bump 2.3.1 (correções mexeram em CSS/JS/HTML com cache immutable).

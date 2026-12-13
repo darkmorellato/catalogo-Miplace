@@ -1,6 +1,6 @@
 {
   "name": "catalogo-miplace",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "private": true,
   "description": "Website corporativo Miplace Group — tecnologia, catálogo e atendimento",
   "scripts": {
@@ -10,6 +10,7 @@
     "generate:schema": "node scripts/generate-product-schema.js",
     "optimize:images": "node scripts/optimize-images.js",
     "test:api": "node scripts/test-api.js",
+    "test:e2e": "playwright test",
     "test": "node scripts/validate-products.js && node scripts/test-snapshot.js && node scripts/check-consistency.js && node scripts/test-api.js",
     "test:site": "node scripts/test-site.js",
     "lint": "eslint app.js stores.js modules/ scripts/",
@@ -22,6 +23,8 @@
     "build": "npm run check:consistency && npm run validate:products && npm run generate:schema && npm run lint && npm run typecheck && npm run build:css"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/cli": "^4.3.3",
     "ajv": "^8.17.1",
     "eslint": "^10.11.0",

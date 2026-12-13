@@ -2,7 +2,17 @@
 
 Todas as mudanças relevantes deste site são registradas aqui. O formato segue, como referência, o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); o versionamento segue SemVer.
 
-> Registro da versão 2.3.0 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+> Registro da versão 2.3.1 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+
+## [2.3.1] - 2026-12-13
+
+### Adicionado
+
+- Fase 3 (qualidade): suíte E2E com Playwright (`npm run test:e2e`, 13 testes) cobrindo filtros/busca do catálogo, modal por teclado e deep link, compartilhar, wishlist (card, drawer, importação), i18n, formulário, sanitização do analytics, matching do concierge e auditorias axe — roda no CI com Chromium.
+
+### Corrigido
+
+- Acessibilidade a partir dos achados do axe: `inert` no menu mobile e no drawer fechados (eram `aria-hidden` com foco), contraste AA nos índices do manifesto, textos de Compromissos e títulos do rodapé, `aria-label` dos links de lojas incluindo o texto visível, nome do produto do card como `<h3>`, `role="listitem"` nos itens da wishlist e landmark na barra utilitária.
 
 ## [2.3.0] - 2026-12-13
 

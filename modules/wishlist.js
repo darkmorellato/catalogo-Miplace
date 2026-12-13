@@ -288,6 +288,7 @@
         drawer.overlay?.classList.add('open');
         drawer.panel.classList.add('open');
         drawer.panel.setAttribute('aria-hidden', 'false');
+        drawer.panel.removeAttribute('inert');
         drawer.fab.setAttribute('aria-expanded', 'true');
         requestAnimationFrame(() => drawer.closeBtn?.focus());
         drawer.releaseScrollLock = window.lockBodyScroll();
@@ -301,6 +302,7 @@
         drawer.overlay?.classList.remove('open');
         drawer.panel.classList.remove('open');
         drawer.panel.setAttribute('aria-hidden', 'true');
+        drawer.panel.setAttribute('inert', '');
         drawer.fab.setAttribute('aria-expanded', 'false');
         if (drawer.releaseScrollLock) {
             drawer.releaseScrollLock();
@@ -350,7 +352,7 @@
                 ? 'Sob Consulta'
                 : (typeof p.priceValue === 'number' ? window.formatBRL(p.priceValue) : 'Consulte');
             return `
-            <div class="wishlist-item" data-open-product="${p.id}">
+            <div class="wishlist-item" role="listitem" data-open-product="${p.id}">
                 <div class="wishlist-item-image">
                     ${p.image ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" decoding="async">` : `<svg class="mi-icon" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-mobile"></use></svg>`}
                 </div>

@@ -11,6 +11,7 @@ README.md
 CHANGELOG.md
 
 # Scripts de desenvolvimento (validate-products.js é usado no build e permanece)
+playwright.config.js
 scripts/test-site.js
 scripts/test-snapshot.js
 scripts/convert-webp.js

@@ -162,9 +162,9 @@ function renderStoreCards(containerId) {
                             <span>${esc(store.address.street)}<br>CEP: ${esc(store.address.cep)}</span>
                         </a>
                         <div class="store-links">
-                            <a href="${store.instagram.url}" target="_blank" rel="noopener noreferrer" class="link-instagram" aria-label="Instagram ${esc(store.name)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-instagram"></use></svg> ${esc(store.instagram.handle)}</a>
-                            <a href="${store.facebook.url}" target="_blank" rel="noopener noreferrer" class="link-facebook" aria-label="Facebook ${esc(store.name)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-facebook"></use></svg> ${esc(store.facebook.name)}</a>
-                            <a href="https://wa.me/${store.whatsapp}" target="_blank" rel="noopener noreferrer" class="link-whatsapp" aria-label="WhatsApp ${esc(store.name)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-whatsapp"></use></svg> ${esc(store.phoneDisplay)}</a>
+                            <a href="${store.instagram.url}" target="_blank" rel="noopener noreferrer" class="link-instagram" aria-label="Instagram da ${esc(store.name)}: ${esc(store.instagram.handle)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-instagram"></use></svg> ${esc(store.instagram.handle)}</a>
+                            <a href="${store.facebook.url}" target="_blank" rel="noopener noreferrer" class="link-facebook" aria-label="Facebook: ${esc(store.facebook.name)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-facebook"></use></svg> ${esc(store.facebook.name)}</a>
+                            <a href="https://wa.me/${store.whatsapp}" target="_blank" rel="noopener noreferrer" class="link-whatsapp" aria-label="WhatsApp da ${esc(store.name)}: ${esc(store.phoneDisplay)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-whatsapp"></use></svg> ${esc(store.phoneDisplay)}</a>
                         </div>
                     </article>`;
         });
