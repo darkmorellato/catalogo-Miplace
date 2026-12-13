@@ -1,0 +1,10 @@
+/* Elementos fixos que sobrepõem as seções na captura de elemento. */
+#scroll-progress,
+#back-to-top,
+#wishlist-fab,
+#audio-control,
+#miplace-concierge,
+.utility-bar,
+#navbar {
+    visibility: hidden !important;
+}

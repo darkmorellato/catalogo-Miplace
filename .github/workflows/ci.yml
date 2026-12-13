@@ -1,8 +1,7 @@
 name: CI
 
 # Qualidade obrigatória antes do merge. O deploy é feito pela integração
-# Git da Vercel (preview por PR e produção no merge para main), não por este
-# workflow: assim nenhum token da Vercel precisa existir no GitHub.
+# Git do Cloudflare Pages, não por este workflow.
 on:
   push:
     branches: [main]
