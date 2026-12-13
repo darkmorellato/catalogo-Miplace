@@ -713,7 +713,7 @@
                 --c-paper-2: #ebe7dd;
                 --c-ink: #141414;
                 --c-ink-2: #4a4641;
-                --c-ink-3: #79736b;
+                --c-ink-3: #675f55;
                 --c-accent: #8c1d1d;
                 --c-gold: #b9965a;
                 --c-forest: #173b32;

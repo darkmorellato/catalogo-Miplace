@@ -175,54 +175,6 @@ function renderStoreCards(containerId) {
     container.innerHTML = html;
 }
 
-/**
- * @returns {void}
- */
-function injectSchemaOrg() {
-    const el = document.getElementById('schema-org');
-    if (!el) return;
-    /* eslint-disable quotes -- Schema.org exige aspas duplas em todas as chaves/valores */
-    const schema = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Organization",
-                "@id": "https://miplacemagazine.com.br/#organization",
-                "name": "Miplace Group",
-                "alternateName": "Miplace Magazine",
-                "description": "Grupo brasileiro de tecnologia e lifestyle com curadoria global, quatro lojas em Piracicaba e Amparo e parcelamento em até 24x no boleto.",
-                "url": "https://miplacemagazine.com.br/",
-                "logo": "https://miplacemagazine.com.br/favicon_io/android-chrome-512x512.png",
-                "sameAs": Array.from(new Set(STORES.flatMap(store => [store.instagram.url, store.facebook.url]))),
-                "location": STORES.map(store => ({
-                    "@type": "Store",
-                    "name": store.name,
-                    "address": {
-                        "@type": "PostalAddress",
-                        "streetAddress": store.address.street,
-                        "addressLocality": store.city,
-                        "addressRegion": "SP",
-                        "postalCode": store.address.cep,
-                        "addressCountry": "BR"
-                    },
-                    "geo": { "@type": "GeoCoordinates", "latitude": store.geo.lat, "longitude": store.geo.lng },
-                    "telephone": store.phone
-                }))
-            },
-            {
-                "@type": "WebSite",
-                "@id": "https://miplacemagazine.com.br/#website",
-                "url": "https://miplacemagazine.com.br/",
-                "name": "Miplace Group",
-                "inLanguage": ["pt-BR", "en", "es"],
-                "publisher": { "@id": "https://miplacemagazine.com.br/#organization" }
-            }
-        ]
-    };
-    /* eslint-enable quotes */
-    el.textContent = JSON.stringify(schema);
-}
-
 // Expor constantes e helpers no objeto global de uma só vez (silencia
 // `no-unused-vars` do ESLint, já que algumas funções públicas são consumidas
 // via `window.*` pelo app.js / HTML inline).
@@ -231,4 +183,3 @@ window.getStoresByCity = getStoresByCity;
 window.renderContactDropdown = renderContactDropdown;
 window.renderContactLinks = renderContactLinks;
 window.renderStoreCards = renderStoreCards;
-window.injectSchemaOrg = injectSchemaOrg;

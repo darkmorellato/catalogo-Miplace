@@ -378,39 +378,6 @@
     }
 
     /** @returns {void} */
-    function setupCountUp() {
-        const els = document.querySelectorAll('.count-up');
-        if (!els.length) return;
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateCountUp(entry.target);
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.5 });
-        els.forEach(el => observer.observe(el));
-    }
-
-    /**
-     * @param {Element} el
-     * @returns {void}
-     */
-    function animateCountUp(el) {
-        const target = parseInt(el.getAttribute('data-target') || '0', 10);
-        const suffix = el.getAttribute('data-suffix') || '';
-        const duration = 1800;
-        const start = performance.now();
-        function step(/** @type {DOMHighResTimeStamp} */ now) {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = Math.floor(eased * target) + suffix;
-            if (progress < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-    }
-
-    /** @returns {void} */
     function setupImageErrorFallback() {
         document.addEventListener('error', e => {
             const target = /** @type {EventTarget | null} */ (e.target);
@@ -514,7 +481,6 @@
         setupMagneticLinks();
         setupRipple();
         setupShimmer();
-        setupCountUp();
         setupImageErrorFallback();
     }
 

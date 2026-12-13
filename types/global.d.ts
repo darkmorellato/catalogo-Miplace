@@ -50,7 +50,6 @@ declare global {
     openLightbox: (src: string, idx?: number) => void;
     lightboxNavigate: (dir: number) => void;
     closeLightbox: () => void;
-    injectSchemaOrg: () => void;
     renderContactDropdown: (id: string) => void;
     renderContactLinks: (id: string) => void;
     renderStoreCards: (id: string) => void;

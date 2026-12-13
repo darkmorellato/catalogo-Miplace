@@ -167,10 +167,10 @@
                     </div>
                     <div class="flex justify-between items-end mb-3 pb-2" style="border-bottom:1px solid rgba(20,20,20,0.1);">
                         <span class="font-sans text-[10px] font-bold uppercase tracking-[0.2em]" style="color:#4a4641;">${escapeHTML(p.brand)}</span>
-                        <span class="font-sans text-[9px] uppercase tracking-widest" style="color:#79736b;">Ref. ${String(p.id).padStart(3, '0')}</span>
+                        <span class="font-sans text-[9px] uppercase tracking-widest" style="color:#675f55;">Ref. ${String(p.id).padStart(3, '0')}</span>
                     </div>
                     <h4 class="font-serif ${titleSize} leading-none tracking-tight mb-2" style="color:#141414;">${escapeHTML(p.name)}</h4>
-                    ${microSpecs ? `<p class="font-sans text-[10px] uppercase tracking-[0.15em] truncate" style="color:#79736b;">${escapeHTML(microSpecs)}</p>` : ''}
+                    ${microSpecs ? `<p class="font-sans text-[10px] uppercase tracking-[0.15em] truncate" style="color:#675f55;">${escapeHTML(microSpecs)}</p>` : ''}
                 </div>
                 <div class="mt-6 flex items-end justify-between pt-4" style="border-top:1px solid rgba(20,20,20,0.1);">
                     <div class="font-sans text-sm">

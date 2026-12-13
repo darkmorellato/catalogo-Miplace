@@ -6,7 +6,11 @@
   "scripts": {
     "validate:products": "node scripts/validate-products.js",
     "test:snapshot": "node scripts/test-snapshot.js",
-    "test": "node scripts/validate-products.js && node scripts/test-snapshot.js",
+    "check:consistency": "node scripts/check-consistency.js",
+    "generate:schema": "node scripts/generate-product-schema.js",
+    "optimize:images": "node scripts/optimize-images.js",
+    "test:api": "node scripts/test-api.js",
+    "test": "node scripts/validate-products.js && node scripts/test-snapshot.js && node scripts/check-consistency.js && node scripts/test-api.js",
     "test:site": "node scripts/test-site.js",
     "lint": "eslint app.js stores.js modules/ scripts/",
     "lint:fix": "eslint --fix app.js stores.js modules/ scripts/",
@@ -15,7 +19,7 @@
     "watch:css": "tailwindcss -i ./src/input.css -o ./tailwind.css --watch",
     "dev": "npm-run-all --parallel watch:css serve",
     "serve": "npx serve .",
-    "build": "npm run validate:products && npm run lint:fix && npm run typecheck && npm run build:css"
+    "build": "npm run check:consistency && npm run validate:products && npm run generate:schema && npm run lint && npm run typecheck && npm run build:css"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",

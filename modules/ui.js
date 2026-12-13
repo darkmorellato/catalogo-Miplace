@@ -90,15 +90,6 @@
         };
     }
 
-    /**
-     * @param {string} eventName
-     * @param {Record<string, any>} [_params]
-     * @returns {void}
-     */
-    function trackEvent(eventName, _params = {}) {
-        // Vercel Analytics é capturado automaticamente pelo script injetado
-    }
-
     /** @type {AudioContext | null} */
     let audioCtx = null;
     /** @returns {AudioContext} */
@@ -288,7 +279,7 @@
     window.escapeHTML = escapeHTML;
     window.trapFocus = trapFocus;
     window.debounce = debounce;
-    window.trackEvent = trackEvent;
+    // window.trackEvent é definido por modules/analytics.js (carregado após ui.js).
     window.playUIClick = playUIClick;
     window.toggleMobileMenu = toggleMobileMenu;
     window.closeMobileMenu = closeMobileMenu;
