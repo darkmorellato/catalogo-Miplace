@@ -2,7 +2,13 @@
 
 Todas as mudanças relevantes deste site são registradas aqui. O formato segue, como referência, o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); o versionamento segue SemVer.
 
-> Registro da versão 2.2.1 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+> Registro da versão 2.2.2 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+
+## [2.2.2] - 2026-12-13
+
+### Alterado
+
+- REALME P4 POWER e POCO X8 PRO MAX passam a `availability: on-request`: no lugar do preço, o catálogo exibe “Consulte a loja / Sob Consulta” (mesmo padrão da linha iPhone).
 
 ## [2.2.1] - 2026-12-13
 

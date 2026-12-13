@@ -717,6 +717,7 @@
     "highlight": false,
     "image": "poco/x8promax-1.webp",
     "priceValue": 4000,
+    "availability": "on-request",
     "description": "O POCO X8 Pro MAX é um smartphone de alto desempenho com design moderno e tela AMOLED de alta resolução. Ideal para uso gamer e streaming.",
     "specs": [
       {
@@ -909,6 +910,7 @@
     "highlight": false,
     "image": "realme/p4power-1.webp",
     "priceValue": 2699,
+    "availability": "on-request",
     "description": "O Realme P4 Power é um smartphone intermediário que se destaca pela bateria Titan de 10.001 mAh com carregamento ultra rápido de 80W, tela AMOLED de 6,8\" com 144 Hz e certificação IP69, sendo ideal para quem busca máxima autonomia.",
     "specs": [
       {
