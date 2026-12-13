@@ -1,0 +1,10 @@
+# Cloudflare Pages — miplace.ind.br
+# Build (dashboard): npm run build:pages  |  Output: dist
+# Segredo obrigatório (Settings > Variables > Secrets): RESEND_API_KEY
+name = "catalogo-miplace"
+compatibility_date = "2026-12-13"
+pages_build_output_dir = "dist"
+
+[vars]
+CONTACT_TO_EMAIL = "miplace@miplace.ind.br"
+CONTACT_FROM_EMAIL = "Miplace Group <miplace@miplace.ind.br>"

@@ -1,10 +1,10 @@
 # Miplace Group — site corporativo e catálogo
 
-Site institucional e catálogo digital da Miplace Group, grupo de varejo de tecnologia com operação em Piracicaba e Amparo (SP). A versão 2.3.1 mantém o reposicionamento corporativo, o scroll editorial reversível, o áudio com início no primeiro clique e o formulário com fallback de envio, telefone mascarado, validação de e-mail real e limite de tentativas mais claro. O catálogo agora tem 23 produtos com preço numérico em BRL, filtro por faixa de preço, link direto por produto (`#produto-<slug>`) e é ordenado por marca e modelo em ordem alfabética.
+Site institucional e catálogo digital da Miplace Group, grupo de varejo de tecnologia com operação em Piracicaba e Amparo (SP). A versão 2.4.0 mantém o reposicionamento corporativo, o scroll editorial reversível, o áudio com início no primeiro clique e o formulário com envio pelo Resend, telefone mascarado, validação de e-mail real e limite de tentativas mais claro. O catálogo agora tem 23 produtos com preço numérico em BRL, filtro por faixa de preço, link direto por produto (`#produto-<slug>`) e é ordenado por marca e modelo em ordem alfabética.
 
-- **Produção:** https://miplacemagazine.com.br/
-- **Versão de entrega:** 2.3.1 (13 de dezembro de 2026)
-- **Stack:** HTML, CSS e JavaScript vanilla, Tailwind CSS v4, PWA e Vercel
+- **Produção:** https://miplace.ind.br/
+- **Versão de entrega:** 2.4.0 (13 de dezembro de 2026)
+- **Stack:** HTML, CSS e JavaScript vanilla, Tailwind CSS v4, PWA e Cloudflare Pages
 - **Idioma padrão:** português (Brasil), com camada corporativa em inglês e espanhol
 
 ## Visão
@@ -36,8 +36,8 @@ O catálogo é informativo. A compra e a contratação do parcelamento acontecem
 | Tipografia e ícones | Fontes locais + sprite SVG | DM Sans/Playfair em `fonts/*.woff2`; ícones em sprite inline no `index.html` (sem CDN) |
 | Dados | `produtos.json` e `stores.js` | Fontes canônicas de produtos e lojas |
 | PWA | `sw.js`, `favicon_io/site.webmanifest` | Cache versionado por `BUILD_TIMESTAMP` |
-| API de contato | Vercel Node.js 22 + Resend | `api/contact.js`, sem persistência local |
-| Deploy | Vercel | `vercel.json` define headers, cache e CSP |
+| API de contato | Cloudflare Pages Function + Resend | `functions/api/contact.js`, sem persistência local |
+| Deploy | Cloudflare Pages | `_headers` define headers, cache e CSP; DNS e e-mail Zoho no domínio |
 | Qualidade | ESLint, TypeScript via JSDoc, scripts de validação | `npm run lint`, `npm run typecheck`, `npm test` |
 
 ## Estrutura
@@ -61,14 +61,14 @@ catalogo-Miplace-main/
 │   ├── catalog.js              # filtros, busca e grade de produtos
 │   ├── modal.js                # modal e lightbox
 │   ├── wishlist.js             # favoritos em localStorage
-│   └── three-hero.js           # experiência 3D progressiva
-├── api/contact.js              # API de contato (Vercel + Resend)
+│   └── scroll.js               # motor único de progresso de scroll
+├── functions/api/contact.js    # API de contato (Pages Function + Resend)
+├── _headers                    # headers, cache e CSP (Cloudflare Pages)
+├── wrangler.toml               # config do Pages (vars de e-mail)
 ├── types/                      # tipos globais em JSDoc
-├── scripts/                    # validação, snapshot e imagens
+├── scripts/                    # validação, snapshot, imagens e build do dist
 ├── docs/olimpo/                # documentação de entrega e pendências
-├── sw.js                       # service worker
-├── vercel.json                 # headers, cache e CSP
-└── package.json
+└── sw.js                       # service worker
 ```
 
 ## Requisitos
@@ -109,7 +109,7 @@ npm run build:css
 
 ## Build e deploy
 
-O deploy é estático na Vercel, com `outputDirectory: "."` em `vercel.json`. Não há bundling de HTML ou JavaScript: o build local valida os dados, roda lint/typecheck e gera o CSS.
+O deploy é no Cloudflare Pages: build `npm run build:pages` (validação + lint/typecheck + CSS + schema, depois `scripts/build-dist.js` monta `dist/` só com o site) e diretório de saída `dist`. Os headers/cache/CSP ficam no arquivo `_headers` (equivalente ao antigo `vercel.json`) e a API é a Function em `functions/api/contact.js`.
 
 ```bash
 npm run build
@@ -149,15 +149,15 @@ O formulário da seção `#contato` envia `POST /api/contact` com JSON:
 
 `website` é um campo honeypot e deve permanecer invisível para pessoas. Em caso de falha da API, a interface deve oferecer fallback por WhatsApp e e-mail com mensagem clara.
 
-A API está implementada em `api/contact.js` (Vercel Node.js 22) e usa as variáveis:
+A API está implementada em `functions/api/contact.js` (Pages Function) e usa as variáveis do ambiente Pages (`wrangler.toml` + secrets):
 
 ```bash
-RESEND_API_KEY=...
-CONTACT_TO_EMAIL=contasgeraljack@gmail.com  # opcional; este é o padrão
-CONTACT_FROM_EMAIL=...                      # remetente verificado no Resend
+RESEND_API_KEY=...        # secret, só no painel
+CONTACT_TO_EMAIL=miplace@miplace.ind.br
+CONTACT_FROM_EMAIL=Miplace Group <miplace@miplace.ind.br>  # domínio verificado no Resend
 ```
 
-Sem `RESEND_API_KEY` e `CONTACT_FROM_EMAIL`, a API responde `503` e a interface mantém o fallback por e-mail/WhatsApp. O modelo está em `.env.example`. Nenhum segredo deve ser exposto no cliente.
+Sem `RESEND_API_KEY`/`CONTACT_FROM_EMAIL`, a API responde `503` e a interface oferece WhatsApp/e-mail direto. Não há relay de terceiros (o antigo fallback FormSubmit foi removido). O modelo está em `.env.example`. Nenhum segredo deve ser exposto no cliente.
 
 Canais oficiais: formulário em `index.html#contato`, WhatsApp individual das 4 lojas e endereços em `index.html#presenca` e em `stores.js`.
 

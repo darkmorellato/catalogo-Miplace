@@ -11,13 +11,7 @@
     /** @type {string} */
     let contactStatusKey = '';
 
-    // Contingência quando a API própria não está disponível (ex.: site
-    // estático local ou Vercel sem RESEND_API_KEY). Exige ativação única
-    // no e-mail de destino antes do primeiro envio.
-    const CONTACT_FALLBACK_ENDPOINT = 'https://formsubmit.co/ajax/contasgeraljack@gmail.com';
-
-    // Espelha a validação de api/contact.js para o fallback também bloquear
-    // domínios de exemplo e descartáveis quando a API não está rodando.
+    // Espelha a validação de functions/api/contact.js (mesma regra no front e na função).
     const CONTACT_EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
     const CONTACT_BLOCKED_EMAIL_RE = /(^|\.)(example|test|teste|invalid|localhost|local|10minutemail|guerrillamail|mailinator|tempmail|temp-mail|yopmail|maildrop|throwawaymail|getnada|sharklasers|trashmail|fakeinbox|dispostable|mailnesia|moakt|mintemail|emailondeck)(\.|$)/i;
 
@@ -378,45 +372,6 @@
         return `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(text)}`;
     }
 
-    /**
-     * Envia o contato por um relay de formulário quando a API própria
-     * não está configurada ou não está rodando.
-     * @param {{ name: string, email: string, phone: string, message: string, website: string }} payload
-     * @param {string} subjectLabel
-     * @returns {Promise<boolean>}
-     */
-    async function sendViaContactFallback(payload, subjectLabel) {
-        try {
-            const response = await fetch(CONTACT_FALLBACK_ENDPOINT, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json'
-                },
-                body: JSON.stringify({
-                    name: payload.name,
-                    email: payload.email,
-                    phone: payload.phone,
-                    subject: subjectLabel,
-                    message: payload.message,
-                    _subject: `[Site Miplace] ${subjectLabel}`,
-                    _template: 'table',
-                    _captcha: 'false',
-                    _honey: payload.website || ''
-                })
-            });
-
-            if (!response.ok) return false;
-            const result = await response.json().catch(() => null);
-            if (result && (result.success === true || result.success === 'true')) return true;
-            if (result && result.message) console.warn('[contact] fallback:', result.message);
-            return false;
-        } catch (error) {
-            console.warn('[contact] fallback indisponível:', error);
-            return false;
-        }
-    }
-
     /** @returns {void} */
     function initContactForm() {
         const form = /** @type {HTMLFormElement | null} */ (document.getElementById('contact-form'));
@@ -518,7 +473,7 @@
             const text = `${payload.name}\n${payload.email} — ${payload.phone}\n${subjectLabel}\n\n${payload.message}`;
             const emailFallback = /** @type {HTMLAnchorElement | null} */ (document.getElementById('contact-email-fallback'));
             if (emailFallback) {
-                emailFallback.href = `mailto:contasgeraljack@gmail.com?subject=${encodeURIComponent(`Contato pelo site — ${subjectLabel}`)}&body=${encodeURIComponent(text)}`;
+                emailFallback.href = `mailto:miplace@miplace.ind.br?subject=${encodeURIComponent(`Contato pelo site — ${subjectLabel}`)}&body=${encodeURIComponent(text)}`;
             }
             const url = whatsappUrl(text);
             if (url) {
@@ -537,48 +492,28 @@
             const controller = new AbortController();
             const timer = window.setTimeout(() => controller.abort(), 12000);
             try {
-                let sent = false;
-                let apiUnavailable = false;
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                });
 
-                try {
-                    const response = await fetch('/api/contact', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload),
-                        signal: controller.signal
-                    });
-
-                    if (response.ok) {
-                        sent = true;
-                    } else if ([404, 502, 503].includes(response.status)) {
-                        apiUnavailable = true;
-                    } else {
-                        const body = await response.json().catch(() => null);
-                        const fieldMessage = body
-                            && Array.isArray(body.errors)
-                            && body.errors[0]
-                            && typeof body.errors[0].message === 'string'
-                            ? body.errors[0].message
-                            : (body && typeof body.message === 'string' ? body.message : '');
-                        if (fieldMessage) throw new ContactValidationError(fieldMessage);
-                        throw new Error(`HTTP ${response.status}`);
-                    }
-                } catch (error) {
-                    const errorName = error && typeof error === 'object' && 'name' in error
-                        ? String(error.name)
+                if (!response.ok) {
+                    const body = await response.json().catch(() => null);
+                    const fieldMessage = body
+                        && Array.isArray(body.errors)
+                        && body.errors[0]
+                        && typeof body.errors[0].message === 'string'
+                        ? body.errors[0].message
                         : '';
-                    if (error instanceof TypeError || errorName === 'AbortError') {
-                        apiUnavailable = true;
-                    } else {
-                        throw error;
+                    if (fieldMessage) throw new ContactValidationError(fieldMessage);
+                    // 429 e demais erros com mensagem da API são exibidos ao usuário
+                    if (response.status === 429 && body && typeof body.message === 'string') {
+                        throw new ContactValidationError(body.message);
                     }
+                    throw new Error(`HTTP ${response.status}`);
                 }
-
-                if (!sent && apiUnavailable) {
-                    sent = await sendViaContactFallback(payload, subjectLabel);
-                }
-
-                if (!sent) throw new Error('CONTACT_SEND_FAILED');
 
                 track('generate_lead', { cta_name: payload.subject });
                 setStatus('contact.success', 'success');

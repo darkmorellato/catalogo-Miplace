@@ -116,5 +116,25 @@ module.exports = [
             globals: { ...browserGlobals, require: 'readonly', module: 'readonly', __dirname: 'readonly', process: 'readonly', console: 'readonly' }
         },
         rules: sharedRules
+    },
+    {
+        // Pages Function (ESM, roda no Workerd): fetch/Request/Response nativos
+        files: ['functions/**/*.js'],
+        languageOptions: {
+            ecmaVersion: 2022,
+            sourceType: 'module',
+            globals: { ...browserGlobals, TextEncoder: 'readonly', fetch: 'readonly' }
+        },
+        rules: sharedRules
+    },
+    {
+        // Scripts de teste ESM (.mjs)
+        files: ['scripts/**/*.mjs'],
+        languageOptions: {
+            ecmaVersion: 2022,
+            sourceType: 'module',
+            globals: { ...browserGlobals, process: 'readonly', console: 'readonly' }
+        },
+        rules: sharedRules
     }
 ];

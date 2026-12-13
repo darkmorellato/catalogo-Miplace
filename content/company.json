@@ -343,7 +343,7 @@
   },
   "channels": {
     "website": {
-      "url": "https://miplacemagazine.com.br/",
+      "url": "https://miplace.ind.br/",
       "status": "confirmado"
     },
     "contactForm": {
@@ -441,7 +441,7 @@
     "note": "Nenhuma operação internacional confirmada; 'ambição global' é posicionamento, não operação."
   },
   "links": {
-    "website": "https://miplacemagazine.com.br/",
+    "website": "https://miplace.ind.br/",
     "catalog": "#catalogo",
     "stores": "#presenca",
     "legal": {

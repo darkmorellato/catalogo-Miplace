@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://miplacemagazine.com.br/sitemap.xml
+Sitemap: https://miplace.ind.br/sitemap.xml

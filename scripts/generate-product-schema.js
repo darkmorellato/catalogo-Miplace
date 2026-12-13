@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const BASE_URL = 'https://miplacemagazine.com.br';
+const BASE_URL = 'https://miplace.ind.br';
 const collator = new Intl.Collator('pt-BR', { numeric: true, sensitivity: 'base' });
 
 const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'produtos.json'), 'utf8'));

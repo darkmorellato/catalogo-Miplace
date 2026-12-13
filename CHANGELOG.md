@@ -2,7 +2,18 @@
 
 Todas as mudanças relevantes deste site são registradas aqui. O formato segue, como referência, o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); o versionamento segue SemVer.
 
-> Registro da versão 2.3.1 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+> Registro da versão 2.4.0 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+
+## [2.4.0] - 2026-12-13
+
+### Alterado
+
+- Fase 4 (segurança/plataforma): migração Vercel → **Cloudflare Pages** no domínio `miplace.ind.br` — API de contato portada para Pages Function (`functions/api/contact.js`), headers/CSP/cache em `_headers`, build `npm run build:pages` gerando `dist/` por allowlist. Domínio canônico trocado em todo o site.
+- Fallback FormSubmit removido (front e CSP); envio exclusivamente pela API própria com Resend (`tests/test-api.mjs` cobre a Function). E-mails oficiais passam a `contato@miplace.ind.br` (Zoho).
+
+### Removido
+
+- `vercel.json`, `.vercelignore` e `api/contact.js` (Node/Vercel).
 
 ## [2.3.1] - 2026-12-13
 

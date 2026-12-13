@@ -15,7 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const EXPECTED_HOST = 'miplacemagazine.com.br';
+const EXPECTED_HOST = 'miplace.ind.br';
 const REQUIRED_FILES = [
   'index.html',
   'styles.css',

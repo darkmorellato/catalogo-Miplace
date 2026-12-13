@@ -1,0 +1,10 @@
+node_modules/
+test-results/
+playwright-report/
+.git/
+docs/
+tests/
+scripts/
+design/
+.github/
+*.md
