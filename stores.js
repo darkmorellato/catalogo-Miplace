@@ -100,15 +100,15 @@ function renderContactDropdown(containerId) {
     const esc = window.escapeHTML;
     const waGeneric = (/** @type {string} */ phone) => window.waLink ? window.waLink(phone, 'Olá! Vim pelo site da Miplace e gostaria de atendimento.') : `https://wa.me/${phone}`;
     const grouped = getStoresByCity();
-    let html = `<div class="border shadow-2xl flex flex-col py-2" style="background-color:#f5f2ea; border-color:#141414;">`;
+    let html = `<div class="border shadow-2xl flex flex-col py-2 bg-paper border-ink">`;
     const cities = Object.keys(grouped);
     cities.forEach((city, ci) => {
-        html += `<span class="text-[9px] px-4 py-2 uppercase tracking-[0.2em] font-bold" style="color:#4a4641; background-color:#ebe7dd;">${esc(city)}, SP</span>`;
+        html += `<span class="text-[9px] px-4 py-2 uppercase tracking-[0.2em] font-bold text-ink-2 bg-paper-2">${esc(city)}, SP</span>`;
         grouped[city].forEach((store, si) => {
             const isLast = ci === cities.length - 1 && si === grouped[city].length - 1;
-            const borderBottom = !isLast && si === grouped[city].length - 1 ? 'border-bottom:1px solid #e5e5e5;' : '';
+            const borderBottom = !isLast && si === grouped[city].length - 1 ? 'border-b border-[#e5e5e5]' : '';
             html += `
-                <a href="${waGeneric(store.whatsapp)}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 text-xs font-bold flex items-center gap-3 btn-hover-ink" style="${borderBottom}">
+                <a href="${waGeneric(store.whatsapp)}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 text-xs font-bold flex items-center gap-3 btn-hover-ink ${borderBottom}">
                     <img src="${store.logo.jpg}" loading="lazy" onerror="this.onerror=null; this.src='${store.logo.png}';" alt="${esc(store.name)}" width="24" height="24" class="w-6 h-6 rounded-full object-cover"> ${esc(store.name)}
                 </a>`;
         });

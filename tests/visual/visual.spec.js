@@ -71,6 +71,24 @@ for (const [device, viewport] of Object.entries(VIEWPORTS)) {
             await expect.soft(page).toHaveScreenshot(`${device}-menu.png`);
         });
 
+        test('lightbox', async ({ page }) => {
+            await page.goto('/#produto-moto-g47-5g');
+            await settle(page);
+            await page.locator('.modal-thumb').first().click();
+            await page.waitForTimeout(600);
+            await page.evaluate(() => document.activeElement?.blur());
+            await expect.soft(page).toHaveScreenshot(`${device}-lightbox.png`);
+        });
+
+        test('falha ao carregar o catálogo', async ({ page }) => {
+            await page.route('**/produtos.json*', route => route.fulfill({ status: 500, body: '' }));
+            await page.goto('/');
+            const retry = page.locator('#produtos-retry-btn');
+            await retry.waitFor({ timeout: 30000 });
+            await page.evaluate(() => document.fonts.ready);
+            await expect.soft(retry.locator('..')).toHaveScreenshot(`${device}-erro.png`, { stylePath: HIDE });
+        });
+
         test('páginas legais', async ({ page }) => {
             for (const name of ['privacidade', 'termos', 'acessibilidade']) {
                 await page.goto(`/${name}.html`);

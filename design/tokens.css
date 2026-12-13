@@ -52,4 +52,6 @@
 
     --dur-reveal: 700ms;
     --dur-hero: 900ms;
+
+    color-scheme: light only !important;
 }

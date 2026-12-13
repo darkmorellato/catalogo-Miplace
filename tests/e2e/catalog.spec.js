@@ -99,3 +99,23 @@ test('deep link abre o produto direto e compartilhar copia o link', async ({ pag
     const clipboard = await page.evaluate(() => navigator.clipboard.readText());
     expect(clipboard).toContain('#produto-moto-g47-5g');
 });
+
+test('modal: alterna e fecha os contatos das lojas por cidade', async ({ page }) => {
+    await page.goto('/#produto-moto-g47-5g');
+    const panels = page.locator('#product-modal [data-contacts-panel]');
+    const toggles = page.locator('#product-modal [data-contacts-toggle]');
+
+    // Começa tudo fechado: o painel abre para cima e só cabe depois do clique.
+    await expect(panels.nth(0)).toBeHidden();
+    await expect(panels.nth(1)).toBeHidden();
+
+    await toggles.nth(0).click();
+    await expect(panels.nth(0)).toBeVisible();
+
+    await toggles.nth(1).click();
+    await expect(panels.nth(1)).toBeVisible();
+    await expect(panels.nth(0)).toBeHidden();
+
+    await panels.nth(1).locator('[data-contacts-close]').click();
+    await expect(panels.nth(1)).toBeHidden();
+});

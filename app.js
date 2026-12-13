@@ -107,12 +107,12 @@
         const banner = document.createElement('div');
         banner.id = 'produtos-error-banner';
         banner.className = 'col-span-full flex flex-col items-center justify-center py-16 px-6 text-center mb-8';
-        banner.style.cssText = 'background-color:#fef2f2;border:1px solid #8c1d1d;color:#141414;';
+        banner.classList.add('bg-[#fef2f2]', 'border', 'border-accent', 'text-ink');
         banner.innerHTML = `
-            <svg class="mi-icon text-3xl mb-4" style="color:#8c1d1d;" aria-hidden="true"><use href="#mi-warning"></use></svg>
-            <h3 class="font-serif text-xl mb-2" style="color:#8c1d1d;">Não conseguimos carregar o catálogo</h3>
-            <p class="font-sans text-xs mb-4" style="color:#4a4641;">Verifique sua conexão e tente novamente.</p>
-            <button type="button" id="produtos-retry-btn" class="font-sans uppercase tracking-widest text-xs font-bold px-6 py-2" style="background-color:#141414;color:#f5f2ea;">Tentar novamente</button>
+            <svg class="mi-icon text-3xl mb-4 text-accent" aria-hidden="true"><use href="#mi-warning"></use></svg>
+            <h3 class="font-serif text-xl mb-2 text-accent">Não conseguimos carregar o catálogo</h3>
+            <p class="font-sans text-xs mb-4 text-ink-2">Verifique sua conexão e tente novamente.</p>
+            <button type="button" id="produtos-retry-btn" class="font-sans uppercase tracking-widest text-xs font-bold px-6 py-2 bg-ink text-paper">Tentar novamente</button>
         `;
         grid.prepend(banner);
         const btn = /** @type {HTMLButtonElement | null} */ (document.getElementById('produtos-retry-btn'));

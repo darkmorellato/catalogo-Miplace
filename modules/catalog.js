@@ -151,11 +151,11 @@
         const grid = document.getElementById('products-grid');
         if (grid) {
             grid.innerHTML = Array.from({ length: 6 }).map(() => `
-                <div class="pb-8 flex flex-col gap-4" style="border-bottom:1px solid rgba(20,20,20,0.2);">
-                    <div class="w-full aspect-video rounded-sm animate-pulse" style="background-color:#ebe7dd;"></div>
-                    <div class="h-3 rounded-sm w-1/3 animate-pulse" style="background-color:#ebe7dd;"></div>
-                    <div class="h-6 rounded-sm w-3/4 animate-pulse" style="background-color:#ebe7dd;"></div>
-                    <div class="h-3 rounded-sm w-1/2 animate-pulse" style="background-color:#ebe7dd;"></div>
+                <div class="pb-8 flex flex-col gap-4 border-b border-ink/20">
+                    <div class="w-full aspect-video rounded-sm animate-pulse bg-paper-2"></div>
+                    <div class="h-3 rounded-sm w-1/3 animate-pulse bg-paper-2"></div>
+                    <div class="h-6 rounded-sm w-3/4 animate-pulse bg-paper-2"></div>
+                    <div class="h-3 rounded-sm w-1/2 animate-pulse bg-paper-2"></div>
                 </div>`).join('');
         }
         requestAnimationFrame(() => {
@@ -198,9 +198,9 @@
         const before = escapeHTML(parts[0] || '');
         const after = escapeHTML(parts.slice(1).join('{term}'));
         return `<div class="col-span-full flex flex-col items-center justify-center py-24 text-center">
-            <svg class="mi-icon text-4xl mb-6" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-search"></use></svg>
-            <h3 class="font-serif text-3xl mb-3" style="color:#141414;">${escapeHTML(t('catalog.emptyTitle', 'Nenhum produto encontrado'))}</h3>
-            <p class="font-sans text-sm mb-8" style="color:#4a4641;">${before}<strong>${escapeHTML(term)}</strong>${after}</p>
+            <svg class="mi-icon text-4xl mb-6 text-ink/20" aria-hidden="true"><use href="#mi-search"></use></svg>
+            <h3 class="font-serif text-3xl mb-3 text-ink">${escapeHTML(t('catalog.emptyTitle', 'Nenhum produto encontrado'))}</h3>
+            <p class="font-sans text-sm mb-8 text-ink-2">${before}<strong>${escapeHTML(term)}</strong>${after}</p>
             <button type="button" data-action="reset-search" class="font-sans uppercase tracking-widest text-xs font-bold px-8 py-3 btn-hover-ink-border">
                 ${escapeHTML(t('catalog.viewAll', 'Ver todos os produtos'))}
             </button>
@@ -266,42 +266,42 @@
                 ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" ${imgAttrs} class="w-full h-full object-cover img-zoom transition-opacity duration-500 grid-gallery-img" data-product-id="${p.id}" data-current-idx="0">`
                 : (p.image
                     ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" ${imgAttrs} class="w-full h-full object-cover img-zoom">`
-                    : `<svg class="mi-icon text-5xl img-zoom" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-mobile"></use></svg>`);
+                    : `<svg class="mi-icon text-5xl img-zoom text-ink/20" aria-hidden="true"><use href="#mi-mobile"></use></svg>`);
             const microSpecs = p.specs && p.specs.length > 0
                 ? p.specs.slice(0, 2).map(/** @param {ProductSpec} s */ s => `${s.label} ${s.value}`).join(' • ')
                 : '';
             const wishlistActive = window.MiplaceWishlist?.has(p.id);
             return `
-            <div class="${gridClass} group flex flex-col justify-between h-full" data-reveal data-id="${p.id}" style="border-bottom:1px solid rgba(20,20,20,0.2); --reveal-delay: ${(index % 4) * 90}ms;">
+            <div class="${gridClass} group flex flex-col justify-between h-full border-b border-ink/20" data-reveal data-id="${p.id}">
                 <div>
-                    <div class="product-img-wrap w-full aspect-video flex items-center justify-center mb-6 img-zoom-container relative cursor-pointer overflow-hidden" style="background-color:#ebe7dd;" data-open-product="${p.id}">
-                        ${p.highlight ? `<span class="absolute top-4 left-4 text-[10px] uppercase tracking-widest px-3 py-1.5" style="background-color:#141414;color:#f5f2ea;z-index:30;">${escapeHTML(t('catalog.highlight', 'Destaque'))}</span>` : ''}
-                        <div class="w-full h-full relative reveal-img" style="z-index:0;">${imageContent}</div>
-                        <button type="button" data-open-product="${p.id}" aria-label="${escapeHTML(tf('catalog.viewProduct', 'Ver detalhes de {name}', { name: p.name }))}" class="card-open-btn absolute inset-0 w-full h-full" style="z-index:15;background:transparent;border:0;padding:0;cursor:pointer;"><span class="sr-only">${escapeHTML(tf('catalog.viewProduct', 'Ver detalhes de {name}', { name: p.name }))}</span></button>
-                        <div class="ver-detalhes-overlay absolute inset-0 flex items-center justify-center" style="pointer-events:none;background-color:rgba(20,20,20,0.32); z-index:20;">
-                            <span class="ver-detalhes-label font-sans uppercase tracking-[0.2em] text-xs font-bold px-6 py-3" style="color:#f5f2ea; border:1px solid #f5f2ea; background-color:rgba(20,20,20,0.55);">${escapeHTML(t('catalog.cardDetails', 'Ver Detalhes'))}</span>
+                    <div class="product-img-wrap w-full aspect-video flex items-center justify-center mb-6 img-zoom-container relative cursor-pointer overflow-hidden bg-paper-2" data-open-product="${p.id}">
+                        ${p.highlight ? `<span class="absolute top-4 left-4 text-[10px] uppercase tracking-widest px-3 py-1.5 bg-ink text-paper z-30">${escapeHTML(t('catalog.highlight', 'Destaque'))}</span>` : ''}
+                        <div class="w-full h-full relative reveal-img z-0">${imageContent}</div>
+                        <button type="button" data-open-product="${p.id}" aria-label="${escapeHTML(tf('catalog.viewProduct', 'Ver detalhes de {name}', { name: p.name }))}" class="card-open-btn absolute inset-0 w-full h-full z-[15] bg-transparent border-0 p-0 cursor-pointer"><span class="sr-only">${escapeHTML(tf('catalog.viewProduct', 'Ver detalhes de {name}', { name: p.name }))}</span></button>
+                        <div class="ver-detalhes-overlay absolute inset-0 flex items-center justify-center pointer-events-none bg-ink/32 z-20">
+                            <span class="ver-detalhes-label font-sans uppercase tracking-[0.2em] text-xs font-bold px-6 py-3 text-paper border border-paper bg-ink/55">${escapeHTML(t('catalog.cardDetails', 'Ver Detalhes'))}</span>
                         </div>
                         <button type="button" data-wishlist-toggle="${p.id}" data-wishlist-source="card" data-wishlist-name="${escapeHTML(p.name)}" aria-pressed="${wishlistActive ? 'true' : 'false'}" aria-label="${escapeHTML(tf(wishlistActive ? 'catalog.removeFav' : 'catalog.addFav', wishlistActive ? 'Remover {name} dos favoritos' : 'Adicionar {name} aos favoritos', { name: p.name }))}" class="wishlist-btn ${wishlistActive ? 'is-active' : ''}">
                             <svg class="mi-icon heart-outline" aria-hidden="true"><use href="#mi-heart-regular"></use></svg>
                             <svg class="mi-icon heart-filled" aria-hidden="true"><use href="#mi-heart-solid"></use></svg>
                         </button>
                     </div>
-                    <div class="flex justify-between items-end mb-3 pb-2" style="border-bottom:1px solid rgba(20,20,20,0.1);">
-                        <span class="font-sans text-[10px] font-bold uppercase tracking-[0.2em]" style="color:#4a4641;">${escapeHTML(p.brand)}</span>
+                    <div class="flex justify-between items-end mb-3 pb-2 border-b border-ink/10">
+                        <span class="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-ink-2">${escapeHTML(p.brand)}</span>
                     </div>
-                    <h3 class="font-serif ${titleSize} leading-none tracking-tight mb-2" style="color:#141414;">${escapeHTML(p.name)}</h3>
-                    ${microSpecs ? `<p class="font-sans text-[10px] uppercase tracking-[0.15em] truncate" style="color:#675f55;">${escapeHTML(microSpecs)}</p>` : ''}
+                    <h3 class="font-serif ${titleSize} leading-none tracking-tight mb-2 text-ink">${escapeHTML(p.name)}</h3>
+                    ${microSpecs ? `<p class="font-sans text-[10px] uppercase tracking-[0.15em] truncate text-ink-3">${escapeHTML(microSpecs)}</p>` : ''}
                 </div>
-                <div class="mt-6 flex items-end justify-between pt-4" style="border-top:1px solid rgba(20,20,20,0.1);">
+                <div class="mt-6 flex items-end justify-between pt-4 border-t border-ink/10">
                     <div class="font-sans text-sm">
                         ${p.availability === 'on-request'
-                            ? `<span class="block text-[10px] uppercase tracking-widest mb-1" style="color:#4a4641;">${escapeHTML(t('catalog.onRequestLabel', 'Consulte a loja'))}</span><span class="font-bold text-xl leading-tight block" style="color:#141414;">${escapeHTML(t('catalog.onRequest', 'Sob Consulta'))}</span>`
+                            ? `<span class="block text-[10px] uppercase tracking-widest mb-1 text-ink-2">${escapeHTML(t('catalog.onRequestLabel', 'Consulte a loja'))}</span><span class="font-bold text-xl leading-tight block text-ink">${escapeHTML(t('catalog.onRequest', 'Sob Consulta'))}</span>`
                             : typeof p.priceValue === 'number'
-                                ? `<span class="block text-[10px] uppercase tracking-widest mb-1" style="color:#4a4641;">${escapeHTML(t('catalog.from', 'A partir de'))}</span><span class="font-bold text-xl leading-tight block" style="color:#141414;">${escapeHTML(window.formatBRL(p.priceValue))}</span>`
-                                : `<span class="block text-[10px] uppercase tracking-widest mb-1" style="color:#4a4641;">${escapeHTML(t('catalog.contactUs', 'Entre em Contato'))}</span><span class="font-bold text-xs leading-tight block" style="color:#141414;">${escapeHTML(t('catalog.confirmAvailability', 'Confirmar disponibilidade'))}</span>`
+                                ? `<span class="block text-[10px] uppercase tracking-widest mb-1 text-ink-2">${escapeHTML(t('catalog.from', 'A partir de'))}</span><span class="font-bold text-xl leading-tight block text-ink">${escapeHTML(window.formatBRL(p.priceValue))}</span>`
+                                : `<span class="block text-[10px] uppercase tracking-widest mb-1 text-ink-2">${escapeHTML(t('catalog.contactUs', 'Entre em Contato'))}</span><span class="font-bold text-xs leading-tight block text-ink">${escapeHTML(t('catalog.confirmAvailability', 'Confirmar disponibilidade'))}</span>`
                         }
                     </div>
-                    <button type="button" data-open-product="${p.id}" aria-label="${escapeHTML(tf('catalog.viewProduct', 'Ver detalhes de {name}', { name: p.name }))}" class="w-11 h-11 flex items-center justify-center rounded-full transition-all duration-300" style="border:1px solid rgba(20,20,20,0.3); color:#141414;" title="${escapeHTML(tf('catalog.viewProduct', 'Ver detalhes de {name}', { name: p.name }))}">
+                    <button type="button" data-open-product="${p.id}" aria-label="${escapeHTML(tf('catalog.viewProduct', 'Ver detalhes de {name}', { name: p.name }))}" class="w-11 h-11 flex items-center justify-center rounded-full transition-all duration-300 border border-ink/30 text-ink" title="${escapeHTML(tf('catalog.viewProduct', 'Ver detalhes de {name}', { name: p.name }))}">
                         <svg class="mi-icon text-[10px]" aria-hidden="true"><use href="#mi-arrow-right"></use></svg>
                     </button>
                 </div>

@@ -6,6 +6,7 @@
 //   - ASSET_VERSION do sw.js == package.json
 //   - content/company.json facts.products == total de produtos.json
 //   - lista de marcas igual em catalog.js, validate-products.js e test-site.js
+//   - nenhum style="" no HTML e nos templates JS (usar classes)
 // Uso: node scripts/check-consistency.js
 // ============================================================
 'use strict';
@@ -83,6 +84,13 @@ if (!Array.isArray(catalogBrands) || !Array.isArray(validateBrands)
 }
 if (!sameList(validateBrands, testSiteBrands)) {
     fail(`marcas divergem entre validate-products.js e test-site.js: ${validateBrands} vs ${testSiteBrands}`);
+}
+
+// --- Sem style="" inline: estilo vive em classes (design/tokens.css + styles.css) ---
+const templates = ['index.html', 'app.js', 'stores.js', 'modules/catalog.js', 'modules/modal.js', 'modules/wishlist.js'];
+for (const file of templates) {
+    const count = read(file).split(' style="').length - 1;
+    if (count > 0) fail(`${file} tem ${count} atributo(s) style="" — use classes`);
 }
 
 if (failures > 0) {

@@ -188,26 +188,26 @@
         const grouped = groupStoresByCity();
         const cityKeys = Object.keys(grouped);
 
-        const cityPanel = (/** @type {string} */ city, /** @type {boolean} */ isFirst) => {
+        const cityPanel = (/** @type {string} */ city) => {
             const id = 'contacts-' + city.toLowerCase().replace(/[^a-z]/g, '');
             const stores = grouped[city];
             const items = stores.map(/** @param {Store} store */ store => {
                 const tel = store.whatsapp;
                 const fmt = `(${tel.slice(2,4)}) ${tel.slice(4,9)}-${tel.slice(9)}`;
                 return `
-                <div class="p-4" style="background-color:#ebe7dd; border-left:4px solid #141414;">
-                    <h5 class="font-serif font-bold text-lg mb-2" style="color:#141414;">${escapeHTML(store.name)}</h5>
+                <div class="p-4 bg-paper-2 border-l-4 border-ink">
+                    <h5 class="font-serif font-bold text-lg mb-2 text-ink">${escapeHTML(store.name)}</h5>
                     <div class="flex flex-col gap-2">
-                        <a href="https://wa.me/${tel}?text=${productNameEncoded}" target="_blank" rel="noopener noreferrer" class="text-sm font-sans font-bold flex items-center gap-2 w-max link-whatsapp" style="color:#141414;"><svg class="mi-icon text-lg" aria-hidden="true"><use href="#mi-whatsapp"></use></svg> ${fmt}</a>
-                        <a href="https://maps.google.com/?q=${store.address.mapsQuery}" target="_blank" rel="noopener noreferrer" class="text-xs font-sans flex items-center gap-2 w-max link-maps" style="color:#4a4641;"><svg class="mi-icon text-base" aria-hidden="true"><use href="#mi-map-location-dot"></use></svg> ${escapeHTML(store.address.street)}</a>
+                        <a href="https://wa.me/${tel}?text=${productNameEncoded}" target="_blank" rel="noopener noreferrer" class="text-sm font-sans font-bold flex items-center gap-2 w-max text-ink"><svg class="mi-icon text-lg" aria-hidden="true"><use href="#mi-whatsapp"></use></svg> ${fmt}</a>
+                        <a href="https://maps.google.com/?q=${store.address.mapsQuery}" target="_blank" rel="noopener noreferrer" class="text-xs font-sans flex items-center gap-2 w-max text-ink-2"><svg class="mi-icon text-base" aria-hidden="true"><use href="#mi-map-location-dot"></use></svg> ${escapeHTML(store.address.street)}</a>
                     </div>
                 </div>`;
             }).join('');
             return `
-            <div id="${id}" data-contacts-panel style="display:${isFirst ? 'flex' : 'none'}; background-color:#f5f2ea; color:#141414;" class="absolute bottom-full left-0 w-full mb-4 flex-col gap-4 animate-slide-up p-6 border z-50 max-h-[50vh] overflow-y-auto">
-                <div class="flex justify-between items-center mb-2 pb-2" style="border-bottom:1px solid rgba(20,20,20,0.2);">
-                    <span class="font-sans text-[10px] font-bold uppercase tracking-widest" style="color:#4a4641;">${escapeHTML(tf('modal.storesIn', 'Lojas em {city}', { city }))}</span>
-                    <button type="button" data-contacts-close style="color:#141414;" title="Fechar" aria-label="${escapeHTML(tf('modal.storesIn', 'Lojas em {city}', { city }))}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-xmark"></use></svg></button>
+            <div id="${id}" data-contacts-panel class="hidden bg-paper text-ink absolute bottom-full left-0 w-full mb-4 flex-col gap-4 animate-slide-up p-6 border z-50 max-h-[40vh] md:max-h-[50vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-2 pb-2 border-b border-ink/20">
+                    <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-ink-2">${escapeHTML(tf('modal.storesIn', 'Lojas em {city}', { city }))}</span>
+                    <button type="button" data-contacts-close class="text-ink" title="Fechar" aria-label="${escapeHTML(tf('modal.storesIn', 'Lojas em {city}', { city }))}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-xmark"></use></svg></button>
                 </div>
                 ${items}
             </div>`;
@@ -217,12 +217,12 @@
             const panel = `contacts-${city.toLowerCase().replace(/[^a-z]/g, '')}`;
             const filled = i === 0;
             return `
-            <button type="button" data-contacts-toggle="${panel}" class="flex-1 font-sans uppercase tracking-widest font-bold text-xs px-4 py-4 flex items-center justify-center gap-2" style="${filled ? 'background-color:#141414; color:#f5f2ea;' : 'border:1px solid #141414; color:#141414; background-color:#f5f2ea;'}">
+            <button type="button" data-contacts-toggle="${panel}" class="flex-1 font-sans uppercase tracking-widest font-bold text-xs px-4 py-4 flex items-center justify-center gap-2 ${filled ? 'bg-ink text-paper' : 'border border-ink text-ink bg-paper'}">
                 <svg class="mi-icon" aria-hidden="true"><use href="#mi-location-dot"></use></svg> ${escapeHTML(city)}
             </button>`;
         }).join('');
 
-        const panels = cityKeys.map((city, i) => cityPanel(city, i === 0)).join('');
+        const panels = cityKeys.map(cityPanel).join('');
 
         return panels + `<div class="flex flex-col sm:flex-row gap-4 mb-2">${buttons}</div>`;
     }
@@ -233,9 +233,9 @@
      */
     function buildGalleryHTML(galleryImages) {
         if (galleryImages.length === 0) {
-            return `<div class="w-full flex items-center justify-center h-full"><svg class="mi-icon text-8xl" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-mobile"></use></svg></div>`;
+            return `<div class="w-full flex items-center justify-center h-full"><svg class="mi-icon text-8xl text-ink/20" aria-hidden="true"><use href="#mi-mobile"></use></svg></div>`;
         }
-        return `<div class="w-full flex flex-col gap-3 p-3">${galleryImages.map((img, i) => `<button type="button" class="w-full aspect-video rounded-sm overflow-hidden relative cursor-zoom-in group transition-all duration-300 modal-thumb block" style="background-color:#f5f2ea; border:1px solid rgba(20,20,20,0.1); padding:0; --thumb-delay: ${Math.min(i, 6) * 80}ms;" data-lightbox-open="${i}" aria-label="Ampliar imagem ${i + 1}" title="Clique para ampliar"><img ${i === 0 ? 'id="modal-hero-img" ' : ''}src="${escapeHTML(img)}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 flex items-end justify-center pb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background-color:rgba(20,20,20,0.1); pointer-events:none;"><span class="text-[9px] font-sans uppercase tracking-widest px-2 py-1 rounded-sm" style="background-color:#141414; color:#f5f2ea;">Ampliar</span></span></button>`).join('')}</div>`;
+        return `<div class="w-full flex flex-col gap-3 p-3">${galleryImages.map((img, i) => `<button type="button" class="w-full aspect-video rounded-sm overflow-hidden relative cursor-zoom-in group transition-all duration-300 modal-thumb block bg-paper border border-ink/10 p-0" data-lightbox-open="${i}" aria-label="Ampliar imagem ${i + 1}" title="Clique para ampliar"><img ${i === 0 ? 'id="modal-hero-img" ' : ''}src="${escapeHTML(img)}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 flex items-end justify-center pb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-ink/10 pointer-events-none"><span class="text-[9px] font-sans uppercase tracking-widest px-2 py-1 rounded-sm bg-ink text-paper">Ampliar</span></span></button>`).join('')}</div>`;
     }
 
     /**
@@ -244,7 +244,7 @@
      */
     function buildSpecsHTML(specs) {
         if (!specs || !specs.length) return '';
-        return `<div class="mt-8 pt-6" style="border-top:1px solid #141414;"><h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4" style="color:#141414;">${escapeHTML(t('modal.specsTitle', 'Ficha Técnica'))}</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 text-sm font-sans">${specs.map(spec => `<div class="pb-2" style="border-bottom:1px solid rgba(20,20,20,0.1);"><span class="block text-[10px] uppercase tracking-widest" style="color:#4a4641;">${escapeHTML(spec.label)}</span><span class="font-medium" style="color:#141414;">${escapeHTML(spec.value)}</span></div>`).join('')}</div></div>`;
+        return `<div class="mt-8 pt-6 border-t border-ink"><h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4 text-ink">${escapeHTML(t('modal.specsTitle', 'Ficha Técnica'))}</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 text-sm font-sans">${specs.map(spec => `<div class="pb-2 border-b border-ink/10"><span class="block text-[10px] uppercase tracking-widest text-ink-2">${escapeHTML(spec.label)}</span><span class="font-medium text-ink">${escapeHTML(spec.value)}</span></div>`).join('')}</div></div>`;
     }
 
     /**
@@ -253,7 +253,7 @@
      */
     function buildHighlightsHTML(highlights) {
         if (!highlights || !highlights.length) return '';
-        return `<div class="mt-8"><h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4" style="color:#141414;">${escapeHTML(t('modal.highlightsTitle', 'Destaques'))}</h4><ul class="space-y-4">${highlights.map(h => `<li class="font-sans text-sm"><strong class="block mb-1" style="color:#141414;">${escapeHTML(h.title)}</strong><span class="leading-relaxed" style="color:#4a4641;">${escapeHTML(h.text)}</span></li>`).join('')}</ul></div>`;
+        return `<div class="mt-8"><h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4 text-ink">${escapeHTML(t('modal.highlightsTitle', 'Destaques'))}</h4><ul class="space-y-4">${highlights.map(h => `<li class="font-sans text-sm"><strong class="block mb-1 text-ink">${escapeHTML(h.title)}</strong><span class="leading-relaxed text-ink-2">${escapeHTML(h.text)}</span></li>`).join('')}</ul></div>`;
     }
 
     /**
@@ -295,41 +295,41 @@
         const highlightsHTML = buildHighlightsHTML(product.highlights);
         const contactsHTML = buildContactsHTML(productNameEncoded);
         const wishlistActive = window.MiplaceWishlist?.has(product.id);
-        const wishlistButton = `<button type="button" id="modal-wishlist-btn" data-wishlist-toggle="${product.id}" data-wishlist-source="modal" data-wishlist-name="${escapeHTML(product.name)}" aria-pressed="${wishlistActive ? 'true' : 'false'}" aria-label="${wishlistActive ? 'Remover' : 'Adicionar'} ${escapeHTML(product.name)} ${wishlistActive ? 'dos' : 'aos'} favoritos" class="wishlist-btn ${wishlistActive ? 'is-active' : ''}" style="top:16px;right:64px;width:44px;height:44px;">
+        const wishlistButton = `<button type="button" id="modal-wishlist-btn" data-wishlist-toggle="${product.id}" data-wishlist-source="modal" data-wishlist-name="${escapeHTML(product.name)}" aria-pressed="${wishlistActive ? 'true' : 'false'}" aria-label="${wishlistActive ? 'Remover' : 'Adicionar'} ${escapeHTML(product.name)} ${wishlistActive ? 'dos' : 'aos'} favoritos" class="wishlist-btn ${wishlistActive ? 'is-active' : ''}">
             <svg class="mi-icon heart-outline" aria-hidden="true"><use href="#mi-heart-regular"></use></svg>
             <svg class="mi-icon heart-filled" aria-hidden="true"><use href="#mi-heart-solid"></use></svg>
         </button>`;
-        const shareButton = `<button type="button" id="modal-share-btn" data-share-product aria-label="${escapeHTML(tf('modal.shareProduct', 'Compartilhar {name}', { name: product.name }))}" title="${escapeHTML(tf('modal.shareProduct', 'Compartilhar {name}', { name: product.name }))}" class="wishlist-btn" style="top:16px;right:112px;width:44px;height:44px;">
+        const shareButton = `<button type="button" id="modal-share-btn" data-share-product aria-label="${escapeHTML(tf('modal.shareProduct', 'Compartilhar {name}', { name: product.name }))}" title="${escapeHTML(tf('modal.shareProduct', 'Compartilhar {name}', { name: product.name }))}" class="wishlist-btn">
             <svg class="mi-icon" aria-hidden="true"><use href="#mi-share"></use></svg>
         </button>`;
         if (product.description) {
             dom.modalContent.innerHTML = `
-                <div class="w-full md:w-5/12 overflow-y-auto modal-scroll-pane" style="background-color:#ebe7dd; border-right:1px solid rgba(20,20,20,0.1); max-height:95vh;">
+                <div class="w-full md:w-5/12 overflow-y-auto modal-scroll-pane bg-paper-2 border-r border-ink/10 max-h-[95vh]">
                     <div class="w-full">${galleryHTML}</div>
                 </div>
-                <div class="w-full md:w-7/12 px-8 py-10 md:px-14 md:py-12 flex flex-col overflow-y-auto modal-scroll-pane modal-cascade" style="background-color:#f5f2ea; color:#141414; max-height:95vh;">
-                    <div class="mb-3"><span class="font-sans text-[10px] font-bold uppercase tracking-[0.2em]" style="color:#4a4641;">${escapeHTML(product.brand)}</span></div>
-                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-5 leading-none" style="color:#141414;">${escapeHTML(product.name)}</h2>
-                    ${priceLabel ? `<p class="font-sans text-xl font-bold pb-4 mb-6 inline-block w-max" style="color:#141414; border-bottom:2px solid #141414;">${escapeHTML(priceLabel)}</p>` : ''}
-                    <div class="mb-10 w-full relative">
-                        <h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-5" style="color:#141414;">${escapeHTML(t('modal.buyTitle', 'Escolha a cidade para comprar'))}</h4>
+                <div class="w-full md:w-7/12 px-8 py-10 md:px-14 md:py-12 flex flex-col overflow-y-auto modal-scroll-pane modal-cascade bg-paper text-ink max-h-[95vh]">
+                    <div class="mb-3"><span class="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-ink-2">${escapeHTML(product.brand)}</span></div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-5 leading-none text-ink">${escapeHTML(product.name)}</h2>
+                    ${priceLabel ? `<p class="font-sans text-xl font-bold pb-4 mb-8 inline-block w-max text-ink border-b-2 border-ink">${escapeHTML(priceLabel)}</p>` : ''}
+                    <p class="font-sans text-sm md:text-base leading-relaxed mb-8 text-ink-2">${escapeHTML(product.description)}</p>
+                    ${highlightsHTML}${specsHTML}
+                    <div class="mt-12 pt-10 w-full relative border-t border-ink">
+                        <h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-5 text-ink">${escapeHTML(t('modal.buyTitle', 'Escolha a cidade para comprar'))}</h4>
                         <div class="relative w-full">${contactsHTML}</div>
                     </div>
-                    <p class="font-sans text-sm md:text-base leading-relaxed mb-8" style="color:#4a4641;">${escapeHTML(product.description)}</p>
-                    ${highlightsHTML}${specsHTML}
                 </div>
                 ${wishlistButton}${shareButton}`;
         } else {
             dom.modalContent.innerHTML = `
-                <div class="w-full p-12 flex flex-col items-center justify-center min-h-[40vh] text-center" style="background-color:#f5f2ea;">
-                    <div class="w-32 h-32 rounded-full flex items-center justify-center mb-6" style="background-color:#ebe7dd;">
-                        ${product.image ? `<img src="${escapeHTML(product.image)}" class="w-20 h-20 object-contain" decoding="async" alt="${escapeHTML(product.name)}">` : `<svg class="mi-icon text-4xl" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-mobile"></use></svg>`}
+                <div class="w-full p-12 flex flex-col items-center justify-center min-h-[40vh] text-center bg-paper">
+                    <div class="w-32 h-32 rounded-full flex items-center justify-center mb-6 bg-paper-2">
+                        ${product.image ? `<img src="${escapeHTML(product.image)}" class="w-20 h-20 object-contain" decoding="async" alt="${escapeHTML(product.name)}">` : `<svg class="mi-icon text-4xl text-ink/20" aria-hidden="true"><use href="#mi-mobile"></use></svg>`}
                     </div>
-                    <h2 class="font-serif text-3xl font-bold mb-4" style="color:#141414;">${escapeHTML(product.name)}</h2>
-                    ${priceLabel ? `<p class="font-sans text-lg font-bold mb-4" style="color:#141414;">${escapeHTML(priceLabel)}</p>` : ''}
-                    <p class="font-sans mb-8" style="color:#4a4641;">${escapeHTML(t('modal.preparing', 'Ainda estamos preparando os detalhes deste editorial.'))}</p>
-                    <div class="mt-8 pt-8 w-full text-left relative" style="border-top:1px solid #141414;">
-                        <h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4 text-center" style="color:#141414;">${escapeHTML(t('modal.buyTitle', 'Escolha a cidade para comprar'))}</h4>
+                    <h2 class="font-serif text-3xl font-bold mb-4 text-ink">${escapeHTML(product.name)}</h2>
+                    ${priceLabel ? `<p class="font-sans text-lg font-bold mb-4 text-ink">${escapeHTML(priceLabel)}</p>` : ''}
+                    <p class="font-sans mb-8 text-ink-2">${escapeHTML(t('modal.preparing', 'Ainda estamos preparando os detalhes deste editorial.'))}</p>
+                    <div class="mt-8 pt-8 w-full text-left relative border-t border-ink">
+                        <h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4 text-center text-ink">${escapeHTML(t('modal.buyTitle', 'Escolha a cidade para comprar'))}</h4>
                         <div class="relative w-full">${contactsHTML}</div>
                     </div>
                 </div>
@@ -719,10 +719,10 @@
                 const panelId = toggle.getAttribute('data-contacts-toggle');
                 const panelEl = panelId && dom.modalContent?.querySelector('#' + panelId);
                 if (!(panelEl instanceof HTMLElement)) return;
-                const willOpen = panelEl.style.display !== 'flex';
-                dom.modalContent?.querySelectorAll('[data-contacts-panel]').forEach(p => { if (p instanceof HTMLElement) p.style.display = 'none'; });
+                const willOpen = panelEl.classList.contains('hidden');
+                dom.modalContent?.querySelectorAll('[data-contacts-panel]').forEach(p => p.classList.replace('flex', 'hidden'));
                 if (willOpen) {
-                    panelEl.style.display = 'flex';
+                    panelEl.classList.replace('hidden', 'flex');
                     setTimeout(() => {
                         const scrollPanes = dom.modalContent?.querySelectorAll('.modal-scroll-pane');
                         const rightPane = scrollPanes && scrollPanes[scrollPanes.length - 1];
@@ -736,7 +736,7 @@
             const close = target.closest('[data-contacts-close]');
             if (close) {
                 const panel = close.closest('[data-contacts-panel]');
-                if (panel instanceof HTMLElement) panel.style.display = 'none';
+                panel?.classList.replace('flex', 'hidden');
             }
         });
 

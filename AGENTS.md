@@ -235,3 +235,10 @@ catalogo-Miplace-main/
 - **Bug:** um bloco `prefers-reduced-motion` forçava `translateX(0)` na gaveta de favoritos; com movimento reduzido ela ficava aberta e `inert` por cima do site. Em reduced-motion só se remove `transition`/`animation` — nunca o `transform` que define o estado fechado.
 - **CI:** `test:e2e`/`test:visual` geram o `tailwind.css` antes (`pre*`), pois ele não é versionado.
 - **Regressão visual (local):** `npm run test:visual -- --update-snapshots` antes de mexer em CSS e `npm run test:visual` depois; tolerância zero.
+
+## 22. Onda 2, base v2.6.0 (2026-12-13)
+
+- **Tokens:** `design/tokens.css` é a fonte única (importado por `src/input.css`). Cor nova entra no `@theme` dele; transparência usa `rgb(var(--ink-rgb) / a)`; utilitários (`text-ink`, `bg-paper-2`, `border-ink/20`) saem dos mesmos valores.
+- **Sem `style=""`:** HTML e templates JS usam classes (o `check-consistency` falha se voltar). Valores que o JS calcula continuam via CSSOM (`el.style.*`). Painéis de contato do modal alternam `hidden`/`flex`.
+- **Falta para CSP sem `'unsafe-inline'` em `style-src`:** blocos `<style>` das páginas legais/`offline.html` e o do concierge.
+- **Modal (revertido pelo dono):** o bloco de compra fica **depois da ficha técnica** e os painéis de loja começam **fechados**. Não mover para junto do preço nem abrir por padrão sem aprovação: o painel abre para cima e fica cortado.

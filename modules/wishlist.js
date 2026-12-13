@@ -367,9 +367,9 @@
         if (count === 0) {
             drawer.content.innerHTML = `
                 <div id="wishlist-empty" class="flex flex-col items-center justify-center h-full text-center py-12">
-                    <svg class="mi-icon text-5xl mb-4" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-heart-regular"></use></svg>
-                    <h3 class="font-serif text-xl mb-2" style="color:#141414;">${escapeHTML(t('wishlist.emptyTitle', 'Sua lista está vazia'))}</h3>
-                    <p class="font-sans text-xs" style="color:#4a4641;">${escapeHTML(t('wishlist.emptyText', 'Toque no coração em qualquer produto para favoritá-lo.'))}</p>
+                    <svg class="mi-icon text-5xl mb-4 text-ink/20" aria-hidden="true"><use href="#mi-heart-regular"></use></svg>
+                    <h3 class="font-serif text-xl mb-2 text-ink">${escapeHTML(t('wishlist.emptyTitle', 'Sua lista está vazia'))}</h3>
+                    <p class="font-sans text-xs text-ink-2">${escapeHTML(t('wishlist.emptyText', 'Toque no coração em qualquer produto para favoritá-lo.'))}</p>
                 </div>`;
             return;
         }
@@ -385,7 +385,7 @@
                 <button type="button" class="wishlist-item-main" data-open-product="${p.id}">
                     <span class="sr-only">${escapeHTML(tf('catalog.viewProduct', 'Ver detalhes de {name}', { name: '' }))} </span>
                     <span class="wishlist-item-image">
-                        ${p.image ? `<img src="${escapeHTML(p.image)}" alt="" loading="lazy" decoding="async">` : `<svg class="mi-icon" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-mobile"></use></svg>`}
+                        ${p.image ? `<img src="${escapeHTML(p.image)}" alt="" loading="lazy" decoding="async">` : `<svg class="mi-icon text-ink/20" aria-hidden="true"><use href="#mi-mobile"></use></svg>`}
                     </span>
                     <span class="wishlist-item-info">
                         <span class="wishlist-item-brand">${escapeHTML(p.brand)}</span>
