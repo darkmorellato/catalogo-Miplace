@@ -11,6 +11,31 @@
     const escapeHTML = /** @type {(s: unknown) => string} */ (window.escapeHTML);
 
     /**
+     * Tradução via MiplaceI18n com fallback PT.
+     * @param {string} key
+     * @param {string} fallback
+     * @returns {string}
+     */
+    function t(key, fallback) {
+        const value = window.MiplaceI18n?.t(key);
+        return value && value !== key ? value : fallback;
+    }
+
+    /**
+     * @param {string} key
+     * @param {string} fallback
+     * @param {Record<string, string | number>} params
+     * @returns {string}
+     */
+    function tf(key, fallback, params) {
+        let text = t(key, fallback);
+        for (const [name, value] of Object.entries(params)) {
+            text = text.split(`{${name}}`).join(String(value));
+        }
+        return text;
+    }
+
+    /**
      * @type {ModalDOMRefs}
      */
     const dom = {
@@ -65,7 +90,7 @@
             reverse
                 ? [{ transform: 'none' }, { transform: morphed }]
                 : [{ transform: morphed }, { transform: 'none' }],
-            { duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            { duration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
         );
     }
 
@@ -163,7 +188,7 @@
         const grouped = groupStoresByCity();
         const cityKeys = Object.keys(grouped);
 
-        const cityPanel = (/** @type {string} */ city) => {
+        const cityPanel = (/** @type {string} */ city, /** @type {boolean} */ isFirst) => {
             const id = 'contacts-' + city.toLowerCase().replace(/[^a-z]/g, '');
             const stores = grouped[city];
             const items = stores.map(/** @param {Store} store */ store => {
@@ -179,10 +204,10 @@
                 </div>`;
             }).join('');
             return `
-            <div id="${id}" data-contacts-panel style="display:none; background-color:#f5f2ea; color:#141414;" class="absolute bottom-full left-0 w-full mb-4 flex-col gap-4 animate-slide-up p-6 border z-50 max-h-[50vh] overflow-y-auto">
+            <div id="${id}" data-contacts-panel style="display:${isFirst ? 'flex' : 'none'}; background-color:#f5f2ea; color:#141414;" class="absolute bottom-full left-0 w-full mb-4 flex-col gap-4 animate-slide-up p-6 border z-50 max-h-[50vh] overflow-y-auto">
                 <div class="flex justify-between items-center mb-2 pb-2" style="border-bottom:1px solid rgba(20,20,20,0.2);">
-                    <span class="font-sans text-[10px] font-bold uppercase tracking-widest" style="color:#4a4641;">Lojas em ${escapeHTML(city)}</span>
-                    <button type="button" data-contacts-close style="color:#141414;" title="Fechar" aria-label="Fechar lojas de ${escapeHTML(city)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-xmark"></use></svg></button>
+                    <span class="font-sans text-[10px] font-bold uppercase tracking-widest" style="color:#4a4641;">${escapeHTML(tf('modal.storesIn', 'Lojas em {city}', { city }))}</span>
+                    <button type="button" data-contacts-close style="color:#141414;" title="Fechar" aria-label="${escapeHTML(tf('modal.storesIn', 'Lojas em {city}', { city }))}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-xmark"></use></svg></button>
                 </div>
                 ${items}
             </div>`;
@@ -197,7 +222,7 @@
             </button>`;
         }).join('');
 
-        const panels = cityKeys.map(cityPanel).join('');
+        const panels = cityKeys.map((city, i) => cityPanel(city, i === 0)).join('');
 
         return panels + `<div class="flex flex-col sm:flex-row gap-4 mb-2">${buttons}</div>`;
     }
@@ -219,7 +244,7 @@
      */
     function buildSpecsHTML(specs) {
         if (!specs || !specs.length) return '';
-        return `<div class="mt-8 pt-6" style="border-top:1px solid #141414;"><h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4" style="color:#141414;">Ficha Técnica</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 text-sm font-sans">${specs.map(spec => `<div class="pb-2" style="border-bottom:1px solid rgba(20,20,20,0.1);"><span class="block text-[10px] uppercase tracking-widest" style="color:#4a4641;">${escapeHTML(spec.label)}</span><span class="font-medium" style="color:#141414;">${escapeHTML(spec.value)}</span></div>`).join('')}</div></div>`;
+        return `<div class="mt-8 pt-6" style="border-top:1px solid #141414;"><h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4" style="color:#141414;">${escapeHTML(t('modal.specsTitle', 'Ficha Técnica'))}</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 text-sm font-sans">${specs.map(spec => `<div class="pb-2" style="border-bottom:1px solid rgba(20,20,20,0.1);"><span class="block text-[10px] uppercase tracking-widest" style="color:#4a4641;">${escapeHTML(spec.label)}</span><span class="font-medium" style="color:#141414;">${escapeHTML(spec.value)}</span></div>`).join('')}</div></div>`;
     }
 
     /**
@@ -228,7 +253,7 @@
      */
     function buildHighlightsHTML(highlights) {
         if (!highlights || !highlights.length) return '';
-        return `<div class="mt-8"><h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4" style="color:#141414;">Destaques</h4><ul class="space-y-4">${highlights.map(h => `<li class="font-sans text-sm"><strong class="block mb-1" style="color:#141414;">${escapeHTML(h.title)}</strong><span class="leading-relaxed" style="color:#4a4641;">${escapeHTML(h.text)}</span></li>`).join('')}</ul></div>`;
+        return `<div class="mt-8"><h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4" style="color:#141414;">${escapeHTML(t('modal.highlightsTitle', 'Destaques'))}</h4><ul class="space-y-4">${highlights.map(h => `<li class="font-sans text-sm"><strong class="block mb-1" style="color:#141414;">${escapeHTML(h.title)}</strong><span class="leading-relaxed" style="color:#4a4641;">${escapeHTML(h.text)}</span></li>`).join('')}</ul></div>`;
     }
 
     /**
@@ -258,7 +283,12 @@
 
         const galleryImages = product.gallery && product.gallery.length > 0 ? product.gallery : (product.image ? [product.image] : []);
         state.modalGallery = galleryImages.slice();
-        const productNameEncoded = encodeURIComponent('Olá! Gostaria de saber mais sobre o ' + product.name + '.');
+        const priceLabel = product.availability === 'on-request'
+            ? 'Sob Consulta'
+            : (typeof product.priceValue === 'number' ? `A partir de ${window.formatBRL(product.priceValue)}` : '');
+        const productUrl = `${window.location.origin}${window.location.pathname}#produto-${product.slug || ''}`;
+        const waMessage = `Olá! Gostaria de saber mais sobre o ${product.name}${priceLabel ? ` (${priceLabel})` : ''}.\n${productUrl}`;
+        const productNameEncoded = encodeURIComponent(waMessage);
 
         const galleryHTML = buildGalleryHTML(galleryImages);
         const specsHTML = buildSpecsHTML(product.specs);
@@ -269,13 +299,9 @@
             <svg class="mi-icon heart-outline" aria-hidden="true"><use href="#mi-heart-regular"></use></svg>
             <svg class="mi-icon heart-filled" aria-hidden="true"><use href="#mi-heart-solid"></use></svg>
         </button>`;
-        const shareButton = `<button type="button" id="modal-share-btn" data-share-product aria-label="Compartilhar ${escapeHTML(product.name)}" title="Compartilhar produto" class="wishlist-btn" style="top:16px;right:112px;width:44px;height:44px;">
+        const shareButton = `<button type="button" id="modal-share-btn" data-share-product aria-label="${escapeHTML(tf('modal.shareProduct', 'Compartilhar {name}', { name: product.name }))}" title="${escapeHTML(tf('modal.shareProduct', 'Compartilhar {name}', { name: product.name }))}" class="wishlist-btn" style="top:16px;right:112px;width:44px;height:44px;">
             <svg class="mi-icon" aria-hidden="true"><use href="#mi-share"></use></svg>
         </button>`;
-        const priceLabel = product.availability === 'on-request'
-            ? 'Sob Consulta'
-            : (typeof product.priceValue === 'number' ? `A partir de ${window.formatBRL(product.priceValue)}` : '');
-
         if (product.description) {
             dom.modalContent.innerHTML = `
                 <div class="w-full md:w-5/12 overflow-y-auto modal-scroll-pane" style="background-color:#ebe7dd; border-right:1px solid rgba(20,20,20,0.1); max-height:95vh;">
@@ -284,13 +310,13 @@
                 <div class="w-full md:w-7/12 px-8 py-10 md:px-14 md:py-12 flex flex-col overflow-y-auto modal-scroll-pane modal-cascade" style="background-color:#f5f2ea; color:#141414; max-height:95vh;">
                     <div class="mb-3"><span class="font-sans text-[10px] font-bold uppercase tracking-[0.2em]" style="color:#4a4641;">${escapeHTML(product.brand)}</span></div>
                     <h2 class="font-serif text-4xl md:text-5xl font-bold mb-5 leading-none" style="color:#141414;">${escapeHTML(product.name)}</h2>
-                    ${priceLabel ? `<p class="font-sans text-xl font-bold pb-4 mb-8 inline-block w-max" style="color:#141414; border-bottom:2px solid #141414;">${escapeHTML(priceLabel)}</p>` : ''}
-                    <p class="font-sans text-sm md:text-base leading-relaxed mb-8" style="color:#4a4641;">${escapeHTML(product.description)}</p>
-                    ${highlightsHTML}${specsHTML}
-                    <div class="mt-12 pt-10 w-full relative" style="border-top:1px solid #141414;">
-                        <h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-5" style="color:#141414;">Escolha a cidade para comprar</h4>
+                    ${priceLabel ? `<p class="font-sans text-xl font-bold pb-4 mb-6 inline-block w-max" style="color:#141414; border-bottom:2px solid #141414;">${escapeHTML(priceLabel)}</p>` : ''}
+                    <div class="mb-10 w-full relative">
+                        <h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-5" style="color:#141414;">${escapeHTML(t('modal.buyTitle', 'Escolha a cidade para comprar'))}</h4>
                         <div class="relative w-full">${contactsHTML}</div>
                     </div>
+                    <p class="font-sans text-sm md:text-base leading-relaxed mb-8" style="color:#4a4641;">${escapeHTML(product.description)}</p>
+                    ${highlightsHTML}${specsHTML}
                 </div>
                 ${wishlistButton}${shareButton}`;
         } else {
@@ -301,9 +327,9 @@
                     </div>
                     <h2 class="font-serif text-3xl font-bold mb-4" style="color:#141414;">${escapeHTML(product.name)}</h2>
                     ${priceLabel ? `<p class="font-sans text-lg font-bold mb-4" style="color:#141414;">${escapeHTML(priceLabel)}</p>` : ''}
-                    <p class="font-sans mb-8" style="color:#4a4641;">Ainda estamos preparando os detalhes deste editorial.</p>
+                    <p class="font-sans mb-8" style="color:#4a4641;">${escapeHTML(t('modal.preparing', 'Ainda estamos preparando os detalhes deste editorial.'))}</p>
                     <div class="mt-8 pt-8 w-full text-left relative" style="border-top:1px solid #141414;">
-                        <h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4 text-center" style="color:#141414;">Escolha a cidade para comprar</h4>
+                        <h4 class="font-sans text-xs uppercase tracking-[0.2em] font-bold mb-4 text-center" style="color:#141414;">${escapeHTML(t('modal.buyTitle', 'Escolha a cidade para comprar'))}</h4>
                         <div class="relative w-full">${contactsHTML}</div>
                     </div>
                 </div>
@@ -337,12 +363,17 @@
                 ],
                 // fill:forwards encadeia com a animação de fechamento (evita
                 // que o estado persistido do fechar reaplique na reabertura)
-                { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+                { duration: 520, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
             );
         }
         if (state.releaseFocusTrap) state.releaseFocusTrap();
         state.releaseFocusTrap = window.trapFocus(dom.modal);
         setTimeout(() => {
+            const closeBtn = dom.modal?.querySelector('[data-modal-close]');
+            if (closeBtn instanceof HTMLElement) {
+                closeBtn.focus();
+                return;
+            }
             const focusable = dom.modal?.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
             if (focusable && focusable.length) {
                 const first = focusable[0];
@@ -427,7 +458,7 @@
             if (dom.lightboxImg && typeof dom.lightboxImg.animate === 'function' && !reducedMotion()) {
                 dom.lightboxImg.animate(
                     [{ opacity: 0, transform: 'scale(0.94)' }, { opacity: 1, transform: 'none' }],
-                    { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                    { duration: 380, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
                 );
             }
         });
@@ -485,7 +516,7 @@
                     { transform: 'translateX(' + (dir * 18) + '%) scale(0.96)', opacity: 0 },
                     { transform: 'translateX(0) scale(1)', opacity: 1 }
                 ],
-                { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+                { duration: 340, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
             );
         };
     }
@@ -542,12 +573,12 @@
             try {
                 await navigator.clipboard.writeText(shareUrl);
                 const iconUse = button.querySelector('use');
-                button.setAttribute('aria-label', 'Link copiado');
-                button.setAttribute('title', 'Link copiado!');
+                button.setAttribute('aria-label', t('modal.linkCopied', 'Link copiado'));
+                button.setAttribute('title', t('modal.linkCopied', 'Link copiado') + '!');
                 if (iconUse) iconUse.setAttribute('href', '#mi-check');
                 window.setTimeout(() => {
-                    button.setAttribute('aria-label', `Compartilhar ${product.name}`);
-                    button.setAttribute('title', 'Compartilhar produto');
+                    button.setAttribute('aria-label', tf('modal.shareProduct', 'Compartilhar {name}', { name: product.name }));
+                    button.setAttribute('title', tf('modal.shareProduct', 'Compartilhar {name}', { name: product.name }));
                     if (iconUse) iconUse.setAttribute('href', '#mi-share');
                 }, 1600);
                 return;
@@ -620,7 +651,7 @@
                     if (typeof lbImg.animate === 'function') {
                         lbImg.animate(
                             [{ transform: from }, { transform: 'none' }],
-                            { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                            { duration: 380, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
                         );
                     }
                 }

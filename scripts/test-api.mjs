@@ -80,6 +80,11 @@ await test('telefone fora do formato retorna 400 phone', async () => {
     assert.ok(result.body.errors.some(e => e.field === 'phone'));
 });
 
+await test('telefone fixo formatado é aceito (chega ao 503 sem Resend)', async () => {
+    const result = await call({ ...validPayload(), phone: '(19) 3333-4444' });
+    assert.equal(result.status, 503);
+});
+
 await test('mensagem curta retorna 400 message', async () => {
     const result = await call({ ...validPayload(), message: 'oi' });
     assert.equal(result.status, 400);

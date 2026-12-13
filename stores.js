@@ -9,6 +9,8 @@ const STORES = [
         id: 'xv',
         name: 'Miplace XV Prime',
         city: 'Piracicaba',
+        hours: 'Seg a sex · 9h–18h | Sáb · 9h–14h',
+        photo: 'lojas/miplace-xv.webp',
         logo: { jpg: 'logo/xv (1).webp', png: 'logo/xv (1).webp' },
         address: {
             street: 'R. Quinze de Novembro, 936 - Centro',
@@ -18,7 +20,7 @@ const STORES = [
         phone: '+55-19-98960-5504',
         phoneDisplay: '(19) 98960-5504',
         whatsapp: '5519989605504',
-        instagram: { handle: '@miplace.prime', url: 'https://instagram.com/miplace.prime' },
+        instagram: { handle: '@miplacecelularprime', url: 'https://instagram.com/miplacecelularprime' },
         facebook: { name: 'Miplace XV de Novembro', url: 'https://www.facebook.com/share/1G15m1Tcu8/?mibextid=wwXIfr' },
         geo: { lat: -22.7253, lng: -47.6476 }
     },
@@ -26,6 +28,8 @@ const STORES = [
         id: 'honor',
         name: 'Miplace Honor',
         city: 'Piracicaba',
+        hours: 'Seg a sex · 9h–18h | Sáb · 9h–14h',
+        photo: 'lojas/miplace-honor.webp',
         logo: { jpg: 'logo/dp (1).webp', png: 'logo/dp (1).webp' },
         address: {
             street: 'R. Dom Pedro II, 857 - Centro',
@@ -35,7 +39,7 @@ const STORES = [
         phone: '+55-19-99497-5131',
         phoneDisplay: '(19) 99497-5131',
         whatsapp: '5519994975131',
-        instagram: { handle: '@miplace.dompedro', url: 'https://instagram.com/miplace.dompedro' },
+        instagram: { handle: '@miplace.lojadecelular', url: 'https://instagram.com/miplace.lojadecelular' },
         facebook: { name: 'Miplace Honor', url: 'https://www.facebook.com/share/1AXgkFAVgQ/?mibextid=wwXIfr' },
         geo: { lat: -22.7248, lng: -47.6491 }
     },
@@ -43,6 +47,8 @@ const STORES = [
         id: 'realme',
         name: 'Miplace Realme',
         city: 'Piracicaba',
+        hours: 'Seg a sex · 9h–18h | Sáb · 9h–14h',
+        photo: 'lojas/miplace-benjamin.webp',
         logo: { jpg: 'logo/realme (1).webp', png: 'logo/realme (1).webp' },
         address: {
             street: 'R. Benjamin Constant, 1230 - Centro',
@@ -60,6 +66,8 @@ const STORES = [
         id: 'premium',
         name: 'Miplace Premium',
         city: 'Amparo',
+        hours: 'Seg a sex · 9h–18h | Sáb · 9h–16h',
+        photo: 'lojas/miplace-premium.webp',
         logo: { jpg: 'logo/pr (1).webp', png: 'logo/pr (1).webp' },
         address: {
             street: 'R. Treze de Maio, 26 - Centro',
@@ -94,6 +102,7 @@ function renderContactDropdown(containerId) {
     if (!container) return;
     /** @type {(s: unknown) => string} */
     const esc = window.escapeHTML;
+    const waGeneric = (/** @type {string} */ phone) => window.waLink ? window.waLink(phone, 'Olá! Vim pelo site da Miplace e gostaria de atendimento.') : `https://wa.me/${phone}`;
     const grouped = getStoresByCity();
     let html = `<div class="border shadow-2xl flex flex-col py-2" style="background-color:#f5f2ea; border-color:#141414;">`;
     const cities = Object.keys(grouped);
@@ -103,7 +112,7 @@ function renderContactDropdown(containerId) {
             const isLast = ci === cities.length - 1 && si === grouped[city].length - 1;
             const borderBottom = !isLast && si === grouped[city].length - 1 ? 'border-bottom:1px solid #e5e5e5;' : '';
             html += `
-                <a href="https://wa.me/${store.whatsapp}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 text-xs font-bold flex items-center gap-3 btn-hover-ink" style="${borderBottom}">
+                <a href="${waGeneric(store.whatsapp)}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 text-xs font-bold flex items-center gap-3 btn-hover-ink" style="${borderBottom}">
                     <img src="${store.logo.jpg}" loading="lazy" onerror="this.onerror=null; this.src='${store.logo.png}';" alt="${esc(store.name)}" width="24" height="24" class="w-6 h-6 rounded-full object-cover"> ${esc(store.name)}
                 </a>`;
         });
@@ -122,8 +131,9 @@ function renderContactLinks(containerId) {
     if (!container) return;
     /** @type {(s: unknown) => string} */
     const esc = window.escapeHTML;
+    const waGeneric = (/** @type {string} */ phone) => window.waLink ? window.waLink(phone, 'Olá! Vim pelo site da Miplace e gostaria de atendimento.') : `https://wa.me/${phone}`;
     container.innerHTML = STORES.map(store => `
-        <a class="contact-store-link" href="https://wa.me/${store.whatsapp}" target="_blank" rel="noopener noreferrer">
+        <a class="contact-store-link" href="${waGeneric(store.whatsapp)}" target="_blank" rel="noopener noreferrer">
             <span class="contact-store-name">${esc(store.name)}</span>
             <span class="contact-store-phone">${esc(store.phoneDisplay)}</span>
             <svg class="mi-icon" aria-hidden="true"><use href="#mi-whatsapp"></use></svg>
@@ -139,6 +149,7 @@ function renderStoreCards(containerId) {
     if (!container) return;
     /** @type {(s: unknown) => string} */
     const esc = window.escapeHTML;
+    const waGeneric = (/** @type {string} */ phone) => window.waLink ? window.waLink(phone, 'Olá! Vim pelo site da Miplace e gostaria de atendimento.') : `https://wa.me/${phone}`;
     const grouped = getStoresByCity();
     let html = '';
     const cities = Object.keys(grouped);
@@ -150,6 +161,7 @@ function renderStoreCards(containerId) {
         grouped[city].forEach(store => {
             html += `
                     <article class="store-card">
+                        ${store.photo ? `<img class="store-photo" src="${esc(store.photo)}" alt="Loja ${esc(store.name)}" loading="lazy" width="640" height="800">` : ''}
                         <div class="store-card-head">
                             <img src="${store.logo.jpg}" loading="lazy" onerror="this.onerror=null; this.src='${store.logo.png}';" alt="Logo ${esc(store.name)}" width="56" height="56" class="store-logo">
                             <div>
@@ -161,10 +173,11 @@ function renderStoreCards(containerId) {
                             <svg class="mi-icon" aria-hidden="true"><use href="#mi-map-location-dot"></use></svg>
                             <span>${esc(store.address.street)}<br>CEP: ${esc(store.address.cep)}</span>
                         </a>
+                        <p class="store-hours"><svg class="mi-icon" aria-hidden="true"><use href="#mi-clock"></use></svg> ${esc(store.hours)}</p>
                         <div class="store-links">
                             <a href="${store.instagram.url}" target="_blank" rel="noopener noreferrer" class="link-instagram" aria-label="Instagram da ${esc(store.name)}: ${esc(store.instagram.handle)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-instagram"></use></svg> ${esc(store.instagram.handle)}</a>
                             <a href="${store.facebook.url}" target="_blank" rel="noopener noreferrer" class="link-facebook" aria-label="Facebook: ${esc(store.facebook.name)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-facebook"></use></svg> ${esc(store.facebook.name)}</a>
-                            <a href="https://wa.me/${store.whatsapp}" target="_blank" rel="noopener noreferrer" class="link-whatsapp" aria-label="WhatsApp da ${esc(store.name)}: ${esc(store.phoneDisplay)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-whatsapp"></use></svg> ${esc(store.phoneDisplay)}</a>
+                            <a href="${waGeneric(store.whatsapp)}" target="_blank" rel="noopener noreferrer" class="link-whatsapp" aria-label="WhatsApp da ${esc(store.name)}: ${esc(store.phoneDisplay)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-whatsapp"></use></svg> ${esc(store.phoneDisplay)}</a>
                         </div>
                     </article>`;
         });

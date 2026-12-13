@@ -150,38 +150,6 @@
     }
 
     /** @returns {void} */
-    function setupParallax() {
-        const heroParallax = document.getElementById('hero-parallax');
-        if (!(heroParallax instanceof HTMLElement)) return;
-
-        const updateRect = () => {
-            state.parallaxRect = heroParallax.getBoundingClientRect();
-        };
-        updateRect();
-        if (window.MiplaceScroll) {
-            window.MiplaceScroll.subscribe(() => updateRect());
-        } else {
-            window.addEventListener('scroll', updateRect, { passive: true });
-        }
-        window.addEventListener('resize', updateRect, { passive: true });
-
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-        document.addEventListener('mousemove', e => {
-            if (reduced.matches || !state.parallaxRect) return;
-            const r = state.parallaxRect;
-            const cx = r.left + r.width / 2;
-            const cy = r.top + r.height / 2;
-            state.parallaxX = (e.clientX - cx) / window.innerWidth * 12;
-            state.parallaxY = (e.clientY - cy) / window.innerHeight * 8;
-            if (state.parallaxFrame) return;
-            state.parallaxFrame = requestAnimationFrame(() => {
-                heroParallax.style.transform = `translate(${state.parallaxX}px, ${state.parallaxY}px)`;
-                state.parallaxFrame = 0;
-            });
-        }, { passive: true });
-    }
-
-    /** @returns {void} */
     function setupMagneticLinks() {
         const nav = document.querySelector('nav.desktop-nav');
         if (!(nav instanceof HTMLElement)) return;
@@ -231,34 +199,11 @@
     }
 
     /** @returns {void} */
-    function setupRipple() {
-        const grid = document.getElementById('products-grid');
-        if (!grid) return;
-        grid.addEventListener('click', e => {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const target = /** @type {Element} */ (/** @type {unknown} */ (e.target));
-            const card = target.closest('.img-zoom-container');
-            if (!(card instanceof HTMLElement)) return;
-            const rect = card.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            const ripple = document.createElement('span');
-            ripple.className = 'ripple-effect';
-            ripple.style.cssText = `
-                width: ${size}px; height: ${size}px;
-                left: ${e.clientX - rect.left - size / 2}px;
-                top:  ${e.clientY - rect.top - size / 2}px;
-            `;
-            card.appendChild(ripple);
-            ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
-        });
-    }
-
-    /** @returns {void} */
     function setupScroll() {
         // Consome o motor único de modules/scroll.js (um listener + rAF p/ todo o site)
         const applyState = (/** @type {{ scrollY: number, progress: number }} */ s) => {
             document.body.classList.toggle('is-scrolled', s.scrollY > 280);
-            if (state.scrollProgress) state.scrollProgress.style.width = (s.progress * 100) + '%';
+            if (state.scrollProgress) state.scrollProgress.style.transform = `scaleX(${s.progress})`;
             if (state.backToTop) {
                 const visible = s.scrollY > 400;
                 state.backToTop.style.opacity = visible ? '1' : '0';
@@ -402,13 +347,6 @@
     }
 
     /** @returns {void} */
-    function setupShimmer() {
-        const grid = document.getElementById('products-grid');
-        if (!grid) return;
-        grid.querySelectorAll('.img-zoom-container').forEach(el => el.classList.add('card-shimmer'));
-    }
-
-    /** @returns {void} */
     function setupImageErrorFallback() {
         document.addEventListener('error', e => {
             const target = /** @type {EventTarget | null} */ (e.target);
@@ -510,10 +448,7 @@
         setupScroll();
         setupAudio();
         setupHeroVideo();
-        setupParallax();
         setupMagneticLinks();
-        setupRipple();
-        setupShimmer();
         setupImageErrorFallback();
     }
 

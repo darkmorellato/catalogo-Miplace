@@ -127,7 +127,7 @@
                 label: 'Lojas e endereços',
                 questions: ['Onde ficam as lojas?', 'Quantas lojas vocês têm?', 'Qual o horário de funcionamento?'],
                 keywords: ['endereco', 'onde fica', 'localizacao', 'como chegar', 'rua', 'avenida', 'cep', 'horario', 'piracicaba', 'amparo', 'lojas'],
-                answer: 'São 4 lojas: 3 em Piracicaba (XV Prime, Honor e Realme) e 1 em Amparo (Premium). Endereços e contatos estão na seção Presença. Horários, confirme com a loja.',
+                answer: 'São 4 lojas: 3 em Piracicaba (XV Prime, Honor e Realme) e 1 em Amparo (Premium). Endereços e contatos estão na seção Presença. Horário: segunda a sexta, 9h às 18h; sábado, Piracicaba das 9h às 14h e Amparo das 9h às 16h.',
                 actions: [{ type: 'anchor', label: 'Ver lojas e endereços', href: '#presenca' }],
             },
             {

@@ -32,6 +32,18 @@
     }
 
     /**
+     * Monta link wa.me com mensagem pré-preenchida (usado por lojas, modal e drawer).
+     * @param {string} phone dígitos com DDI+DDD (ex.: 5519989605504)
+     * @param {string} [message]
+     * @returns {string}
+     */
+    function waLink(phone, message) {
+        const digits = String(phone || '').replace(/\D/g, '');
+        const base = `https://wa.me/${digits}`;
+        return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+    }
+
+    /**
      * Bloqueia a rolagem do body com técnica iOS-safe (position: fixed + scrollY).
      * @returns {() => void}
      */
@@ -251,7 +263,7 @@
             if (typeof card.animate === 'function') {
                 card.animate(
                     [{ transform: from }, { transform: 'none' }],
-                    { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                    { duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
                 );
             }
         });
@@ -290,6 +302,7 @@
 
     // Expor API usada por app.js e HTML inline
     window.escapeHTML = escapeHTML;
+    window.waLink = waLink;
     window.formatBRL = formatBRL;
     window.trapFocus = trapFocus;
     window.debounce = debounce;

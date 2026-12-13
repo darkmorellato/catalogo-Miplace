@@ -96,6 +96,14 @@
     --gutter: clamp(20px, 4vw, 48px);
     --section: clamp(72px, 10vw, 140px);
     --radius: 2px;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --dur-micro: 140ms;
+    --dur-ui: 280ms;
+    --dur-reveal: 700ms;
+    --dur-hero: 900ms;
+    --dur-flip: 560ms;
 
     --color-ink: var(--ink);
     --color-ink-light: var(--ink-2);
@@ -210,13 +218,13 @@ body {
 /* ============================================================
    7. ANIMAÇÕES
    ============================================================ */
-.animate-fade-in { animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-fade-in { animation: fadeIn 0.3s var(--ease-out) forwards; }
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-.animate-slide-up { animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-up { animation: slideUp 0.5s var(--ease-out) forwards; }
 @keyframes slideUp {
     from { opacity: 0; transform: translateY(50px); }
     to { opacity: 1; transform: translateY(0); }
@@ -227,9 +235,9 @@ body {
     transform: translateY(40px) scale(0.97);
     filter: blur(8px);
     transition:
-        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.9s var(--ease-out),
+        transform 0.9s var(--ease-out),
+        filter 0.9s var(--ease-out);
 }
 .reveal.active {
     opacity: 1;
@@ -239,7 +247,7 @@ body {
 
 /* Zoom nas imagens */
 .img-zoom-container { overflow: hidden; }
-.img-zoom { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.img-zoom { transition: transform 0.6s var(--ease-out); }
 .group:hover .img-zoom { transform: scale(1.05); }
 
 /* Overlay "Ver Detalhes" no hover do card */
@@ -254,7 +262,7 @@ body {
 }
 .ver-detalhes-label {
     transform: translateY(12px);
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.5s var(--ease-out);
 }
 .product-img-wrap:hover .ver-detalhes-label,
 .product-img-wrap:focus-within .ver-detalhes-label {
@@ -263,7 +271,7 @@ body {
 
 /* Grid gallery */
 .grid-gallery-img {
-    transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 7s var(--ease-out);
     transform-origin: center center;
 }
 .grid-gallery-img.kb-active { transform: scale(1.08) translate(1%, 0.5%); }
@@ -278,44 +286,33 @@ body {
    para deixar `transform` livre ao tilt 3D do card. */
 [data-reveal] {
     opacity: 0;
-    translate: 0 42px;
-    scale: 0.94;
-    rotate: x 7deg;
-    filter: blur(8px);
+    translate: 0 16px;
     transition:
-        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        translate 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        scale 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        rotate 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity var(--dur-reveal) var(--ease-out),
+        translate var(--dur-reveal) var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
 }
 [data-reveal].reveal-in {
     opacity: 1;
     translate: 0 0;
-    scale: 1;
-    rotate: none;
-    filter: blur(0);
 }
 
-/* "Unmask": máscara recolhe enquanto a imagem faz zoom-out */
+/* "Unmask": máscara recolhe enquanto a imagem assenta */
 [data-reveal] .product-img-wrap {
-    clip-path: inset(10% 6% 10% 6%);
-    transition: clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    clip-path: inset(6% 3% 6% 3%);
+    transition: clip-path var(--dur-reveal) var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
 }
 [data-reveal].reveal-in .product-img-wrap {
     clip-path: inset(0 0 0 0);
 }
-/* Zoom de entrada termina em 1.08 (overscan) para o parallax via `translate` */
 [data-reveal] .reveal-img {
-    scale: 1.16;
-    transition: scale 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    scale: 1.04;
+    transition: scale var(--dur-reveal) var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
-    will-change: translate;
 }
 [data-reveal].reveal-in .reveal-img {
-    scale: 1.08;
+    scale: 1;
 }
 
 /* Card tilt 3D + reflexo especular guiado pelo cursor (ui.js) */
@@ -339,7 +336,7 @@ body {
 }
 .modal-thumb {
     opacity: 0;
-    animation: thumbIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: thumbIn 0.45s var(--ease-out) forwards;
     animation-delay: var(--thumb-delay, 0ms);
 }
 
@@ -355,9 +352,9 @@ body {
     backdrop-filter: blur(0px);
     opacity: 0;
     transition:
-        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        backdrop-filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        -webkit-backdrop-filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.55s var(--ease-out),
+        backdrop-filter 0.55s var(--ease-out),
+        -webkit-backdrop-filter 0.55s var(--ease-out);
 }
 .modal-veil.is-on {
     opacity: 1;
@@ -372,7 +369,7 @@ body {
 }
 .modal-cascade > * {
     opacity: 0;
-    animation: cascadeRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: cascadeRise 0.65s var(--ease-out) forwards;
 }
 .modal-cascade > *:nth-child(1) { animation-delay: 0.10s; }
 .modal-cascade > *:nth-child(2) { animation-delay: 0.17s; }
@@ -467,7 +464,7 @@ body {
     width: 100vw;
     height: 100vh;
     pointer-events: none;
-    z-index: 9999;
+    z-index: 40;
     opacity: 0.04;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
@@ -503,7 +500,7 @@ body {
 #mobile-menu {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    transition: max-height 0.4s var(--ease-out), opacity 0.3s ease;
     opacity: 0;
 }
 #mobile-menu.open { max-height: 300px; opacity: 1; }
@@ -513,7 +510,7 @@ body {
     width: 22px;
     height: 2px;
     background: var(--color-ink);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--ease-out);
     transform-origin: center;
 }
 #hamburger-btn.open .hamburger-line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -593,14 +590,14 @@ body {
     z-index: 99998;
     background: var(--color-paper);
     pointer-events: none;
-    animation: pageFadeOut 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    animation: pageFadeOut 0.3s var(--ease-out) 0.1s forwards;
 }
 @keyframes pageFadeOut { from { opacity: 1; } to { opacity: 0; } }
 
 /* Split text */
 .split-letter {
     display: inline-block;
-    animation: letterDrop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: letterDrop 0.6s var(--ease-out) both;
 }
 @keyframes letterDrop {
     from { opacity: 0; transform: translateY(-40px) rotate(-4deg); }
@@ -626,7 +623,7 @@ body {
 }
 .card-shimmer:hover::after {
     left: 150%;
-    transition: left 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: left 0.6s var(--ease-out);
 }
 
 /* Ripple */
@@ -676,7 +673,7 @@ body {
 /* Magnetic link */
 .magnetic-link {
     display: inline-block;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.3s var(--ease-out);
 }
 
 /* Count up */
@@ -706,13 +703,30 @@ body {
     to { transform: rotate(360deg); }
 }
 
+/* Ícones SVG inline (sprite em index.html) — substituem o Font Awesome via CDN */
+.mi-icon {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    flex: none;
+    vertical-align: -0.125em;
+}
+
+.mi-icon--spin {
+    animation: mi-spin 1s linear infinite;
+}
+
+@keyframes mi-spin {
+    to { transform: rotate(360deg); }
+}
+
 .wishlist-btn {
     position: absolute;
     top: 12px;
     right: 12px;
     z-index: 30;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: rgba(244, 244, 240, 0.92);
     border: 1px solid rgba(28, 25, 23, 0.2);
@@ -741,7 +755,7 @@ body {
 .wishlist-btn.is-active .heart-filled { display: block; }
 .wishlist-btn.is-active .heart-outline { display: none; }
 .wishlist-btn .heart-filled {
-    animation: heartPop .35s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: heartPop .35s var(--ease-out);
 }
 @keyframes heartPop {
     0% { transform: scale(0.5); }
@@ -779,7 +793,7 @@ body {
     background: #f5f2ea;
     color: #141414;
     transform: translateX(100%);
-    transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform .3s var(--ease-out);
     z-index: 150;
     box-shadow: -8px 0 24px rgba(0, 0, 0, 0.15);
     display: flex;
@@ -802,6 +816,45 @@ body {
 }
 .wishlist-item:hover {
     background: rgba(28, 25, 23, 0.03);
+}
+.wishlist-item-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.wishlist-item-info > span {
+    display: block;
+}
+
+.exp-static {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+}
+
+.exp-static .exp-frame {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    transform: none;
+    margin-bottom: 12px;
+}
+
+.exp-static .exp-frame img {
+    aspect-ratio: 3/2;
 }
 .wishlist-item-image {
     width: 64px;
@@ -897,10 +950,10 @@ body {
 
 .eyebrow {
     margin: 0 0 18px;
-    font-size: 11px;
+    font-size: 12px;;
     line-height: 1.4;
     font-weight: 700;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--ink-3);
 }
@@ -908,7 +961,7 @@ body {
 .display {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(38px, 5.4vw, 78px);
+    font-size: clamp(38px, 5.4vw, 64px);
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.035em;
@@ -1076,8 +1129,8 @@ body {
 }
 
 .lang-switch button {
-    min-width: 26px;
-    min-height: 30px;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0;
     background: transparent;
     border: 0;
@@ -1137,9 +1190,9 @@ body {
 }
 
 .brand-sub {
-    font-size: 8px;
+    font-size: 10px;;
     font-weight: 800;
-    letter-spacing: 0.42em;
+    letter-spacing: 0.3em;
     color: var(--ink-3);
 }
 
@@ -1154,7 +1207,7 @@ body {
 .desktop-nav a {
     position: relative;
     padding: 10px 0;
-    font-size: 10px;
+    font-size: 12px;;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -1254,7 +1307,7 @@ body {
     max-height: 0;
     overflow: hidden;
     opacity: 0;
-    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    transition: max-height 0.4s var(--ease-out), opacity 0.3s ease;
     border-top: 1px solid transparent;
 }
 
@@ -1377,7 +1430,7 @@ body {
     border-radius: var(--radius);
     isolation: isolate;
     clip-path: inset(14% 0 0 0);
-    transition: clip-path 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: clip-path 1.2s var(--ease-out);
     will-change: clip-path;
 }
 
@@ -1399,7 +1452,6 @@ body {
     inset: 0;
     overflow: hidden;
     background: #000;
-    animation: heroDrift 22s ease-in-out infinite alternate;
     will-change: transform;
 }
 
@@ -1410,30 +1462,13 @@ body {
     object-position: center;
     pointer-events: none;
     transform: scale(1.08);
-    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform var(--dur-hero) var(--ease-out);
 }
 
 .hero-visual.is-visible #hero-video {
     transform: scale(1);
 }
 
-@keyframes heroDrift {
-    from { transform: scale(1.02) translate3d(-1%, 0, 0); }
-    to { transform: scale(1.07) translate3d(1%, -1.2%, 0); }
-}
-
-@supports (animation-timeline: view()) {
-    .hero-media {
-        animation: heroScrollZoom linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 38%;
-    }
-
-    @keyframes heroScrollZoom {
-        from { scale: 1; }
-        to { scale: 1.035; }
-    }
-}
 
 .hero-caption {
     position: absolute;
@@ -1562,7 +1597,7 @@ body {
 }
 
 .stat > span {
-    font-size: 10px;
+    font-size: 12px;;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -1712,6 +1747,29 @@ body {
     align-items: center;
     gap: 16px;
     margin-bottom: 18px;
+}
+
+.store-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    object-position: center 30%;
+    margin-bottom: 18px;
+    background: var(--paper-2);
+}
+
+.store-hours {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 16px;
+    font-size: 12px;
+    color: var(--ink-2);
+}
+
+.store-hours .mi-icon {
+    color: var(--accent);
 }
 
 .store-logo {
@@ -1864,7 +1922,7 @@ body {
 .accordion-panel {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: max-height 0.35s var(--ease-out);
 }
 
 .accordion-panel p {
@@ -1954,7 +2012,7 @@ body {
 .catalog-total {
     margin: 0 0 6px;
     flex-shrink: 0;
-    font-size: 10px;
+    font-size: 12px;;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -2007,7 +2065,7 @@ body {
     border-bottom: 1px solid transparent;
     color: var(--ink-3);
     font-family: var(--font-sans);
-    font-size: 10px;
+    font-size: 12px;;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -2222,7 +2280,7 @@ body {
 
 .field label,
 .consent-row label {
-    font-size: 10px;
+    font-size: 12px;;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -2382,7 +2440,7 @@ body {
 
 .lang-switch--footer button {
     color: rgba(245, 242, 234, 0.7);
-    min-height: 36px;
+    min-height: 44px;
 }
 
 .lang-switch--footer button[aria-pressed="true"] {
@@ -2441,7 +2499,7 @@ body {
 }
 
 [data-corp-reveal].is-visible {
-    animation: corpRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: corpRise 0.8s var(--ease-out) both;
 }
 
 /* ============================================================
@@ -2848,7 +2906,7 @@ body.menu-open .audio-control {
     display: inline-block;
     transform: translateY(115%);
     opacity: 0;
-    animation: heroWordIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: heroWordIn 0.95s var(--ease-out) forwards;
     animation-delay: calc(140ms + var(--i, 0) * 70ms);
 }
 
@@ -2866,7 +2924,7 @@ body.menu-open .audio-control {
 .brand-marquee-track {
     display: flex;
     width: max-content;
-    animation: brandMarquee 44s linear infinite;
+    animation: brandMarquee 70s linear infinite;
     will-change: transform;
 }
 
@@ -2900,8 +2958,8 @@ body.menu-open .audio-control {
     clip-path: inset(0 0 105% 0);
     transform: translateY(18px);
     transition:
-        clip-path 1s cubic-bezier(0.22, 1, 0.36, 1) 80ms,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+        clip-path 1s var(--ease-out) 80ms,
+        transform 1s var(--ease-out) 80ms;
 }
 
 [data-corp-reveal].is-visible .display {
@@ -2911,7 +2969,7 @@ body.menu-open .audio-control {
 
 .manifesto-media img {
     clip-path: inset(10% 0 0 0);
-    transition: clip-path 1.2s cubic-bezier(0.22, 1, 0.36, 1) 100ms;
+    transition: clip-path 1.2s var(--ease-out) 100ms;
 }
 
 .manifesto-media.is-visible img {
@@ -2934,7 +2992,7 @@ body.menu-open .audio-control {
 .numbers-grid .stat:nth-child(4) { --corp-delay: 270ms; }
 
 .business-card {
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    transition: transform 0.35s var(--ease-out), border-color 0.35s ease;
 }
 
 .business-card:hover {
@@ -2943,7 +3001,7 @@ body.menu-open .audio-control {
 }
 
 .business-icon {
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.35s var(--ease-out);
 }
 
 .business-card:hover .business-icon {
@@ -3092,8 +3150,8 @@ main > section {
     opacity: 0;
     transform: scale(1.03);
     transition:
-        opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.5s var(--ease-out),
+        transform 0.65s var(--ease-out);
 }
 
 .exp-frame.is-active {
@@ -3117,7 +3175,7 @@ main > section {
     padding: 7px 10px;
     background: rgba(20, 20, 20, 0.72);
     color: var(--paper);
-    font-size: 9px;
+    font-size: 11px;;
     font-weight: 700;
     letter-spacing: 0.16em;
 }
@@ -3288,7 +3346,7 @@ main > section {
 .exp-chapter h3 {
     transition:
         color 0.3s ease,
-        translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        translate 0.4s var(--ease-out);
 }
 
 .exp-chapter.is-active h3 {

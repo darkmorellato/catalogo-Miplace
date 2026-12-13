@@ -44,6 +44,7 @@ declare global {
     openProductBySlug: (slug: string) => boolean;
     trapFocus: (el: Element) => () => void;
     escapeHTML: (str: unknown) => string;
+    waLink: (phone: string, message?: string) => string;
     formatBRL: (value: number) => string;
     lockBodyScroll: () => () => void;
     debounce: <F extends (...args: any[]) => any>(fn: F, delay: number) => (...args: Parameters<F>) => void;

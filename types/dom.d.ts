@@ -94,6 +94,7 @@ interface WishlistDrawerRefs {
   footer: HTMLElement | null;
   clearBtn: HTMLElement | null;
   shareBtn: HTMLElement | null;
+  sendBtn: HTMLElement | null;
   isOpen: boolean;
   lastFocused: Element | null;
   releaseScrollLock: (() => void) | null;

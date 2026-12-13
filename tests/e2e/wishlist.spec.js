@@ -16,6 +16,7 @@ test('favoritar pelo card, abrir o drawer e remover o item', async ({ page }) =>
     await page.locator('#wishlist-fab').click();
     await expect(page.locator('#wishlist-drawer')).toHaveClass(/open/);
     await expect(page.locator('#wishlist-drawer-content')).toContainText(firstName);
+    await expect(page.locator('#wishlist-send')).toBeVisible();
 
     await page.locator('[data-wishlist-remove]').first().click();
     await expect(page.locator('#wishlist-fab-count')).toHaveText('0');

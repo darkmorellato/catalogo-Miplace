@@ -149,7 +149,7 @@
             node.dataset.counted = '1';
             const target = Number(node.getAttribute('data-counter') || '0');
             if (!Number.isFinite(target)) return;
-            if (reduced) {
+            if (reduced || target <= 9) {
                 node.textContent = String(target);
                 return;
             }
@@ -248,6 +248,8 @@
         };
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+            section.classList.add('exp-static');
+            frames.forEach(frame => frame.classList.add('is-active'));
             setActive(0);
             return;
         }
@@ -312,7 +314,13 @@
             outer.className = 'hero-word';
             outer.style.setProperty('--i', String(index));
             const inner = document.createElement('span');
-            inner.textContent = word;
+            if (/^(global|local|bairro)\.?$/i.test(word)) {
+                const em = document.createElement('em');
+                em.textContent = word;
+                inner.appendChild(em);
+            } else {
+                inner.textContent = word;
+            }
             outer.appendChild(inner);
             fragment.appendChild(outer);
             if (index < words.length - 1) fragment.appendChild(document.createTextNode(' '));
@@ -428,10 +436,13 @@
                 if (digits.length > 11 && digits.startsWith('55')) digits = digits.slice(2);
                 digits = digits.slice(0, 11);
 
+                // Celular (11 dígitos): (19) 98935-4849 · Fixo (10): (19) 3333-4444
+                const isMobile = digits.length === 11;
+                const midEnd = isMobile ? 7 : 6;
                 let formatted = '';
                 if (digits.length > 0) formatted = `(${digits.slice(0, 2)}`;
-                if (digits.length >= 3) formatted += `) ${digits.slice(2, 7)}`;
-                if (digits.length >= 8) formatted += `-${digits.slice(7, 11)}`;
+                if (digits.length >= 3) formatted += `) ${digits.slice(2, midEnd)}`;
+                if (digits.length >= (isMobile ? 8 : 7)) formatted += `-${digits.slice(midEnd, 11)}`;
                 phoneInput.value = formatted;
             };
 

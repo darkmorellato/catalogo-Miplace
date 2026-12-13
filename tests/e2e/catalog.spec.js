@@ -58,6 +58,17 @@ test('filtro de preço: sob consulta e até R$ 1.599', async ({ page }) => {
     await expect(cards(page)).toHaveCount(products.length);
 });
 
+test('filtros vêm da URL e limpar remove os parâmetros', async ({ page }) => {
+    await page.goto('/?marca=Honor&preco=up-to-1599');
+    const expected = products.filter(p => p.brand === 'Honor' && p.availability !== 'on-request' && p.priceValue <= 1599).length;
+    await expect(cards(page)).toHaveCount(expected);
+    await expect(page.locator('#search-count')).toContainText(`${expected} resultados encontrados`);
+    await page.locator('[data-brand="Todos"]').click();
+    await expect(cards(page)).toHaveCount(products.filter(p => p.availability !== 'on-request' && p.priceValue <= 1599).length);
+    expect(page.url()).not.toContain('marca=');
+    expect(page.url()).toContain('preco=up-to-1599');
+});
+
 test('busca é insensível a acentos e por tokens', async ({ page }) => {
     await page.locator('#search-input').fill('camera');
     await expect(cards(page)).toHaveCount(expectedSearchCount('camera'));

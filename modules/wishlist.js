@@ -208,6 +208,7 @@
         footer: null,
         clearBtn: null,
         shareBtn: null,
+        sendBtn: null,
         isOpen: false,
         lastFocused: null,
         releaseScrollLock: null
@@ -224,6 +225,7 @@
         drawer.footer = document.getElementById('wishlist-drawer-footer');
         drawer.clearBtn = document.getElementById('wishlist-clear');
         drawer.shareBtn = document.getElementById('wishlist-share');
+        drawer.sendBtn = document.getElementById('wishlist-send');
         if (!drawer.fab || !drawer.panel) return;
 
         drawer.fab.addEventListener('click', openDrawer);
@@ -234,6 +236,7 @@
             if (window.confirm(`Remover todos os ${ids.size} favoritos?`)) clear();
         });
         drawer.shareBtn?.addEventListener('click', shareList);
+        drawer.sendBtn?.addEventListener('click', sendListToStore);
 
         // Delegation no conteúdo do drawer: abrir modal e remover item
         drawer.content?.addEventListener('click', e => {
@@ -265,11 +268,37 @@
         });
 
         subscribe(renderDrawer);
+        window.addEventListener('miplace:localechange', () => renderDrawer(ids));
         renderDrawer(ids);
     }
 
     /** @type {(s: unknown) => string} */
     const escapeHTML = window.escapeHTML;
+
+    /**
+     * Tradução via MiplaceI18n com fallback PT.
+     * @param {string} key
+     * @param {string} fallback
+     * @returns {string}
+     */
+    function t(key, fallback) {
+        const value = window.MiplaceI18n?.t(key);
+        return value && value !== key ? value : fallback;
+    }
+
+    /**
+     * @param {string} key
+     * @param {string} fallback
+     * @param {Record<string, string | number>} params
+     * @returns {string}
+     */
+    function tf(key, fallback, params) {
+        let text = t(key, fallback);
+        for (const [name, value] of Object.entries(params)) {
+            text = text.split(`{${name}}`).join(String(value));
+        }
+        return text;
+    }
 
     /**
      * @param {number} id
@@ -328,8 +357,8 @@
         }
         if (drawer.count) {
             drawer.count.textContent = count === 0
-                ? 'Nenhum favorito salvo'
-                : `${count} ${count === 1 ? 'produto favoritado' : 'produtos favoritados'}`;
+                ? t('wishlist.countNone', 'Nenhum favorito salvo')
+                : tf(count === 1 ? 'wishlist.countOne' : 'wishlist.countMany', count === 1 ? '{count} produto favoritado' : '{count} produtos favoritados', { count });
         }
         if (drawer.footer) {
             drawer.footer.classList.toggle('wishlist-drawer-footer-hidden', count === 0);
@@ -339,8 +368,8 @@
             drawer.content.innerHTML = `
                 <div id="wishlist-empty" class="flex flex-col items-center justify-center h-full text-center py-12">
                     <svg class="mi-icon text-5xl mb-4" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-heart-regular"></use></svg>
-                    <h3 class="font-serif text-xl mb-2" style="color:#141414;">Sua lista está vazia</h3>
-                    <p class="font-sans text-xs" style="color:#4a4641;">Toque no coração em qualquer produto para favoritá-lo.</p>
+                    <h3 class="font-serif text-xl mb-2" style="color:#141414;">${escapeHTML(t('wishlist.emptyTitle', 'Sua lista está vazia'))}</h3>
+                    <p class="font-sans text-xs" style="color:#4a4641;">${escapeHTML(t('wishlist.emptyText', 'Toque no coração em qualquer produto para favoritá-lo.'))}</p>
                 </div>`;
             return;
         }
@@ -349,18 +378,21 @@
             const p = getProductById(id);
             if (!p) return '';
             const price = p.availability === 'on-request'
-                ? 'Sob Consulta'
+                ? t('catalog.onRequest', 'Sob Consulta')
                 : (typeof p.priceValue === 'number' ? window.formatBRL(p.priceValue) : 'Consulte');
             return `
-            <div class="wishlist-item" role="listitem" data-open-product="${p.id}">
-                <div class="wishlist-item-image">
-                    ${p.image ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" decoding="async">` : `<svg class="mi-icon" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-mobile"></use></svg>`}
-                </div>
-                <div class="wishlist-item-info">
-                    <div class="wishlist-item-brand">${escapeHTML(p.brand)}</div>
-                    <div class="wishlist-item-name">${escapeHTML(p.name)}</div>
-                    <div class="wishlist-item-price">${escapeHTML(price)}</div>
-                </div>
+            <div class="wishlist-item" role="listitem">
+                <button type="button" class="wishlist-item-main" data-open-product="${p.id}">
+                    <span class="sr-only">${escapeHTML(tf('catalog.viewProduct', 'Ver detalhes de {name}', { name: '' }))} </span>
+                    <span class="wishlist-item-image">
+                        ${p.image ? `<img src="${escapeHTML(p.image)}" alt="" loading="lazy" decoding="async">` : `<svg class="mi-icon" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-mobile"></use></svg>`}
+                    </span>
+                    <span class="wishlist-item-info">
+                        <span class="wishlist-item-brand">${escapeHTML(p.brand)}</span>
+                        <span class="wishlist-item-name">${escapeHTML(p.name)}</span>
+                        <span class="wishlist-item-price">${escapeHTML(price)}</span>
+                    </span>
+                </button>
                 <button type="button" class="wishlist-item-remove" data-wishlist-remove="${p.id}" aria-label="Remover ${escapeHTML(p.name)} dos favoritos" title="Remover">
                     <svg class="mi-icon text-xs" aria-hidden="true"><use href="#mi-xmark"></use></svg>
                 </button>
@@ -368,6 +400,24 @@
         }).join('');
 
         drawer.content.innerHTML = `<div role="list">${items}</div>`;
+    }
+
+    /** @returns {void} */
+    function sendListToStore() {
+        if (ids.size === 0) return;
+        const lines = [...ids].map(id => {
+            const p = getProductById(id);
+            if (!p) return '';
+            const price = p.availability === 'on-request'
+                ? 'Sob Consulta'
+                : (typeof p.priceValue === 'number' ? window.formatBRL(p.priceValue) : 'Consulte');
+            return `- ${p.name} (${price})`;
+        }).filter(Boolean);
+        const url = new URL(window.location.href);
+        url.hash = '';
+        url.searchParams.set('wishlist', [...ids].join(','));
+        const text = `Olá! Tenho interesse nestes produtos da Miplace:\n${lines.join('\n')}\n${url.toString()}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     }
 
     /** @returns {void} */

@@ -2,7 +2,20 @@
 
 Todas as mudanças relevantes deste site são registradas aqui. O formato segue, como referência, o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); o versionamento segue SemVer.
 
-> Registro da versão 2.4.0 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+> Registro da versão 2.5.0 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+
+## [2.5.0] - 2026-12-13
+
+### Adicionado
+
+- Onda 1 do redesign (conselho de especialistas de design/UX/motion/frontend): tokens de movimento (`--ease-*`/`--dur-*`), cards do catálogo acalmados (sem tilt/parallax/shimmer/carrossel no grid), reveal curto sem blur, microtipografia com piso de 12px, itálico editorial no título do hero, escala de títulos diferenciada, CTAs do hero invertidos (coleção primeiro), "Coleção" em 2º na navegação, header sem CTA duplicado.
+- Fotos reais das lojas vindas do Instagram oficial (manifesto + cards das 4 lojas) e horários publicados (seg–sex 9h–18h; sáb Piracicaba 9h–14h, Amparo 9h–16h) nos cards, no concierge e no `stores.js`.
+- Filtros do catálogo na URL (`?marca=&preco=&q=`, compartilháveis e restauráveis), contagem de resultados ao filtrar, drawer de favoritos com botão de item acessível e **enviar lista para a loja no WhatsApp**, i18n dos textos dinâmicos (catálogo/modal/wishlist), telefone fixo aceito no formulário, mensagem do modal com preço+link do produto e painel da primeira cidade aberto por padrão.
+
+### Corrigido
+
+- Handles do Instagram: XV Prime = `@miplacecelularprime`, Honor = `@miplace.lojadecelular` (site, schema e dados).
+- Manifesto em `prefers-reduced-motion` empilha os 3 frames (antes 2 ficavam invisíveis); barra de progresso usa `scaleX` (sem layout por frame); drawer com landmarks/roles válidos no axe (zerado também aberto).
 
 ## [2.4.0] - 2026-12-13
 

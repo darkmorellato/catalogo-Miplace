@@ -79,10 +79,10 @@ function isValidEmail(value) {
 
 function isValidPhone(value) {
     const phone = String(value || '').trim();
-    if (!/^\(\d{2}\) 9\d{4}-\d{4}$/.test(phone)) return false;
+    if (!/^\(\d{2}\) (?:9\d{4}|\d{4})-\d{4}$/.test(phone)) return false;
 
     const digits = phone.replace(/\D/g, '');
-    if (digits.length !== 11) return false;
+    if (digits.length !== 10 && digits.length !== 11) return false;
 
     const ddd = Number(digits.slice(0, 2));
     return Number.isInteger(ddd) && ddd >= 11 && ddd <= 99;
