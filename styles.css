@@ -6,6 +6,79 @@
 /* ============================================================
    1. RESET & CORES GLOBAIS (substitui CSS inline massivo)
    ============================================================ */
+/* Fontes locais (subsets latin) — sem requisição ao Google Fonts */
+@font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/dm-sans-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('fonts/dm-sans-500.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/dm-sans-700.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/playfair-display-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: italic;
+    font-weight: 600;
+    font-display: swap;
+    src: url('fonts/playfair-display-600-italic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/playfair-display-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('fonts/playfair-display-600.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/playfair-display-700.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('fonts/playfair-display-800.woff2') format('woff2');
+}
+
 :root {
     --paper: #f5f2ea;
     --paper-2: #ebe7dd;
@@ -616,6 +689,23 @@ body {
    14. WISHLIST
    ============================================================ */
 
+/* Ícones SVG inline (sprite em index.html) — substituem o Font Awesome via CDN */
+.mi-icon {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    flex: none;
+    vertical-align: -0.125em;
+}
+
+.mi-icon--spin {
+    animation: mi-spin 1s linear infinite;
+}
+
+@keyframes mi-spin {
+    to { transform: rotate(360deg); }
+}
+
 .wishlist-btn {
     position: absolute;
     top: 12px;
@@ -1124,7 +1214,8 @@ body {
     cursor: pointer;
 }
 
-.contact-trigger i {
+.contact-trigger i,
+.contact-trigger .mi-icon {
     color: #25d366;
 }
 
@@ -1661,7 +1752,8 @@ body {
     text-decoration: none;
 }
 
-.store-address i {
+.store-address i,
+.store-address .mi-icon {
     margin-top: 4px;
     color: var(--accent);
 }
@@ -1684,7 +1776,8 @@ body {
     transition: color 0.2s ease;
 }
 
-.store-links i {
+.store-links i,
+.store-links .mi-icon {
     font-size: 15px;
 }
 
@@ -1960,7 +2053,8 @@ body {
     outline: none;
 }
 
-.catalog-search > i {
+.catalog-search > i,
+.catalog-search > .mi-icon {
     position: absolute;
     top: 50%;
     right: 8px;
@@ -2597,7 +2691,8 @@ body {
         justify-content: center;
     }
 
-    .contact-trigger i {
+    .contact-trigger i,
+    .contact-trigger .mi-icon {
         font-size: 20px;
     }
 
@@ -2690,7 +2785,8 @@ body.is-editorial-visible .audio-control {
     background: var(--accent);
 }
 
-.audio-control i {
+.audio-control i,
+.audio-control .mi-icon {
     position: relative;
     z-index: 1;
     font-size: 15px;
@@ -2925,7 +3021,8 @@ body.menu-open .audio-control {
     white-space: nowrap;
 }
 
-.contact-store-link i {
+.contact-store-link i,
+.contact-store-link .mi-icon {
     justify-self: end;
     color: #25d366;
     font-size: 16px;

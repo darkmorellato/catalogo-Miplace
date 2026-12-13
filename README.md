@@ -1,9 +1,9 @@
 # Miplace Group — site corporativo e catálogo
 
-Site institucional e catálogo digital da Miplace Group, grupo de varejo de tecnologia com operação em Piracicaba e Amparo (SP). A versão 2.2.2 mantém o reposicionamento corporativo, o scroll editorial reversível, o áudio com início no primeiro clique e o formulário com fallback de envio, telefone mascarado, validação de e-mail real e limite de tentativas mais claro. O catálogo agora tem 23 produtos com preço numérico em BRL, filtro por faixa de preço, link direto por produto (`#produto-<slug>`) e é ordenado por marca e modelo em ordem alfabética.
+Site institucional e catálogo digital da Miplace Group, grupo de varejo de tecnologia com operação em Piracicaba e Amparo (SP). A versão 2.3.0 mantém o reposicionamento corporativo, o scroll editorial reversível, o áudio com início no primeiro clique e o formulário com fallback de envio, telefone mascarado, validação de e-mail real e limite de tentativas mais claro. O catálogo agora tem 23 produtos com preço numérico em BRL, filtro por faixa de preço, link direto por produto (`#produto-<slug>`) e é ordenado por marca e modelo em ordem alfabética.
 
 - **Produção:** https://miplacemagazine.com.br/
-- **Versão de entrega:** 2.2.2 (13 de dezembro de 2026)
+- **Versão de entrega:** 2.3.0 (13 de dezembro de 2026)
 - **Stack:** HTML, CSS e JavaScript vanilla, Tailwind CSS v4, PWA e Vercel
 - **Idioma padrão:** português (Brasil), com camada corporativa em inglês e espanhol
 
@@ -33,7 +33,7 @@ O catálogo é informativo. A compra e a contratação do parcelamento acontecem
 |---|---|---|
 | Interface | HTML5, CSS e JavaScript vanilla | Sem framework de UI; módulos IIFE com APIs em `window.*` |
 | Estilos | Tailwind CSS v4 + `styles.css` | `tailwind.css` é gerado por `npm run build:css` |
-| Tipografia e ícones | Google Fonts e Font Awesome | Carregados por CDN; dependem de rede |
+| Tipografia e ícones | Fontes locais + sprite SVG | DM Sans/Playfair em `fonts/*.woff2`; ícones em sprite inline no `index.html` (sem CDN) |
 | Dados | `produtos.json` e `stores.js` | Fontes canônicas de produtos e lojas |
 | PWA | `sw.js`, `favicon_io/site.webmanifest` | Cache versionado por `BUILD_TIMESTAMP` |
 | API de contato | Vercel Node.js 22 + Resend | `api/contact.js`, sem persistência local |

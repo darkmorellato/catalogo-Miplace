@@ -66,16 +66,21 @@
     function initStickyHeader() {
         const header = document.getElementById('navbar');
         if (!header) return;
-        let ticking = false;
         const update = () => {
             header.classList.toggle('is-stuck', window.scrollY > 12);
-            ticking = false;
         };
-        window.addEventListener('scroll', () => {
-            if (ticking) return;
-            ticking = true;
-            window.requestAnimationFrame(update);
-        }, { passive: true });
+        if (window.MiplaceScroll) {
+            window.MiplaceScroll.subscribe(({ scrollY }) => {
+                header.classList.toggle('is-stuck', scrollY > 12);
+            });
+        } else {
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(() => { update(); ticking = false; });
+            }, { passive: true });
+        }
         update();
     }
 

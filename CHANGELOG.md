@@ -2,7 +2,19 @@
 
 Todas as mudanças relevantes deste site são registradas aqui. O formato segue, como referência, o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); o versionamento segue SemVer.
 
-> Registro da versão 2.2.2 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+> Registro da versão 2.3.0 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+
+## [2.3.0] - 2026-12-13
+
+### Alterado
+
+- Fase 2 (performance): Font Awesome via CDN substituído por sprite SVG inline (21 símbolos) e Google Fonts hospedado localmente (`fonts/*.woff2`, subsets latin) — nenhuma requisição externa de CSS/fontes; CSP sem `fonts.googleapis.com`/`cdnjs.cloudflare.com`.
+- Hero com fonte 720p no mobile (`videos/hero-720.mp4`, 9,8 MB → 4,0 MB), pausa fora da aba e sem autoplay com `prefers-reduced-motion`/`Save-Data`.
+- Listeners de scroll consolidados no motor de `modules/scroll.js` (`window.MiplaceScroll.subscribe`): header sticky, barra de progresso, parallax, links magnéticos e cards consomem um único listener+rAF (fallbacks mantidos).
+
+### Removido
+
+- Links/preconnects para `cdnjs.cloudflare.com`, `fonts.googleapis.com` e `fonts.gstatic.com` nas 4 páginas.
 
 ## [2.2.2] - 2026-12-13
 

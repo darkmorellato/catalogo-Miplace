@@ -24,6 +24,10 @@ declare global {
       page: (section: string) => boolean;
     };
     refreshCorporateReveal?: () => void;
+    MiplaceScroll?: {
+      subscribe: (fn: (state: { scrollY: number; progress: number }) => void) => () => void;
+      get: () => { scrollY: number; progress: number };
+    };
 
     initScrollReveal: () => void;
     initRevealIn: (container: ParentNode) => void;

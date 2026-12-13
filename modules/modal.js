@@ -173,8 +173,8 @@
                 <div class="p-4" style="background-color:#ebe7dd; border-left:4px solid #141414;">
                     <h5 class="font-serif font-bold text-lg mb-2" style="color:#141414;">${escapeHTML(store.name)}</h5>
                     <div class="flex flex-col gap-2">
-                        <a href="https://wa.me/${tel}?text=${productNameEncoded}" target="_blank" rel="noopener noreferrer" class="text-sm font-sans font-bold flex items-center gap-2 w-max link-whatsapp" style="color:#141414;"><i class="fa-brands fa-whatsapp text-lg"></i> ${fmt}</a>
-                        <a href="https://maps.google.com/?q=${store.address.mapsQuery}" target="_blank" rel="noopener noreferrer" class="text-xs font-sans flex items-center gap-2 w-max link-maps" style="color:#4a4641;"><i class="fa-solid fa-map-location-dot text-base"></i> ${escapeHTML(store.address.street)}</a>
+                        <a href="https://wa.me/${tel}?text=${productNameEncoded}" target="_blank" rel="noopener noreferrer" class="text-sm font-sans font-bold flex items-center gap-2 w-max link-whatsapp" style="color:#141414;"><svg class="mi-icon text-lg" aria-hidden="true"><use href="#mi-whatsapp"></use></svg> ${fmt}</a>
+                        <a href="https://maps.google.com/?q=${store.address.mapsQuery}" target="_blank" rel="noopener noreferrer" class="text-xs font-sans flex items-center gap-2 w-max link-maps" style="color:#4a4641;"><svg class="mi-icon text-base" aria-hidden="true"><use href="#mi-map-location-dot"></use></svg> ${escapeHTML(store.address.street)}</a>
                     </div>
                 </div>`;
             }).join('');
@@ -182,7 +182,7 @@
             <div id="${id}" data-contacts-panel style="display:none; background-color:#f5f2ea; color:#141414;" class="absolute bottom-full left-0 w-full mb-4 flex-col gap-4 animate-slide-up p-6 border z-50 max-h-[50vh] overflow-y-auto">
                 <div class="flex justify-between items-center mb-2 pb-2" style="border-bottom:1px solid rgba(20,20,20,0.2);">
                     <span class="font-sans text-[10px] font-bold uppercase tracking-widest" style="color:#4a4641;">Lojas em ${escapeHTML(city)}</span>
-                    <button type="button" data-contacts-close style="color:#141414;" title="Fechar" aria-label="Fechar lojas de ${escapeHTML(city)}"><i class="fa-solid fa-xmark"></i></button>
+                    <button type="button" data-contacts-close style="color:#141414;" title="Fechar" aria-label="Fechar lojas de ${escapeHTML(city)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-xmark"></use></svg></button>
                 </div>
                 ${items}
             </div>`;
@@ -193,7 +193,7 @@
             const filled = i === 0;
             return `
             <button type="button" data-contacts-toggle="${panel}" class="flex-1 font-sans uppercase tracking-widest font-bold text-xs px-4 py-4 flex items-center justify-center gap-2" style="${filled ? 'background-color:#141414; color:#f5f2ea;' : 'border:1px solid #141414; color:#141414; background-color:#f5f2ea;'}">
-                <i class="fa-solid fa-location-dot"></i> ${escapeHTML(city)}
+                <svg class="mi-icon" aria-hidden="true"><use href="#mi-location-dot"></use></svg> ${escapeHTML(city)}
             </button>`;
         }).join('');
 
@@ -208,7 +208,7 @@
      */
     function buildGalleryHTML(galleryImages) {
         if (galleryImages.length === 0) {
-            return `<div class="w-full flex items-center justify-center h-full"><i class="fa-solid fa-mobile-screen text-8xl" style="color:rgba(20,20,20,0.2);"></i></div>`;
+            return `<div class="w-full flex items-center justify-center h-full"><svg class="mi-icon text-8xl" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-mobile"></use></svg></div>`;
         }
         return `<div class="w-full flex flex-col gap-3 p-3">${galleryImages.map((img, i) => `<button type="button" class="w-full aspect-video rounded-sm overflow-hidden relative cursor-zoom-in group transition-all duration-300 modal-thumb block" style="background-color:#f5f2ea; border:1px solid rgba(20,20,20,0.1); padding:0; --thumb-delay: ${Math.min(i, 6) * 80}ms;" data-lightbox-open="${i}" aria-label="Ampliar imagem ${i + 1}" title="Clique para ampliar"><img ${i === 0 ? 'id="modal-hero-img" ' : ''}src="${escapeHTML(img)}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 flex items-end justify-center pb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background-color:rgba(20,20,20,0.1); pointer-events:none;"><span class="text-[9px] font-sans uppercase tracking-widest px-2 py-1 rounded-sm" style="background-color:#141414; color:#f5f2ea;">Ampliar</span></span></button>`).join('')}</div>`;
     }
@@ -266,11 +266,11 @@
         const contactsHTML = buildContactsHTML(productNameEncoded);
         const wishlistActive = window.MiplaceWishlist?.has(product.id);
         const wishlistButton = `<button type="button" id="modal-wishlist-btn" data-wishlist-toggle="${product.id}" data-wishlist-source="modal" data-wishlist-name="${escapeHTML(product.name)}" aria-pressed="${wishlistActive ? 'true' : 'false'}" aria-label="${wishlistActive ? 'Remover' : 'Adicionar'} ${escapeHTML(product.name)} ${wishlistActive ? 'dos' : 'aos'} favoritos" class="wishlist-btn ${wishlistActive ? 'is-active' : ''}" style="top:16px;right:64px;width:44px;height:44px;">
-            <i class="fa-regular fa-heart heart-outline" aria-hidden="true"></i>
-            <i class="fa-solid fa-heart heart-filled" aria-hidden="true"></i>
+            <svg class="mi-icon heart-outline" aria-hidden="true"><use href="#mi-heart-regular"></use></svg>
+            <svg class="mi-icon heart-filled" aria-hidden="true"><use href="#mi-heart-solid"></use></svg>
         </button>`;
         const shareButton = `<button type="button" id="modal-share-btn" data-share-product aria-label="Compartilhar ${escapeHTML(product.name)}" title="Compartilhar produto" class="wishlist-btn" style="top:16px;right:112px;width:44px;height:44px;">
-            <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+            <svg class="mi-icon" aria-hidden="true"><use href="#mi-share"></use></svg>
         </button>`;
         const priceLabel = product.availability === 'on-request'
             ? 'Sob Consulta'
@@ -297,7 +297,7 @@
             dom.modalContent.innerHTML = `
                 <div class="w-full p-12 flex flex-col items-center justify-center min-h-[40vh] text-center" style="background-color:#f5f2ea;">
                     <div class="w-32 h-32 rounded-full flex items-center justify-center mb-6" style="background-color:#ebe7dd;">
-                        ${product.image ? `<img src="${escapeHTML(product.image)}" class="w-20 h-20 object-contain" decoding="async" alt="${escapeHTML(product.name)}">` : `<i class="fa-solid fa-mobile-screen text-4xl" style="color:rgba(20,20,20,0.2);"></i>`}
+                        ${product.image ? `<img src="${escapeHTML(product.image)}" class="w-20 h-20 object-contain" decoding="async" alt="${escapeHTML(product.name)}">` : `<svg class="mi-icon text-4xl" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-mobile"></use></svg>`}
                     </div>
                     <h2 class="font-serif text-3xl font-bold mb-4" style="color:#141414;">${escapeHTML(product.name)}</h2>
                     ${priceLabel ? `<p class="font-sans text-lg font-bold mb-4" style="color:#141414;">${escapeHTML(priceLabel)}</p>` : ''}
@@ -541,14 +541,14 @@
         if (navigator.clipboard) {
             try {
                 await navigator.clipboard.writeText(shareUrl);
-                const icon = button.querySelector('i');
+                const iconUse = button.querySelector('use');
                 button.setAttribute('aria-label', 'Link copiado');
                 button.setAttribute('title', 'Link copiado!');
-                if (icon) { icon.classList.remove('fa-share-nodes'); icon.classList.add('fa-check'); }
+                if (iconUse) iconUse.setAttribute('href', '#mi-check');
                 window.setTimeout(() => {
                     button.setAttribute('aria-label', `Compartilhar ${product.name}`);
                     button.setAttribute('title', 'Compartilhar produto');
-                    if (icon) { icon.classList.add('fa-share-nodes'); icon.classList.remove('fa-check'); }
+                    if (iconUse) iconUse.setAttribute('href', '#mi-share');
                 }, 1600);
                 return;
             } catch (_e) { /* cai para o prompt abaixo */ }

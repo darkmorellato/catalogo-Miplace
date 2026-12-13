@@ -109,7 +109,7 @@
         banner.className = 'col-span-full flex flex-col items-center justify-center py-16 px-6 text-center mb-8';
         banner.style.cssText = 'background-color:#fef2f2;border:1px solid #8c1d1d;color:#141414;';
         banner.innerHTML = `
-            <i class="fa-solid fa-triangle-exclamation text-3xl mb-4" style="color:#8c1d1d;" aria-hidden="true"></i>
+            <svg class="mi-icon text-3xl mb-4" style="color:#8c1d1d;" aria-hidden="true"><use href="#mi-warning"></use></svg>
             <h3 class="font-serif text-xl mb-2" style="color:#8c1d1d;">Não conseguimos carregar o catálogo</h3>
             <p class="font-sans text-xs mb-4" style="color:#4a4641;">Verifique sua conexão e tente novamente.</p>
             <button type="button" id="produtos-retry-btn" class="font-sans uppercase tracking-widest text-xs font-bold px-6 py-2" style="background-color:#141414;color:#f5f2ea;">Tentar novamente</button>
@@ -130,6 +130,26 @@
     }
 
     /** @returns {void} */
+    function setupHeroVideo() {
+        const video = document.getElementById('hero-video');
+        if (!(video instanceof HTMLVideoElement)) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const conn = /** @type {Navigator & { connection?: { saveData?: boolean } }} */ (navigator).connection;
+        const saveData = conn?.saveData === true;
+        if (reduced || saveData) {
+            video.removeAttribute('autoplay');
+            video.pause();
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                video.pause();
+            } else if (!reduced && !saveData) {
+                video.play().catch(() => {});
+            }
+        });
+    }
+
+    /** @returns {void} */
     function setupParallax() {
         const heroParallax = document.getElementById('hero-parallax');
         if (!(heroParallax instanceof HTMLElement)) return;
@@ -138,7 +158,11 @@
             state.parallaxRect = heroParallax.getBoundingClientRect();
         };
         updateRect();
-        window.addEventListener('scroll', updateRect, { passive: true });
+        if (window.MiplaceScroll) {
+            window.MiplaceScroll.subscribe(() => updateRect());
+        } else {
+            window.addEventListener('scroll', updateRect, { passive: true });
+        }
         window.addEventListener('resize', updateRect, { passive: true });
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -173,7 +197,11 @@
 
         const invalidateRects = () => linkRects.clear();
         window.addEventListener('resize', invalidateRects, { passive: true });
-        window.addEventListener('scroll', invalidateRects, { passive: true });
+        if (window.MiplaceScroll) {
+            window.MiplaceScroll.subscribe(() => invalidateRects());
+        } else {
+            window.addEventListener('scroll', invalidateRects, { passive: true });
+        }
 
         nav.addEventListener('mousemove', e => {
             if (reduced.matches) return;
@@ -227,24 +255,25 @@
 
     /** @returns {void} */
     function setupScroll() {
-        const onScroll = () => {
-            if (state.scrollTicking) return;
-            state.scrollTicking = true;
-            requestAnimationFrame(() => {
-                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                const scrolled = (winScroll / height) * 100;
-                document.body.classList.toggle('is-scrolled', winScroll > 280);
-                if (state.scrollProgress) state.scrollProgress.style.width = scrolled + '%';
-                if (state.backToTop) {
-                    const visible = winScroll > 400;
-                    state.backToTop.style.opacity = visible ? '1' : '0';
-                    state.backToTop.style.pointerEvents = visible ? 'auto' : 'none';
-                }
-                state.scrollTicking = false;
-            });
+        // Consome o motor único de modules/scroll.js (um listener + rAF p/ todo o site)
+        const applyState = (/** @type {{ scrollY: number, progress: number }} */ s) => {
+            document.body.classList.toggle('is-scrolled', s.scrollY > 280);
+            if (state.scrollProgress) state.scrollProgress.style.width = (s.progress * 100) + '%';
+            if (state.backToTop) {
+                const visible = s.scrollY > 400;
+                state.backToTop.style.opacity = visible ? '1' : '0';
+                state.backToTop.style.pointerEvents = visible ? 'auto' : 'none';
+            }
         };
-        window.addEventListener('scroll', onScroll, { passive: true });
+        if (window.MiplaceScroll) {
+            window.MiplaceScroll.subscribe(applyState);
+        } else {
+            window.addEventListener('scroll', () => {
+                const max = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const y = document.body.scrollTop || document.documentElement.scrollTop;
+                applyState({ scrollY: y, progress: max > 0 ? y / max : 0 });
+            }, { passive: true });
+        }
         if (state.backToTop) {
             state.backToTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
         }
@@ -278,10 +307,11 @@
             control.setAttribute('aria-busy', String(isLoading));
             control.setAttribute('aria-label', t(isPlaying ? 'audio.pause' : 'audio.play', isPlaying ? 'Pausar música de fundo' : 'Ativar música de fundo'));
             control.title = t('audio.title', 'Música de fundo');
-            icon.classList.remove('fa-spinner', 'fa-spin');
-            icon.classList.toggle('fa-music', !isPlaying && !isLoading);
-            icon.classList.toggle('fa-pause', isPlaying);
-            if (isLoading) icon.classList.add('fa-spinner', 'fa-spin');
+            const iconUse = icon.querySelector('use');
+            if (iconUse) {
+                iconUse.setAttribute('href', isPlaying ? '#mi-pause' : (isLoading ? '#mi-spinner' : '#mi-music'));
+            }
+            icon.classList.toggle('mi-icon--spin', isLoading);
             if (pulse) pulse.classList.toggle('hidden', isPlaying);
         };
 
@@ -479,6 +509,7 @@
         registerServiceWorker();
         setupScroll();
         setupAudio();
+        setupHeroVideo();
         setupParallax();
         setupMagneticLinks();
         setupRipple();

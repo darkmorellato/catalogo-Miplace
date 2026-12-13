@@ -28,6 +28,21 @@
      */
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
+    // Assinantes do motor único de scroll (progresso global p/ header, progresso, parallax)
+    /** @typedef {{ scrollY: number, progress: number }} ScrollGlobalState */
+    /** @type {Set<(state: ScrollGlobalState) => void>} */
+    const subscribers = new Set();
+    /** @type {ScrollGlobalState} */
+    let globalState = { scrollY: 0, progress: 0 };
+
+    /** @returns {ScrollGlobalState} */
+    function computeGlobal() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const y = window.scrollY || 0;
+        globalState = { scrollY: y, progress: max > 0 ? clamp(y / max, 0, 1) : 0 };
+        return globalState;
+    }
+
     /**
      * Calcula a posição da seção e grava as custom properties.
      * @param {Element} scene
@@ -61,7 +76,11 @@
     /** @returns {void} */
     function update() {
         frame = 0;
+        const state = computeGlobal();
         near.forEach(apply);
+        subscribers.forEach(fn => {
+            try { fn({ ...state }); } catch (_e) { /* assinante não deve quebrar o motor */ }
+        });
     }
 
     /** @returns {void} */
@@ -112,4 +131,16 @@
     document.addEventListener('visibilitychange', () => {
         if (!document.hidden) scenes.forEach(apply);
     });
+
+    window.MiplaceScroll = {
+        subscribe(fn) {
+            subscribers.add(fn);
+            const state = computeGlobal();
+            try { fn({ ...state }); } catch (_e) { /* idem */ }
+            return () => { subscribers.delete(fn); };
+        },
+        get() {
+            return { ...computeGlobal() };
+        }
+    };
 })();

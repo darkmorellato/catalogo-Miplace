@@ -126,7 +126,7 @@ function renderContactLinks(containerId) {
         <a class="contact-store-link" href="https://wa.me/${store.whatsapp}" target="_blank" rel="noopener noreferrer">
             <span class="contact-store-name">${esc(store.name)}</span>
             <span class="contact-store-phone">${esc(store.phoneDisplay)}</span>
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <svg class="mi-icon" aria-hidden="true"><use href="#mi-whatsapp"></use></svg>
         </a>`).join('');
 }
 
@@ -158,13 +158,13 @@ function renderStoreCards(containerId) {
                             </div>
                         </div>
                         <a href="https://maps.google.com/?q=${store.address.mapsQuery}" target="_blank" rel="noopener noreferrer" class="store-address link-maps">
-                            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+                            <svg class="mi-icon" aria-hidden="true"><use href="#mi-map-location-dot"></use></svg>
                             <span>${esc(store.address.street)}<br>CEP: ${esc(store.address.cep)}</span>
                         </a>
                         <div class="store-links">
-                            <a href="${store.instagram.url}" target="_blank" rel="noopener noreferrer" class="link-instagram" aria-label="Instagram ${esc(store.name)}"><i class="fa-brands fa-instagram" aria-hidden="true"></i> ${esc(store.instagram.handle)}</a>
-                            <a href="${store.facebook.url}" target="_blank" rel="noopener noreferrer" class="link-facebook" aria-label="Facebook ${esc(store.name)}"><i class="fa-brands fa-facebook" aria-hidden="true"></i> ${esc(store.facebook.name)}</a>
-                            <a href="https://wa.me/${store.whatsapp}" target="_blank" rel="noopener noreferrer" class="link-whatsapp" aria-label="WhatsApp ${esc(store.name)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ${esc(store.phoneDisplay)}</a>
+                            <a href="${store.instagram.url}" target="_blank" rel="noopener noreferrer" class="link-instagram" aria-label="Instagram ${esc(store.name)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-instagram"></use></svg> ${esc(store.instagram.handle)}</a>
+                            <a href="${store.facebook.url}" target="_blank" rel="noopener noreferrer" class="link-facebook" aria-label="Facebook ${esc(store.name)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-facebook"></use></svg> ${esc(store.facebook.name)}</a>
+                            <a href="https://wa.me/${store.whatsapp}" target="_blank" rel="noopener noreferrer" class="link-whatsapp" aria-label="WhatsApp ${esc(store.name)}"><svg class="mi-icon" aria-hidden="true"><use href="#mi-whatsapp"></use></svg> ${esc(store.phoneDisplay)}</a>
                         </div>
                     </article>`;
         });

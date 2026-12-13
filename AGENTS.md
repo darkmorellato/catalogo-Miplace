@@ -195,3 +195,12 @@ catalogo-Miplace-main/
 - **Fonte:** fichas conferidas no GSMArena (G37 id 14646, G47 id 14645) e renders oficiais da Motorola (PDP) em todas as cores.
 - **Galerias:** 4 fotos 1920×1080 por modelo em `motorola/g37-1..4.webp` e `motorola/g47-1..4.webp` — hero em estúdio clean, linha de cores, cor alternativa e composição inclinada, no mesmo padrão visual das demais galerias. Arquivos leves (26–77 KB), dentro do orçamento de 350 KB do validador.
 - **Release:** bump 2.2.1 (`package.json`, `?v=`, `ASSET_VERSION` e `BUILD_TIMESTAMP` do SW) para invalidar o cache immutable das imagens refeitas.
+
+## 17. Performance v2.3.0 — Fase 2 (2026-12-13)
+
+- **Ícones:** Font Awesome aposentado. Os 21 símbolos usados vivem num sprite SVG inline no fim do `index.html` (`#mi-*`, paths FA Free 6.4.0 CC BY 4.0); todo `<i class="fa-…">` virou `<svg class="mi-icon …"><use href="#mi-…"/></svg>` (CSS em `styles.css`: `.mi-icon`, `.mi-icon--spin`). Trocas dinâmicas (áudio play/pause/spinner, check do compartilhar) atualizam o `href` do `<use>`.
+- **Fontes:** DM Sans (400/500/700) e Playfair Display (400/600/700/800 + ital 400/600) hospedadas em `fonts/*.woff2` (subset latin, `font-display: swap`, `@font-face` no topo do `styles.css`). Nenhuma requisição a Google Fonts/cdnjs; CSP em `vercel.json` sem esses hosts e regra de cache immutable para `/fonts/(.*)`.
+- **Hero:** `videos/hero-720.mp4` (720², 4,0 MB) como primeira `<source media="(max-width: 768px)">`; `setupHeroVideo()` em `app.js` pausa fora da aba e não autoplay com reduced-motion/Save-Data.
+- **Scroll único:** `modules/scroll.js` expõe `window.MiplaceScroll.subscribe(fn)`/`get()` com `{scrollY, progress}` no mesmo rAF dos `[data-scroll]`; consumidores migrados: `app.js` (progresso/back-to-top, rect do parallax, invalidação dos links magnéticos), `modules/ui.js` (parallax dos cards) e `modules/corporate.js` (header sticky). Fallbacks com listener próprio permanecem se o módulo não carregar.
+- **Decisões adiadas:** estilos inline dos templates JS (75×) seguem como estão — migração para classes é pré-requisito da Fase 4 (tirar `'unsafe-inline'` de `style-src`); minificação de JS não entrou (comprimir no repo destruiria a legibilidade das fontes e a Vercel já comprime as respostas).
+- **Release:** bump 2.3.0 (`package.json`, `?v=`, `ASSET_VERSION`, `BUILD_TIMESTAMP`).

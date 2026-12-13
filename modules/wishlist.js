@@ -336,7 +336,7 @@
         if (count === 0) {
             drawer.content.innerHTML = `
                 <div id="wishlist-empty" class="flex flex-col items-center justify-center h-full text-center py-12">
-                    <i class="fa-regular fa-heart text-5xl mb-4" style="color:rgba(20,20,20,0.2);" aria-hidden="true"></i>
+                    <svg class="mi-icon text-5xl mb-4" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-heart-regular"></use></svg>
                     <h3 class="font-serif text-xl mb-2" style="color:#141414;">Sua lista está vazia</h3>
                     <p class="font-sans text-xs" style="color:#4a4641;">Toque no coração em qualquer produto para favoritá-lo.</p>
                 </div>`;
@@ -352,7 +352,7 @@
             return `
             <div class="wishlist-item" data-open-product="${p.id}">
                 <div class="wishlist-item-image">
-                    ${p.image ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" decoding="async">` : `<i class="fa-solid fa-mobile-screen" style="color:rgba(20,20,20,0.2);"></i>`}
+                    ${p.image ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" decoding="async">` : `<svg class="mi-icon" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-mobile"></use></svg>`}
                 </div>
                 <div class="wishlist-item-info">
                     <div class="wishlist-item-brand">${escapeHTML(p.brand)}</div>
@@ -360,7 +360,7 @@
                     <div class="wishlist-item-price">${escapeHTML(price)}</div>
                 </div>
                 <button type="button" class="wishlist-item-remove" data-wishlist-remove="${p.id}" aria-label="Remover ${escapeHTML(p.name)} dos favoritos" title="Remover">
-                    <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
+                    <svg class="mi-icon text-xs" aria-hidden="true"><use href="#mi-xmark"></use></svg>
                 </button>
             </div>`;
         }).join('');

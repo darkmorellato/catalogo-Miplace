@@ -129,7 +129,7 @@
      */
     function renderEmptyState(term) {
         return `<div class="col-span-full flex flex-col items-center justify-center py-24 text-center">
-            <i class="fa-solid fa-magnifying-glass text-4xl mb-6" style="color:rgba(20,20,20,0.2);"></i>
+            <svg class="mi-icon text-4xl mb-6" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-search"></use></svg>
             <h3 class="font-serif text-3xl mb-3" style="color:#141414;">Nenhum produto encontrado</h3>
             <p class="font-sans text-sm mb-8" style="color:#4a4641;">Não há produtos para <strong>${escapeHTML(term)}</strong> no momento.</p>
             <button type="button" data-action="reset-search" class="font-sans uppercase tracking-widest text-xs font-bold px-8 py-3 btn-hover-ink-border">
@@ -192,7 +192,7 @@
                 ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" ${imgAttrs} class="w-full h-full object-cover img-zoom transition-opacity duration-500 grid-gallery-img" data-product-id="${p.id}" data-current-idx="0">`
                 : (p.image
                     ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" ${imgAttrs} class="w-full h-full object-cover img-zoom">`
-                    : `<i class="fa-solid fa-mobile-screen text-5xl img-zoom" style="color:rgba(20,20,20,0.2);"></i>`);
+                    : `<svg class="mi-icon text-5xl img-zoom" style="color:rgba(20,20,20,0.2);" aria-hidden="true"><use href="#mi-mobile"></use></svg>`);
             const microSpecs = p.specs && p.specs.length > 0
                 ? p.specs.slice(0, 2).map(/** @param {ProductSpec} s */ s => s.value.split(' ')[0] + ' ' + (s.value.split(' ')[1] || '')).join(' • ')
                 : '';
@@ -209,8 +209,8 @@
                             <span class="ver-detalhes-label font-sans uppercase tracking-[0.2em] text-xs font-bold px-6 py-3" style="color:#f5f2ea; border:1px solid #f5f2ea; background-color:rgba(20,20,20,0.55);">Ver Detalhes</span>
                         </div>
                         <button type="button" data-wishlist-toggle="${p.id}" data-wishlist-source="card" data-wishlist-name="${escapeHTML(p.name)}" aria-pressed="${wishlistActive ? 'true' : 'false'}" aria-label="${wishlistActive ? 'Remover' : 'Adicionar'} ${escapeHTML(p.name)} ${wishlistActive ? 'dos' : 'aos'} favoritos" class="wishlist-btn ${wishlistActive ? 'is-active' : ''}">
-                            <i class="fa-regular fa-heart heart-outline" aria-hidden="true"></i>
-                            <i class="fa-solid fa-heart heart-filled" aria-hidden="true"></i>
+                            <svg class="mi-icon heart-outline" aria-hidden="true"><use href="#mi-heart-regular"></use></svg>
+                            <svg class="mi-icon heart-filled" aria-hidden="true"><use href="#mi-heart-solid"></use></svg>
                         </button>
                     </div>
                     <div class="flex justify-between items-end mb-3 pb-2" style="border-bottom:1px solid rgba(20,20,20,0.1);">
@@ -230,7 +230,7 @@
                         }
                     </div>
                     <button type="button" data-open-product="${p.id}" aria-label="Ver detalhes de ${escapeHTML(p.name)}" class="w-8 h-8 flex items-center justify-center rounded-full transition-all duration-300" style="border:1px solid rgba(20,20,20,0.3); color:#141414;" title="Ver detalhes">
-                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        <svg class="mi-icon text-[10px]" aria-hidden="true"><use href="#mi-arrow-right"></use></svg>
                     </button>
                 </div>
             </div>`;

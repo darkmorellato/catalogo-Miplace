@@ -278,7 +278,11 @@
         }
         if (!parallaxBound) {
             parallaxBound = true;
-            window.addEventListener('scroll', queueParallax, { passive: true });
+            if (window.MiplaceScroll) {
+                window.MiplaceScroll.subscribe(() => queueParallax());
+            } else {
+                window.addEventListener('scroll', queueParallax, { passive: true });
+            }
             window.addEventListener('resize', queueParallax, { passive: true });
         }
         queueParallax();
