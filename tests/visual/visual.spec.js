@@ -71,10 +71,12 @@ for (const [device, viewport] of Object.entries(VIEWPORTS)) {
             await expect.soft(page).toHaveScreenshot(`${device}-menu.png`);
         });
 
-        test('página legal', async ({ page }) => {
-            await page.goto('/privacidade.html');
-            await page.evaluate(() => document.fonts.ready);
-            await expect.soft(page).toHaveScreenshot(`${device}-privacidade.png`);
+        test('páginas legais', async ({ page }) => {
+            for (const name of ['privacidade', 'termos', 'acessibilidade']) {
+                await page.goto(`/${name}.html`);
+                await page.evaluate(() => document.fonts.ready);
+                await expect.soft(page).toHaveScreenshot(`${device}-${name}.png`, { fullPage: true });
+            }
         });
     });
 }
