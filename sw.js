@@ -8,9 +8,9 @@
 // IMPORTANTE: bump BUILD_TIMESTAMP a cada release.
 // ============================================================
 
-const BUILD_TIMESTAMP = '2026-12-13.1';
+const BUILD_TIMESTAMP = '2026-12-13.2';
 const CACHE_NAME = `miplace-v${BUILD_TIMESTAMP}`;
-const ASSET_VERSION = '2.2.0';
+const ASSET_VERSION = '2.2.1';
 const OFFLINE_URL = '/offline.html';
 const NETWORK_TIMEOUT_MS = 4000;
 

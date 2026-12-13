@@ -2,7 +2,14 @@
 
 Todas as mudanças relevantes deste site são registradas aqui. O formato segue, como referência, o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); o versionamento segue SemVer.
 
-> Registro da versão 2.2.0 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+> Registro da versão 2.2.1 integrada em 2026-12-13. Os itens de publicação dependem das pendências listadas em `docs/olimpo/PENDENCIAS.md`.
+
+## [2.2.1] - 2026-12-13
+
+### Alterado
+
+- Galerias do Moto G37 5G e Moto G47 5G refeitas com 4 fotos em 1920×1080 no padrão clean de estúdio dos demais modelos (hero, linha de cores, cor alternativa e composição inclinada), a partir dos renders oficiais da Motorola conferidos no GSMArena.
+- Ficha do Moto G47 alinhada ao GSMArena (tela 6,67" LCD 120 Hz HD+ 720×1604, câmera 108 MP + macro 2 MP).
 
 ## [2.2.0] - 2026-12-13
 

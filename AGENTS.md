@@ -189,3 +189,9 @@ catalogo-Miplace-main/
 - **Qualidade:** `npm run check:consistency` (versão única `?v=`/`ASSET_VERSION`, contagem em `company.json`, marcas catalog ⊆ allowlist) e `npm run test:api` (handler de contato sem rede) entram em `npm test`. O `build` agora usa `lint` (não `lint:fix`, que mutava o código no CI).
 - **Release:** versão 2.2.0 em `package.json`/assets/`ASSET_VERSION`; `BUILD_TIMESTAMP` do SW atualizado no mesmo commit, conforme a regra da §10.
 - **Áudio:** mantido o comportamento da §12 por decisão do cliente (primeiro clique liga; só o botão pausa).
+
+## 16. Fotos G37/G47 v2.2.1 (2026-12-13)
+
+- **Fonte:** fichas conferidas no GSMArena (G37 id 14646, G47 id 14645) e renders oficiais da Motorola (PDP) em todas as cores.
+- **Galerias:** 4 fotos 1920×1080 por modelo em `motorola/g37-1..4.webp` e `motorola/g47-1..4.webp` — hero em estúdio clean, linha de cores, cor alternativa e composição inclinada, no mesmo padrão visual das demais galerias. Arquivos leves (26–77 KB), dentro do orçamento de 350 KB do validador.
+- **Release:** bump 2.2.1 (`package.json`, `?v=`, `ASSET_VERSION` e `BUILD_TIMESTAMP` do SW) para invalidar o cache immutable das imagens refeitas.

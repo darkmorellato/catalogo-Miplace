@@ -1413,7 +1413,9 @@
     ],
     "gallery": [
       "motorola/g37-1.webp",
-      "motorola/g37-2.webp"
+      "motorola/g37-2.webp",
+      "motorola/g37-3.webp",
+      "motorola/g37-4.webp"
     ]
   },
   {
@@ -1444,7 +1446,7 @@
       },
       {
         "label": "Tela",
-        "value": "6,67\" LCD 120 Hz, até 1050 nits"
+        "value": "6,67\" LCD 120 Hz HD+ (720 x 1604), até 1050 nits"
       },
       {
         "label": "Câmeras",
@@ -1479,7 +1481,9 @@
     ],
     "gallery": [
       "motorola/g47-1.webp",
-      "motorola/g47-2.webp"
+      "motorola/g47-2.webp",
+      "motorola/g47-3.webp",
+      "motorola/g47-4.webp"
     ]
   }
 ]
