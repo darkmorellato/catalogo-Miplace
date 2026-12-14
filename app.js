@@ -235,7 +235,7 @@
         const control = document.getElementById('audio-control');
         const icon = document.getElementById('audio-icon');
         const pulse = document.getElementById('audio-pulse');
-        if (!(bg instanceof HTMLAudioElement) || !(control instanceof HTMLElement) || !(icon instanceof HTMLElement)) return;
+        if (!(bg instanceof HTMLAudioElement) || !(control instanceof HTMLElement) || !(icon instanceof Element)) return; // o ícone é SVG
 
         const TARGET_VOLUME = 0.07;
         let isPlaying = false;

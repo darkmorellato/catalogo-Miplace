@@ -8,6 +8,7 @@
 
 import assert from 'node:assert/strict';
 import { onRequest, onRequestPost } from '../functions/api/contact.js';
+import worker from '../worker.js';
 
 let ipCounter = 0;
 function nextIp() {
@@ -154,6 +155,26 @@ await test('e-mail enviado traz assunto em português, data de Brasília e reply
     } finally {
         globalThis.fetch = realFetch;
     }
+});
+
+await test('worker: mídia responde 206 ao Range, 416 fora do arquivo e 200 sem Range', async () => {
+    const env = { ASSETS: { fetch: async () => new Response('0123456789', { headers: { 'content-type': 'audio/mpeg' } }) } };
+    const get = (range) => worker.fetch(new Request('https://miplace.ind.br/audio/a.mp3', range ? { headers: { range } } : {}), env);
+
+    for (const [range, body, contentRange] of [
+        ['bytes=0-1', '01', 'bytes 0-1/10'],
+        ['bytes=7-', '789', 'bytes 7-9/10'],
+        ['bytes=-3', '789', 'bytes 7-9/10'],
+        ['bytes=5-99', '56789', 'bytes 5-9/10'],
+    ]) {
+        const response = await get(range);
+        assert.equal(response.status, 206, range);
+        assert.equal(await response.text(), body, range);
+        assert.equal(response.headers.get('content-range'), contentRange, range);
+        assert.equal(response.headers.get('content-type'), 'audio/mpeg');
+    }
+    assert.equal((await get('bytes=10-')).status, 416);
+    assert.equal((await get()).status, 200);
 });
 
 if (failures > 0) {

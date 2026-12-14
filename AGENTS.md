@@ -255,3 +255,8 @@ catalogo-Miplace-main/
 
 - **Vercel:** `catalogo-miplace.vercel.app` só redireciona (308) para `miplace.ind.br` via `vercel.json`; `vercel-redirect/sw.js` desativa o service worker de quem visitou o site antigo. **Não excluir o projeto na Vercel**, senão o link antigo morre. Não publicar o site lá.
 - **E-mail:** assunto com o rótulo em português e data no horário de Brasília (`functions/api/contact.js`).
+
+## 25. Áudio e mídia v2.6.1 (2026-12-13)
+
+- **Música muda desde a v2.3.0:** `setupAudio` exigia `HTMLElement` e o ícone virou `<svg>`. Ao checar ícones, usar `Element`. Há teste E2E do áudio.
+- **Range:** os assets do Workers ignoram `Range`; `worker.js` responde 206 para `/audio/*` e `/videos/*`. `run_worker_first` precisa listar **todas** as rotas do Worker, inclusive `/api/*`.

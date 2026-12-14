@@ -82,3 +82,24 @@ test('a11y: modal e drawer abertos sem violações críticas ou sérias (axe)', 
     const drawerBlocking = drawerResults.violations.filter(v => ['critical', 'serious'].includes(v.impact));
     expect(drawerBlocking.map(v => `${v.id} (${v.impact}): ${v.nodes.length} nó(s)`)).toEqual([]);
 });
+
+test('música: o primeiro clique liga, só o botão pausa', async ({ page }) => {
+    await page.goto('/');
+    const button = page.locator('#audio-control');
+    const paused = () => page.locator('#bg-music').evaluate(audio => /** @type {HTMLAudioElement} */ (audio).paused);
+
+    expect(await paused()).toBe(true);
+    await page.locator('#inicio h1').click();
+    await expect.poll(paused).toBe(false);
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+
+    await page.locator('#inicio h1').click();
+    expect(await paused()).toBe(false);
+
+    await button.click();
+    await expect.poll(paused).toBe(true);
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+
+    await button.click();
+    await expect.poll(paused).toBe(false);
+});
