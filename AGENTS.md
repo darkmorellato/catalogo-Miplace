@@ -243,3 +243,10 @@ catalogo-Miplace-main/
 - **Falta para CSP sem `'unsafe-inline'` em `style-src`:** blocos `<style>` das páginas legais/`offline.html` e o do concierge.
 - **Modal (revertido pelo dono):** o bloco de compra fica **depois da ficha técnica** e os painéis de loja começam **fechados**. Não mover para junto do preço nem abrir por padrão sem aprovação: o painel abre para cima e fica cortado.
 - **Redesenho do modal recusado (2026-12-13):** o dono viu a proposta de página de produto (palco de fotos com miniaturas, quadros de resumo, ficha em linhas, rolagem única) e preferiu o modal atual. Não propor de novo sem ele pedir.
+
+## 23. Cloudflare Workers v2.6.0 (2026-12-13)
+
+- **Substitui o plano de Pages (§19):** o painel criou um **Worker**. `worker.js` atende `/api/contact` (handler em `functions/api/contact.js`) e o resto vem de `dist/` via assets, com `_headers`.
+- **Deploy:** push na `main`; `wrangler.toml` roda `build:pages` antes e declara os domínios `miplace.ind.br` e `www`. Só o segredo `RESEND_API_KEY` é configurado no painel.
+- **Pré-cache:** `build-dist.js` falha se algum item de `PRECACHE_URLS` ficar fora de `dist/` (o `content/concierge-faq.json` estava fora). O Worker redireciona `*.html`; o SW regrava respostas redirecionadas.
+- **Testar local:** `wrangler dev --local-protocol https` (o CSP força HTTPS fora de localhost, e o SW não registra em localhost).

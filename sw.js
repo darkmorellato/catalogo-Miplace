@@ -8,7 +8,7 @@
 // IMPORTANTE: bump BUILD_TIMESTAMP a cada release.
 // ============================================================
 
-const BUILD_TIMESTAMP = '2026-12-13.10';
+const BUILD_TIMESTAMP = '2026-12-13.11';
 const CACHE_NAME = `miplace-v${BUILD_TIMESTAMP}`;
 const ASSET_VERSION = '2.6.0';
 const OFFLINE_URL = '/offline.html';
@@ -55,7 +55,11 @@ self.addEventListener('install', (event) => {
                 try {
                     const response = await fetch(url, { cache: 'reload' });
                     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                    await cache.put(url, response);
+                    // A Cloudflare redireciona *.html; uma resposta "redirected"
+                    // guardada não pode responder a uma navegação.
+                    await cache.put(url, response.redirected
+                        ? new Response(response.body, { status: response.status, headers: response.headers })
+                        : response);
                     return url;
                 } catch (error) {
                     console.warn(`[SW] Não foi possível pré-cachear ${url}:`, error);

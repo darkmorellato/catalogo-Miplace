@@ -1,8 +1,8 @@
 // ============================================================
 // scripts/build-dist.js
-// Monta dist/ (allowlist do site) para o Cloudflare Pages:
+// Monta dist/ (allowlist do site) para o Cloudflare Workers:
 // só entra o que o site serve — nada de docs/scripts/testes.
-// As Functions ficam em functions/ na raiz (o Pages lê de lá).
+// A API fica em functions/api/contact.js, chamada por worker.js.
 // Uso: npm run build:pages
 // ============================================================
 'use strict';
@@ -31,6 +31,7 @@ const files = [
     'app.js',
     'stores.js',
     '_headers',
+    'content/concierge-faq.json',
 ];
 
 const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'produtos.json'), 'utf8'));
@@ -56,6 +57,17 @@ function copy(rel) {
 
 files.forEach(copy);
 dirs.forEach(copy);
+
+// Tudo o que o service worker pré-cacheia precisa ter sido publicado.
+const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+const precache = sw.slice(sw.indexOf('PRECACHE_URLS = ['), sw.indexOf('];', sw.indexOf('PRECACHE_URLS = [')));
+const missing = [...precache.matchAll(/['`]\/([^'`$]+)/g)]
+    .map((m) => m[1])
+    .filter((rel) => !fs.existsSync(path.join(DIST, rel)));
+if (missing.length > 0) {
+    console.error(`✗ pré-cache do sw.js fora de dist/: ${missing.join(', ')}`);
+    process.exit(1);
+}
 
 function dirSize(dir) {
     let total = 0;

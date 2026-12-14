@@ -119,7 +119,7 @@ module.exports = [
     },
     {
         // Pages Function (ESM, roda no Workerd): fetch/Request/Response nativos
-        files: ['functions/**/*.js'],
+        files: ['functions/**/*.js', 'worker.js'],
         languageOptions: {
             ecmaVersion: 2022,
             sourceType: 'module',

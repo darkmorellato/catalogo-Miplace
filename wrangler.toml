@@ -1,9 +1,24 @@
-# Cloudflare Pages — miplace.ind.br
-# Build (dashboard): npm run build:pages  |  Output: dist
-# Segredo obrigatório (Settings > Variables > Secrets): RESEND_API_KEY
+# Cloudflare Workers (assets estáticos + API) — miplace.ind.br
+# Deploy: push na main (Workers Builds roda `npx wrangler deploy`).
+# Segredo obrigatório (Settings > Variables and Secrets): RESEND_API_KEY
 name = "catalogo-miplace"
+main = "worker.js"
 compatibility_date = "2026-12-13"
-pages_build_output_dir = "dist"
+workers_dev = true
+
+# Domínios criados pelo próprio deploy (DNS e certificado inclusos).
+routes = [
+    { pattern = "miplace.ind.br", custom_domain = true },
+    { pattern = "www.miplace.ind.br", custom_domain = true },
+]
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+
+# Roda antes do deploy, qualquer que seja o build command do painel.
+[build]
+command = "npm run build:pages"
 
 [vars]
 CONTACT_TO_EMAIL = "miplace@miplace.ind.br"
