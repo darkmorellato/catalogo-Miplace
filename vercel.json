@@ -1,0 +1,14 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": null,
+    "installCommand": "",
+    "buildCommand": "",
+    "outputDirectory": "vercel-redirect",
+    "redirects": [
+        {
+            "source": "/((?!sw\\.js).*)",
+            "destination": "https://miplace.ind.br/$1",
+            "permanent": true
+        }
+    ]
+}

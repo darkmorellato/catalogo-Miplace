@@ -248,12 +248,32 @@ function readEmailConfig(env) {
     return { apiKey, to, from };
 }
 
+// Valores do <select> do formulário → como aparecem no e-mail.
+const SUBJECT_LABELS = new Map([
+    ['general', 'Geral'],
+    ['sales', 'Vendas'],
+    ['partnerships', 'Parcerias'],
+    ['press', 'Imprensa'],
+    ['careers', 'Carreiras'],
+    ['privacy', 'Privacidade'],
+    ['accessibility', 'Acessibilidade'],
+]);
+
+const DATE_FORMAT = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+});
+
 function buildEmail(data) {
-    const subject = `[Site Miplace] ${data.subject || 'Contato pelo site'}`
+    const resolvedSubject = SUBJECT_LABELS.get(data.subject) || data.subject || 'Contato pelo site';
+    const subject = `[Site Miplace] ${resolvedSubject}`
         .replace(/[\r\n]+/g, ' ')
         .slice(0, 180);
-    const receivedAt = new Date().toISOString();
-    const resolvedSubject = data.subject || 'Contato pelo site';
+    const receivedAt = `${DATE_FORMAT.format(new Date()).replace(', ', ' às ')} (horário de Brasília)`;
 
     const lines = [
         `Nome: ${data.name}`,

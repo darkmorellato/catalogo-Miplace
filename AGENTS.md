@@ -250,3 +250,8 @@ catalogo-Miplace-main/
 - **Deploy:** push na `main`; `wrangler.toml` roda `build:pages` antes e declara os domínios `miplace.ind.br` e `www`. Só o segredo `RESEND_API_KEY` é configurado no painel.
 - **Pré-cache:** `build-dist.js` falha se algum item de `PRECACHE_URLS` ficar fora de `dist/` (o `content/concierge-faq.json` estava fora). O Worker redireciona `*.html`; o SW regrava respostas redirecionadas.
 - **Testar local:** `wrangler dev --local-protocol https` (o CSP força HTTPS fora de localhost, e o SW não registra em localhost).
+
+## 24. Endereço antigo e e-mail do formulário (2026-12-13)
+
+- **Vercel:** `catalogo-miplace.vercel.app` só redireciona (308) para `miplace.ind.br` via `vercel.json`; `vercel-redirect/sw.js` desativa o service worker de quem visitou o site antigo. **Não excluir o projeto na Vercel**, senão o link antigo morre. Não publicar o site lá.
+- **E-mail:** assunto com o rótulo em português e data no horário de Brasília (`functions/api/contact.js`).

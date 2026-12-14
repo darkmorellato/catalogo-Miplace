@@ -125,6 +125,37 @@ await test('rate-limit: 21ª requisição do mesmo IP retorna 429', async () => 
     assert.ok(Number(last.headers['retry-after']) >= 1);
 });
 
+await test('e-mail enviado traz assunto em português, data de Brasília e reply-to', async () => {
+    const realFetch = globalThis.fetch;
+    let sent = null;
+    globalThis.fetch = async (_url, init) => {
+        sent = JSON.parse(init.body);
+        return new Response('{}', { status: 200 });
+    };
+    try {
+        const request = new Request('http://localhost/api/contact', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'cf-connecting-ip': nextIp() },
+            body: JSON.stringify({ ...validPayload(), subject: 'sales' }),
+        });
+        const response = await onRequestPost({
+            request,
+            env: {
+                RESEND_API_KEY: 'chave-de-teste',
+                CONTACT_TO_EMAIL: 'miplace@miplace.ind.br',
+                CONTACT_FROM_EMAIL: 'Miplace Group <miplace@miplace.ind.br>',
+            },
+        });
+        assert.equal(response.status, 200);
+        assert.equal(sent.subject, '[Site Miplace] Vendas');
+        assert.equal(sent.reply_to, 'maria.teste@gmail.com');
+        assert.match(sent.text, /Assunto: Vendas/);
+        assert.match(sent.text, /Recebido em: \d{2}\/\d{2}\/\d{4} às \d{2}:\d{2} \(horário de Brasília\)/);
+    } finally {
+        globalThis.fetch = realFetch;
+    }
+});
+
 if (failures > 0) {
     console.error(`\n✗ test-api: ${failures} falha(s)`);
     process.exit(1);
